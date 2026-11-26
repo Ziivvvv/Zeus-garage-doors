@@ -26,7 +26,7 @@ const ISSAQUAH_FAQS = [
   {
     question: "My Issaquah Highlands HOA has rules about garage doors — can you work within them?",
     answer:
-      "Yes. Issaquah Highlands and Talus are both governed by community associations with architectural standards that cover exterior changes, including garage door style and color. Repairs to springs, cables, openers, and rollers don't change your home's exterior, so they don't need approval. For a full door replacement, we help you pick a door that fits your community's look and give you the manufacturer specifications and color details to include with your architectural review application before anything is ordered. Requirements change, so confirm the current guidelines with your association first.",
+      "Yes. Issaquah Highlands and Talus both have community associations that review exterior changes; in the Highlands, changing a garage door's style or color needs committee approval. Repairs to springs, cables, openers, and rollers don't change your home's exterior, so they don't need approval. For a full door replacement, we help you pick a door that fits your community's look and give you the manufacturer specifications and color details to include with your architectural review application before anything is ordered. Requirements change, so confirm the current guidelines with your association first.",
   },
   {
     question: "Does Issaquah's weather wear out garage door springs faster?",

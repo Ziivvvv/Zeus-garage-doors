@@ -31,7 +31,7 @@ const MOUNTLAKE_TERRACE_FAQS = [
   {
     question: "Do you serve the Lake Ballinger area and the neighborhoods near the light rail station?",
     answer:
-      "Yes. We serve all of Mountlake Terrace: the Lake Ballinger neighborhood, Town Center and the blocks around the transit center and light rail station, Melody Hill, Cedar Way, the homes around Terrace Creek Park, and the east side toward Brier. Newer townhomes near the station usually have tuck-under garages with living space directly above, so quiet belt-drive openers and nylon rollers make a real difference there.",
+      "Yes. We serve all of Mountlake Terrace: the Lake Ballinger neighborhood, Town Center and the blocks around the transit center and light rail station, Melody Hill, Cedar Terrace, the homes around Terrace Creek Park, and the east side toward Brier. Newer townhomes near the station usually have tuck-under garages with living space directly above, so quiet belt-drive openers and nylon rollers make a real difference there.",
   },
   {
     question: "Are the old extension springs in my garage dangerous?",
@@ -41,7 +41,7 @@ const MOUNTLAKE_TERRACE_FAQS = [
   {
     question: "How do you get to Mountlake Terrace from Kirkland?",
     answer:
-      "We take I-405 north to I-5 south and exit at 220th Street SW or 236th Street SW, depending on where you are in the city. When the interchange is backed up, we come through Kenmore and Lake Forest Park on SR 522 and up Ballinger Way. Outside of peak traffic the drive typically takes 20 to 30 minutes, and we give you a realistic arrival window when you call.",
+      "We take I-405 north to I-5 south and exit at 220th Street SW, or at SR 104 (244th Street SW) for the south end of the city. When the interchange is backed up, we come through Kenmore and Lake Forest Park on SR 522 and up Ballinger Way. Outside of peak traffic the drive typically takes 20 to 30 minutes, and we give you a realistic arrival window when you call.",
   },
   {
     question: "How much does garage door repair cost in Mountlake Terrace, WA?",
@@ -105,11 +105,11 @@ const NEIGHBORHOODS = [
   },
   {
     name: "Melody Hill",
-    blurb: "Established homes on the city's north side, many with original single-car garages. Spring conversions and opener replacements are the usual fix.",
+    blurb: "Established homes in the northwest corner of the city, west of I-5. Older garages here often need a spring conversion or a new opener.",
   },
   {
-    name: "Cedar Way",
-    blurb: "Ramblers and split-levels on the east side, many with low-headroom openings. We carry the track and hardware to fit them.",
+    name: "Cedar Terrace",
+    blurb: "Ramblers and split-levels on the city's east side. Low-headroom openings are common in garages of this age, and we carry the track and hardware to fit them.",
   },
   {
     name: "Terrace Creek Park Area",
@@ -213,7 +213,7 @@ export default function MountlakeTerraceLocation() {
                 transition={{ duration: 0.6 }}
               >
                 <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
-                  Lake Ballinger · Town Center · Melody Hill · Cedar Way
+                  Lake Ballinger · Town Center · Melody Hill · Cedar Terrace
                 </p>
                 <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-white font-playfair leading-tight mb-5">
                   Garage Door Repair in Mountlake Terrace, WA
@@ -529,7 +529,7 @@ export default function MountlakeTerraceLocation() {
                     <span className="text-gold">via I-405 N &amp; I-5 S</span>
                   </h3>
                   <p className="text-white/70 text-sm leading-relaxed mb-6">
-                    Lake Ballinger, Town Center, Melody Hill, Cedar Way, the Terrace Creek area, and the east side toward Brier are all inside our same-day service zone. We know both routes in and give you a realistic arrival window when you call.
+                    Lake Ballinger, Town Center, Melody Hill, Cedar Terrace, the Terrace Creek area, and the east side toward Brier are all inside our same-day service zone. We know both routes in and give you a realistic arrival window when you call.
                   </p>
                   <div className="grid grid-cols-2 gap-4">
                     {[
@@ -589,7 +589,7 @@ export default function MountlakeTerraceLocation() {
                   <div className="bg-offwhite rounded-2xl p-6 border border-slate-200">
                     <h3 className="text-navy font-bold font-playfair mb-2">Don't Skip the Sensors</h3>
                     <p className="text-charcoal/80 text-sm leading-relaxed">
-                      An opener made before 1993 has no photo-eye sensors and may not reverse when it hits something. If yours has no small sensors near the floor on each side of the door, replacing it is a safety upgrade, not a luxury.
+                      Openers made before 1993 usually have no photo-eye sensors, and older ones may not reverse when they hit something. If yours has neither small sensors near the floor on each side of the door nor a sensing strip along its bottom edge, replacing it is a safety upgrade, not a luxury.
                     </p>
                   </div>
                   <div className="bg-offwhite rounded-2xl p-6 border border-slate-200">

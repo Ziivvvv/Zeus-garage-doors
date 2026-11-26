@@ -129,7 +129,7 @@ export default function SensorRepairPage() {
       contentBlocks={[
         {
           heading: "How Garage Door Safety Sensors Work — and Why They Fail",
-          body: `Garage door safety sensors — also called photo-eye sensors — are required on every automatic garage door opener sold in the United States since 1993 under the UL 325 federal standard. They consist of two small units mounted at the base of each door track, approximately 4–6 inches off the ground. The sending sensor emits an invisible infrared beam across the door opening; the receiving sensor detects that beam. When the beam is interrupted — by a person, pet, bicycle, or any object — the opener reverses the door before it can make contact.
+          body: `Garage door safety sensors — also called photo-eye sensors — are how nearly every residential opener meets the federal safety rule, based on UL 325, that has required a secondary safety device on every garage door opener made since 1993 (a sensing strip on the door's bottom edge is the less common alternative). They consist of two small units mounted at the base of each door track, approximately 4–6 inches off the ground. The sending sensor emits an invisible infrared beam across the door opening; the receiving sensor detects that beam. When the beam is interrupted — by a person, pet, bicycle, or any object — the opener reverses the door before it can make contact.
 
 The system is simple but sensitive. The infrared beam must be precisely aligned between the two sensors for the system to function correctly. A gap of a few millimeters in alignment is enough to break the circuit and cause the door to behave as if something is in the path — even when the opening is completely clear.
 

@@ -66,7 +66,7 @@ const SERVICES = [
     name: "Opener Repair & Installation",
     href: "/services/opener-repair",
     icon: Zap,
-    desc: "Repair or replacement for LiftMaster, Chamberlain, Genie, and older Craftsman units. Openers built before 1993 lack photo-eye safety sensors — we replace them with current, sensor-equipped models.",
+    desc: "Repair or replacement for LiftMaster, Chamberlain, Genie, and older Craftsman units. Openers built before 1993 usually have no photo-eye safety sensors — we replace them with current, sensor-equipped models.",
   },
   {
     name: "Off-Track Door Repair",
@@ -105,7 +105,7 @@ const NEIGHBORHOODS = [
   },
   {
     name: "Fairwood",
-    blurb: "Homes from the 1970s and 80s around the golf course, often still running original openers. Spring replacement, quiet opener upgrades, and new doors.",
+    blurb: "Established homes around the Fairwood golf course, built from the late 1960s on. Spring replacement, quiet opener upgrades, and new doors.",
   },
   {
     name: "Benson Hill",
@@ -117,7 +117,7 @@ const NEIGHBORHOODS = [
   },
   {
     name: "North Renton & Downtown",
-    blurb: "Older houses near The Landing, some with alley-access or detached garages. Low-headroom track and compact openers fit where standard hardware won't.",
+    blurb: "Some of Renton's oldest houses, close to downtown and The Landing. Older garages often have little headroom, so we carry low-headroom track and compact openers.",
   },
 ];
 
@@ -299,7 +299,7 @@ export default function RentonLocation() {
                 </h2>
 
                 <p className="text-charcoal leading-relaxed text-lg">
-                  Renton has grown in layers. Houses near downtown and in North Renton date to the early 1900s. The Highlands filled in during and after World War II as Boeing expanded. Fairwood and Benson Hill came along from the 1960s through the 80s, and new subdivisions are still going in on the East Renton plateau. Each era built garages differently, and each fails differently. Zeus Garage Doors serves all of Renton from our Kirkland base with same-day repair and a truck stocked for old and new systems alike.
+                  Renton has grown in layers. Some houses near downtown and in North Renton date to the early 1900s. The Highlands filled in during and after World War II as Boeing expanded. Fairwood grew up around its golf course from the late 1960s on, and new subdivisions are still going in on the East Renton plateau. Each era built garages differently, and each fails differently. Zeus Garage Doors serves all of Renton from our Kirkland base with same-day repair and a truck stocked for old and new systems alike.
                 </p>
 
                 <p className="text-charcoal leading-relaxed">
@@ -495,7 +495,7 @@ export default function RentonLocation() {
                     Garage doors in Renton's older neighborhoods were built to a different standard than the ones going into new homes today, and some of the differences are about safety, not convenience.
                   </p>
                   <p>
-                    Extension springs installed without a safety cable can whip across the garage when they break. One-piece doors swing outward into the driveway and rely on side springs under heavy tension. Openers made before 1993 have no photo-eye sensors to stop the door when a child or pet crosses underneath. None of these is an emergency on its own, but each is worth correcting, and most can be fixed without replacing the whole door.
+                    Extension springs installed without a safety cable can whip across the garage when they break. One-piece doors swing outward into the driveway and rely on side springs under heavy tension. Openers made before 1993 usually have no photo-eye sensors to stop the door when a child or pet crosses underneath. None of these is an emergency on its own, but each is worth correcting, and most can be fixed without replacing the whole door.
                   </p>
                   <ul className="space-y-3">
                     {[
@@ -573,7 +573,7 @@ export default function RentonLocation() {
                     </h3>
                   </div>
                   <p className="text-charcoal leading-relaxed">
-                    Look at the bottom of the door tracks, about six inches off the floor. If there are no small sensors facing each other across the opening, your opener was almost certainly made before 1993 and can't detect a person, pet, or car in the doorway. Then test what it does have: lay a 2x4 flat on the floor under the door and close it. A working opener reverses the moment the door touches the board. If yours keeps pushing, stop using the automatic close and have the opener replaced.
+                    Look at the bottom of the door tracks, about six inches off the floor. If there are no small sensors facing each other across the opening, and no sensing strip along the door's bottom edge, your opener most likely predates the 1993 federal safety rule and can't detect a person, pet, or car in the doorway. Then test what it does have: lay a 2x4 flat on the floor under the door and close it. A working opener reverses the moment the door touches the board. If yours keeps pushing, stop using the automatic close and have the opener replaced.
                   </p>
                   <a href="tel:+14254486443" className="inline-flex items-center gap-2 mt-4 text-forest font-semibold text-sm hover:underline">
                     📞 Call 425-448-6443 for an opener safety check in Renton →

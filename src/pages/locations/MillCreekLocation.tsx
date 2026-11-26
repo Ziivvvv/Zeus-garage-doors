@@ -104,12 +104,12 @@ const NEIGHBORHOODS = [
     blurb: "Townhomes and condos near Main Street and the North Creek Trail, often with tuck-under garages. Quiet belt-drive and wall-mount openers suit shared walls.",
   },
   {
-    name: "East Gateway & Mill Creek East",
-    blurb: "Newer homes and townhomes along 132nd Street SE with insulated doors and smart openers. Sensor, remote, and myQ issues handled same-day.",
+    name: "East Gateway",
+    blurb: "Newer homes and townhomes just south of 132nd Street SE, with insulated doors and smart openers. Sensor, remote, and myQ issues handled same-day.",
   },
   {
     name: "Murphy's Corner",
-    blurb: "North Mill Creek near 132nd Street SE. A mix of established homes and newer infill, with full spring, cable, and opener service.",
+    blurb: "North Mill Creek around SR 527 and 132nd Street SE, near the Everett city line. Full spring, cable, and opener service.",
   },
   {
     name: "Silver Firs & Seattle Hill Road",

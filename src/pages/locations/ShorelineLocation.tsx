@@ -601,7 +601,7 @@ export default function ShorelineLocation() {
                   <div className="bg-offwhite rounded-2xl p-6 border border-slate-200">
                     <h3 className="text-navy font-bold font-playfair mb-2">Older Opener? Check for Sensors</h3>
                     <p className="text-charcoal/80 text-sm leading-relaxed">
-                      An opener made before 1993 has no photo-eye sensors near the floor. If yours doesn't have them, replacing it is a safety upgrade worth making, especially with kids or pets in the house.
+                      Openers made before 1993 usually have no photo-eye sensors near the floor. If yours has neither photo-eyes nor a sensing strip along the bottom of the door, replacing it is a safety upgrade worth making, especially with kids or pets in the house.
                     </p>
                   </div>
                 </div>

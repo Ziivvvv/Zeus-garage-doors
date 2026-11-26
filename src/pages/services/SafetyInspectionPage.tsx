@@ -33,7 +33,7 @@ const INSPECTION_FAQS = [
   {
     question: "What is the auto-reverse safety test and why does it matter?",
     answer:
-      "The auto-reverse test verifies that your garage door opener will stop and reverse the door if it contacts an object while closing. UL 325 (the federal safety standard for residential garage door openers) requires this feature on all openers since 1993. Zeus tests the mechancial auto-reverse by placing a 2×4 board flat on the floor under the door and closing it — the door must reverse within 2 seconds of contact. We also test the photoelectric sensor system by breaking the beam with our hand. Both tests must pass. A door that fails either test is a safety hazard.",
+      "The auto-reverse test verifies that your garage door opener will stop and reverse the door if it contacts an object while closing. Federal safety rules for residential garage door openers, based on UL 325, have required this feature since the early 1990s. Zeus tests the mechanical auto-reverse by placing a 2×4 board flat on the floor under the door and closing it — the door must reverse within 2 seconds of contact. We also test the photoelectric sensor system by breaking the beam with our hand. Both tests must pass. A door that fails either test is a safety hazard.",
   },
   {
     question: "Can a garage door inspection help me avoid emergency repair calls?",

@@ -52,7 +52,7 @@ const CHECKS = [
   },
   {
     title: "Auto-Reverse Force Test",
-    body: "Place a 2x4 flat on the ground where the door closes. When the door contacts the wood, it should reverse within two seconds. If it doesn't, the force settings on your opener need adjustment—a critical safety feature required by federal law since 1993.",
+    body: "Place a 2x4 flat on the ground where the door closes. When the door contacts the wood, it should reverse within two seconds. If it doesn't, the force settings on your opener need adjustment—a critical safety feature federal law has required on residential openers since the early 1990s.",
   },
   {
     title: "Track Alignment Check",

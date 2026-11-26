@@ -33,7 +33,7 @@ const CONTENT = `
 
 <h3>3. Misaligned or Dirty Safety Sensors</h3>
 <p>
-  Every garage door opener manufactured after 1993 is required by federal law to include photoelectric safety sensors — the small devices mounted near the floor on each side of the door opening that emit an invisible infrared beam. If the beam is broken while the door is closing, the opener reverses automatically. If the sensors are misaligned, one sensor is tilted away from the other, or the lenses are coated with dirt or spider webs, the opener may interpret the obstruction signal as a command to reverse and open.
+  Since 1993, federal law has required every residential garage door opener to have a secondary safety device, and on nearly all of them that device is a pair of photoelectric safety sensors — the small units mounted near the floor on each side of the door opening that emit an invisible infrared beam. If the beam is broken while the door is closing, the opener reverses automatically. If the sensors are misaligned, one sensor is tilted away from the other, or the lenses are coated with dirt or spider webs, the opener may interpret the obstruction signal as a command to reverse and open.
 </p>
 <p>
   <strong>The Fix:</strong> Check that both sensor lights are solid (not blinking). The sending sensor typically shows a steady amber light; the receiving sensor shows a steady green light. Wipe the lenses clean with a dry cloth, then loosen the mounting screws on each sensor and adjust until both lights are solid. If one sensor is blinking, the beam is not reaching the receiver — realign until the blinking stops.
