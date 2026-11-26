@@ -186,6 +186,7 @@ After every sensor replacement, we run the full safety reversal test: place a 2Ã
 
       breadcrumbs={[
         { name: "Home", url: "/" },
+        { name: "Services", url: "/services" },
         { name: "Sensor Repair", url: "/services/sensor-repair" },
       ]}
     />

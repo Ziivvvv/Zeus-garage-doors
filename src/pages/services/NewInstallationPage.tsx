@@ -107,6 +107,7 @@ Zeus Garage Doors carries steel, insulated steel, aluminum, and composite door l
       ]}
       breadcrumbs={[
         { name: "Home", url: "/" },
+        { name: "Services", url: "/services" },
         { name: "New Installation", url: "/services/new-installation" }
       ]}
     />

@@ -49,6 +49,11 @@ const SERVICES_NAV = [
     description: "Same-night dispatch Sun–Thu",
   },
   {
+    label: "All Services",
+    href: "/services",
+    description: "Every repair, install & tune-up",
+  },
+  {
     label: "Other / Need an Estimate?",
     href: "/quote",
     description: "Not sure? Get a free assessment",
@@ -100,7 +105,7 @@ function Dropdown({ isOpen, items, onClose, twoColumns = false }: DropdownProps)
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.18, ease: "easeOut" }}
-          className={`absolute top-full left-0 mt-2 max-h-[calc(100vh-9rem)] overflow-y-auto bg-white rounded-xl shadow-2xl border border-slate-100 z-50 ${
+          className={`absolute top-full left-0 mt-2 max-h-[calc(100vh-8rem)] overflow-y-auto bg-white rounded-xl shadow-2xl border border-slate-100 z-50 ${
             twoColumns ? "w-[30rem] grid grid-cols-2" : "w-72"
           }`}
           role="menu"

@@ -110,6 +110,7 @@ When a matching panel is unavailable, some homeowners opt to replace the full do
       ]}
       breadcrumbs={[
         { name: "Home", url: "/" },
+        { name: "Services", url: "/services" },
         { name: "Panel Replacement", url: "/services/panel-replacement" }
       ]}
     />

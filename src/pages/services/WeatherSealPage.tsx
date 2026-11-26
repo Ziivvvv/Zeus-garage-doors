@@ -185,6 +185,7 @@ For homeowners who have already replaced the bottom seal but still feel a draft,
 
       breadcrumbs={[
         { name: "Home", url: "/" },
+        { name: "Services", url: "/services" },
         { name: "Weather Seal Replacement", url: "/services/weather-seal-replacement" },
       ]}
     />

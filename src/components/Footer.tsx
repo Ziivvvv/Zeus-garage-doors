@@ -24,6 +24,7 @@ const SERVICES = [
   { label: "Safety Inspection", href: "/services/safety-inspection" },
   { label: "Opener Installation", href: "/services/manual-to-automatic-conversion" },
   { label: "Noise Reduction", href: "/services/noise-reduction" },
+  { label: "All Garage Door Services", href: "/services" },
 ];
 
 const LOCATIONS = [

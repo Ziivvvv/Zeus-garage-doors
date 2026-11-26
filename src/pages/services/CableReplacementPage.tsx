@@ -108,6 +108,7 @@ After installation, we re-tension the spring system, test door balance, and veri
       ]}
       breadcrumbs={[
         { name: "Home", url: "/" },
+        { name: "Services", url: "/services" },
         { name: "Cable Replacement", url: "/services/cable-replacement" }
       ]}
     />

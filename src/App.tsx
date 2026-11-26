@@ -80,8 +80,9 @@ const WhatCausesGarageDoorOffTrackPage = lazy(() => import("./pages/blog/WhatCau
 const NylonVsSteelGarageDoorRollersPage = lazy(() => import("./pages/blog/NylonVsSteelGarageDoorRollers"));
 const EmergencyRepairPage = lazy(() => import("./pages/EmergencyRepairPage"));
 
-// Service Area
+// Hubs
 const ServiceAreaPage = lazy(() => import("./pages/ServiceAreaPage"));
+const ServicesPage = lazy(() => import("./pages/ServicesPage"));
 
 
 // ─────────────────────────────────────────────
@@ -170,6 +171,7 @@ const App = () => (
               <Route path="/service-area" element={<ServiceAreaPage />} />
 
               {/* ── Service pages */}
+              <Route path="/services" element={<ServicesPage />} />
               <Route path="/services/spring-replacement" element={<SpringReplacementPage />} />
               <Route path="/services/opener-repair" element={<OpenerRepairPage />} />
               <Route path="/services/off-track-repair" element={<OffTrackRepairPage />} />

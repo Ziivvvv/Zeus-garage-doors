@@ -43,7 +43,8 @@ npm run test       # Vitest
 - When adding a city, also add it to every city list: `BUSINESS.areaServed` in `SEOHead.tsx`, `LOCATIONS_NAV` in `Navbar.tsx`, `LOCATIONS` and the city matrix in `Footer.tsx`, `CITIES` in `ServicePage.tsx` and `ServiceAreaPage.tsx`, `CommunitiesGrid.tsx`, the city chips on the About / Contact / Quote pages, and `public/llms.txt`
 - The LocalBusiness schema address is always the real Kirkland address. Cities we serve go in `areaServed` — never in the address (NAP consistency)
 - Structured data is JSON-LD only, emitted by `SEOHead`. Don't add microdata (`itemScope` / `itemProp`) — it creates duplicate entities
-- Internal links must point at real routes and canonical URLs end with a trailing slash. There is no `/locations` or `/services` index page — the city hub is `/service-area`
+- Internal links must point at real routes and canonical URLs end with a trailing slash. The hubs are `/services` (all services, `pages/ServicesPage.tsx`) and `/service-area` (all cities); there is no `/locations` index page
+- When adding a service page, also add it to the card groups in `pages/ServicesPage.tsx` and the `SERVICES` list in `Footer.tsx`
 - Brand colors: Navy `#1B2A3B`, Gold `#C9A84C` — use Tailwind aliases `navy-*` / `gold-*`
 
 ## What's intentionally not strict

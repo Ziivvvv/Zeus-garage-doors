@@ -31,6 +31,7 @@ const PAGES = [
   { url: "/local-faq",                   changefreq: "monthly", priority: "0.7" },
 
   // ── Service pages
+  { url: "/services",                     changefreq: "monthly", priority: "0.9" },
   { url: "/services/spring-replacement",  changefreq: "monthly", priority: "0.9" },
   { url: "/services/opener-repair",       changefreq: "monthly", priority: "0.9" },
   { url: "/services/off-track-repair",    changefreq: "monthly", priority: "0.9" },

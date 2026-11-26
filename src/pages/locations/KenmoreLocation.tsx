@@ -21,7 +21,7 @@ const KENMORE_FAQS = [
   {
     question: "How far is Zeus Garage Doors from Kenmore, WA?",
     answer:
-      "Our shop is based in Kirkland, WA — a short drive south of Kenmore via SR 522. We've built a dedicated Extended Area Emergency Response program specifically for Kenmore, Woodinville, Sammamish, and Issaquah residents so that our service quality matches what Kirkland homeowners experience.",
+      "Our shop is based in Kirkland, WA — a short drive south of Kenmore via SR 522. We've built a dedicated Extended Area Emergency Response program specifically for Kenmore, Woodinville, and Issaquah residents so that our service quality matches what Kirkland homeowners experience.",
   },
   {
     question: "Do you offer same-day garage door repair in Kenmore?",
@@ -400,7 +400,7 @@ export default function KenmoreLocation() {
                     <p className="text-navy font-bold text-sm">Extended Service Area</p>
                   </div>
                   <p className="text-charcoal/70 text-sm leading-relaxed">
-                    Kenmore is part of our dedicated extended service area — a short drive from our Kirkland shop via SR 522. We cover Kenmore, Woodinville, Sammamish, and Issaquah with the same service standards as our home market.
+                    Kenmore is part of our dedicated extended service area — a short drive from our Kirkland shop via SR 522. We cover Kenmore, Woodinville, and Issaquah with the same service standards as our home market.
                   </p>
                   <p className="text-red-500/70 text-xs font-medium mt-3">
                     * Night emergency dispatch available Sun–Thur after hours. Not available Fri night or Sat.
@@ -695,7 +695,7 @@ export default function KenmoreLocation() {
                   Zeus Garage Doors is a locally owned and operated business based in Kirkland, WA. We're not a national franchise — we're your neighbors just down SR 522. When you call us, you speak to the owner. When we show up at your Kenmore home, we explain the problem honestly, give you a fair price, and complete the work that day.
                 </p>
                 <p className="text-white/70 leading-relaxed text-base">
-                  We built our Extended Area service program because Kenmore, Woodinville, Sammamish, and Issaquah residents deserve the same response quality as Kirkland homeowners — and most local companies simply don't serve these areas with the same commitment. That gap is exactly why Zeus made the deliberate decision to staff and stock for same-day extended area coverage.
+                  We built our Extended Area service program because Kenmore, Woodinville, and Issaquah residents deserve the same response quality as Kirkland homeowners — and most local companies simply don't serve these areas with the same commitment. That gap is exactly why Zeus made the deliberate decision to staff and stock for same-day extended area coverage.
                 </p>
               </FadeIn>
             </div>

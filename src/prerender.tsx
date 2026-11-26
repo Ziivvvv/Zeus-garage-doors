@@ -53,6 +53,7 @@ import GarageDoorOpensItselfPage from "./pages/blog/GarageDoorOpensItselfPage";
 import SpringCostFactorsPage from "./pages/blog/SpringCostFactorsPage";
 import BestOpenerPNWPage from "./pages/blog/BestOpenerPNWPage";
 import ServiceAreaPage from "./pages/ServiceAreaPage";
+import ServicesPage from "./pages/ServicesPage";
 import HowLongDoSpringsLastPage from "./pages/blog/HowLongDoSpringslast";
 import GarageDoorWontOpenColdPage from "./pages/blog/GarageDoorWontOpenColdWeather";
 import LiftMasterVsChamberlainPage from "./pages/blog/LiftMasterVsChamberlain";
@@ -81,6 +82,7 @@ const ALL_ROUTES = [
   "/blog",
   "/safety-checklist",
   "/local-faq",
+  "/services",
   "/services/spring-replacement",
   "/services/opener-repair",
   "/services/off-track-repair",
@@ -170,6 +172,7 @@ function ServerApp({ url }: { url: string }) {
               <Route path="/blog/what-causes-garage-door-off-track" element={<WhatCausesGarageDoorOffTrackPage />} />
               <Route path="/blog/nylon-vs-steel-garage-door-rollers" element={<NylonVsSteelGarageDoorRollersPage />} />
               <Route path="/service-area" element={<ServiceAreaPage />} />
+              <Route path="/services" element={<ServicesPage />} />
               <Route path="/services/spring-replacement" element={<SpringReplacementPage />} />
               <Route path="/services/opener-repair" element={<OpenerRepairPage />} />
               <Route path="/services/off-track-repair" element={<OffTrackRepairPage />} />

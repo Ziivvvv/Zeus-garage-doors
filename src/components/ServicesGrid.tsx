@@ -97,6 +97,15 @@ export default function ServicesGrid() {
           ))}
         </motion.div>
 
+        <div className="mt-10 text-center">
+          <Link
+            to="/services"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-blue-900 hover:text-amber-600 transition-colors"
+          >
+            View all garage door services <ArrowRight size={14} />
+          </Link>
+        </div>
+
         {/* ── Trust Stats Strip */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -109,7 +118,7 @@ export default function ServicesGrid() {
             { value: "Same-Day", label: "Parts & Labor",              sub: "Fully stocked truck every call" },
             { value: "100%",     label: "Satisfaction Guarantee",   sub: "We'll make it right, every time" },
             { value: "Same Day", label: "Emergency Response",       sub: "Sunday – Friday availability" },
-            { value: "8 Cities", label: "Eastside Coverage",        sub: "Kirkland, Bellevue & more" },
+            { value: "14 Cities", label: "Service Area",            sub: "Kirkland, Bellevue, Seattle & more" },
           ].map((stat) => (
             <div
               key={stat.label}
