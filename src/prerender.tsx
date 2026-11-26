@@ -10,6 +10,7 @@ import { SeoCollectorContext, CollectedSeo } from "./lib/seo-collector";
 // Static imports — no lazy() so renderToString gets real components
 import Index from "./pages/Index";
 import QuotePage from "./pages/QuotePage";
+import GalleryPage from "./pages/GalleryPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
 import PrivacyPage from "./pages/PrivacyPage";
@@ -41,6 +42,11 @@ import BothellLocation from "./pages/locations/BothellLocation";
 import WoodinvilleLocation from "./pages/locations/WoodinvilleLocation";
 import KenmoreLocation from "./pages/locations/KenmoreLocation";
 import SeattleLocation from "./pages/locations/SeattleLocation";
+import IssaquahLocation from "./pages/locations/IssaquahLocation";
+import RentonLocation from "./pages/locations/RentonLocation";
+import ShorelineLocation from "./pages/locations/ShorelineLocation";
+import MillCreekLocation from "./pages/locations/MillCreekLocation";
+import MountlakeTerraceLocation from "./pages/locations/MountlakeTerraceLocation";
 import BlogIndex from "./pages/BlogIndex";
 import EmergencyRepairPage from "./pages/EmergencyRepairPage";
 import GarageDoorOpensItselfPage from "./pages/blog/GarageDoorOpensItselfPage";
@@ -66,6 +72,8 @@ import NylonVsSteelGarageDoorRollersPage from "./pages/blog/NylonVsSteelGarageDo
 const ALL_ROUTES = [
   "/",
   "/emergency-garage-door-repair",
+  "/quote",
+  "/gallery",
   "/about",
   "/contact",
   "/privacy",
@@ -97,6 +105,11 @@ const ALL_ROUTES = [
   "/locations/woodinville-wa",
   "/locations/kenmore-wa",
   "/locations/seattle-wa",
+  "/locations/issaquah-wa",
+  "/locations/renton-wa",
+  "/locations/shoreline-wa",
+  "/locations/mill-creek-wa",
+  "/locations/mountlake-terrace-wa",
   "/blog/garage-door-opens-by-itself",
   "/blog/spring-replacement-cost-factors",
   "/blog/best-garage-door-opener-pnw",
@@ -130,6 +143,7 @@ function ServerApp({ url }: { url: string }) {
               <Route path="/" element={<Index />} />
               <Route path="/emergency-garage-door-repair" element={<EmergencyRepairPage />} />
               <Route path="/quote" element={<QuotePage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
@@ -180,6 +194,11 @@ function ServerApp({ url }: { url: string }) {
               <Route path="/locations/woodinville-wa" element={<WoodinvilleLocation />} />
               <Route path="/locations/kenmore-wa" element={<KenmoreLocation />} />
               <Route path="/locations/seattle-wa" element={<SeattleLocation />} />
+              <Route path="/locations/issaquah-wa" element={<IssaquahLocation />} />
+              <Route path="/locations/renton-wa" element={<RentonLocation />} />
+              <Route path="/locations/shoreline-wa" element={<ShorelineLocation />} />
+              <Route path="/locations/mill-creek-wa" element={<MillCreekLocation />} />
+              <Route path="/locations/mountlake-terrace-wa" element={<MountlakeTerraceLocation />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </div>

@@ -85,11 +85,17 @@ const BUSINESS = {
     "Kirkland",
     "Bellevue",
     "Redmond",
+    "Seattle",
     "Mercer Island",
-    "Lynnwood",
+    "Renton",
+    "Issaquah",
+    "Shoreline",
     "Bothell",
-    "Woodinville",
     "Kenmore",
+    "Woodinville",
+    "Lynnwood",
+    "Mill Creek",
+    "Mountlake Terrace",
   ],
   sameAs: [
     "https://secure.lni.wa.gov/verify/Detail.aspx?UBI=604837882",
@@ -100,7 +106,9 @@ const BUSINESS = {
 // SCHEMA BUILDERS
 // ─────────────────────────────────────────────
 
-function buildLocalBusinessSchema(cityName?: string) {
+const WASHINGTON_STATE = { "@type": "State", name: "Washington" };
+
+function buildLocalBusinessSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
@@ -126,7 +134,8 @@ function buildLocalBusinessSchema(cityName?: string) {
     address: {
       "@type": "PostalAddress",
       streetAddress: "12550 120th Ave NE, Unit 732",
-      addressLocality: cityName || BUSINESS.addressLocality,
+      // Always the real Kirkland address — the city a page targets goes in areaServed, never here (NAP consistency)
+      addressLocality: BUSINESS.addressLocality,
       addressRegion: BUSINESS.addressRegion,
       postalCode: BUSINESS.postalCode,
       addressCountry: BUSINESS.addressCountry,
@@ -136,17 +145,11 @@ function buildLocalBusinessSchema(cityName?: string) {
       latitude: BUSINESS.geo.latitude,
       longitude: BUSINESS.geo.longitude,
     },
-    areaServed: [
-      { "@type": "City", name: "Seattle",       addressRegion: "WA", addressCountry: "US" },
-      { "@type": "City", name: "Kirkland",      addressRegion: "WA", addressCountry: "US" },
-      { "@type": "City", name: "Bellevue",      addressRegion: "WA", addressCountry: "US" },
-      { "@type": "City", name: "Redmond",       addressRegion: "WA", addressCountry: "US" },
-      { "@type": "City", name: "Mercer Island", addressRegion: "WA", addressCountry: "US" },
-      { "@type": "City", name: "Lynnwood",      addressRegion: "WA", addressCountry: "US" },
-      { "@type": "City", name: "Bothell",       addressRegion: "WA", addressCountry: "US" },
-      { "@type": "City", name: "Woodinville",   addressRegion: "WA", addressCountry: "US" },
-      { "@type": "City", name: "Kenmore",       addressRegion: "WA", addressCountry: "US" },
-    ],
+    areaServed: BUSINESS.areaServed.map((name) => ({
+      "@type": "City",
+      name,
+      containedInPlace: WASHINGTON_STATE,
+    })),
     priceRange: BUSINESS.priceRange,
     currenciesAccepted: BUSINESS.currenciesAccepted,
     paymentAccepted: BUSINESS.paymentAccepted,
@@ -219,8 +222,7 @@ function buildServiceSchema(
     areaServed: {
       "@type": "City",
       name: city,
-      addressRegion: "WA",
-      addressCountry: "US",
+      containedInPlace: WASHINGTON_STATE,
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -355,7 +357,7 @@ function buildSchemas(props: SEOHeadProps): object[] {
   const schemas: object[] = [];
 
   if (pageType === "home") schemas.push(buildWebSiteSchema());
-  schemas.push(buildLocalBusinessSchema(cityName));
+  schemas.push(buildLocalBusinessSchema());
 
   if (
     (pageType === "service" || pageType === "location") &&
@@ -553,7 +555,7 @@ export default function SEOHead(props: SEOHeadProps) {
     }
 
     // ── Schema: LocalBusiness (every page)
-    injectSchema("schema-localbusiness", buildLocalBusinessSchema(cityName));
+    injectSchema("schema-localbusiness", buildLocalBusinessSchema());
 
     // ── Schema: Service (service + location pages)
     if (

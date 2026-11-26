@@ -189,7 +189,6 @@ Zeus recommends the appropriate solution for your specific home configuration an
 
       breadcrumbs={[
         { name: "Home", url: "/" },
-        { name: "Services", url: "/services" },
         { name: "Noise Reduction", url: "/services/noise-reduction" },
       ]}
     />

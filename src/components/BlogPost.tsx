@@ -360,14 +360,7 @@ export default function BlogPost({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-[1fr_340px] gap-10 xl:gap-14 items-start">
 
-              <article
-                className="min-w-0"
-                itemScope
-                itemType="https://schema.org/Article"
-              >
-                <meta itemProp="headline" content={title} />
-                <meta itemProp="datePublished" content={datePublished} />
-                <meta itemProp="author" content={authorName} />
+              <article className="min-w-0">
 
                 {/* ⭐ DIRECT ANSWER — featured snippet target */}
                 <FadeIn>
@@ -396,7 +389,6 @@ export default function BlogPost({
                 {/* Article content */}
                 <FadeIn delay={0.05}>
                   <div
-                    itemProp="articleBody"
                     className="
                       prose prose-lg prose-slate max-w-none
                       prose-headings:font-playfair prose-headings:text-navy prose-headings:tracking-tight

@@ -147,7 +147,7 @@ function FadeIn({
 
 const BREADCRUMBS = [
   { name: "Home", url: "/" },
-  { name: "Service Areas", url: "/locations" },
+  { name: "Service Areas", url: "/service-area" },
   { name: "Woodinville, WA", url: "/locations/woodinville-wa" },
 ];
 

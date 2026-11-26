@@ -52,7 +52,7 @@ export default function AboutPage() {
     <>
       <SEOHead
         title="About Zeus Garage Doors | Eastside WA Experts"
-        description="Learn about Zeus Garage Doors — a locally owned garage door repair company serving Seattle, Kirkland, Bellevue, Redmond, and the greater Eastside. Licensed and insured in Washington state."
+        description="Zeus Garage Doors is a locally owned garage door repair company in Kirkland, WA, serving Seattle and the Eastside. Licensed and insured in Washington state."
         canonical="/about"
         pageType="about"
         breadcrumbs={[
@@ -203,6 +203,11 @@ export default function AboutPage() {
               { name: "Woodinville", href: "/locations/woodinville-wa" },
               { name: "Kenmore", href: "/locations/kenmore-wa" },
               { name: "Seattle", href: "/locations/seattle-wa" },
+              { name: "Issaquah", href: "/locations/issaquah-wa" },
+              { name: "Renton", href: "/locations/renton-wa" },
+              { name: "Shoreline", href: "/locations/shoreline-wa" },
+              { name: "Mill Creek", href: "/locations/mill-creek-wa" },
+              { name: "Mountlake Terrace", href: "/locations/mountlake-terrace-wa" },
             ].map((city) => (
               <Link
                 key={city.href}

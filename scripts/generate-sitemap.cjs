@@ -25,8 +25,7 @@ const PAGES = [
   { url: "/about",                                changefreq: "monthly", priority: "0.7" },
   { url: "/quote",                      changefreq: "monthly", priority: "0.9" },
   { url: "/contact",                    changefreq: "monthly", priority: "0.8" },
-  { url: "/privacy",                    changefreq: "yearly",  priority: "0.3" },
-  { url: "/terms",                      changefreq: "yearly",  priority: "0.3" },
+  // /privacy and /terms are noindex — a sitemap must list only indexable URLs, so they stay out
   { url: "/blog",                       changefreq: "weekly",  priority: "0.7" },
   { url: "/safety-checklist",            changefreq: "monthly", priority: "0.8" },
   { url: "/local-faq",                   changefreq: "monthly", priority: "0.7" },
@@ -58,6 +57,11 @@ const PAGES = [
   { url: "/locations/woodinville-wa",   changefreq: "monthly", priority: "0.8" },
   { url: "/locations/kenmore-wa",       changefreq: "monthly", priority: "0.8" },
   { url: "/locations/seattle-wa",       changefreq: "monthly", priority: "0.9" },
+  { url: "/locations/issaquah-wa",      changefreq: "monthly", priority: "0.8" },
+  { url: "/locations/renton-wa",        changefreq: "monthly", priority: "0.8" },
+  { url: "/locations/shoreline-wa",     changefreq: "monthly", priority: "0.8" },
+  { url: "/locations/mill-creek-wa",    changefreq: "monthly", priority: "0.8" },
+  { url: "/locations/mountlake-terrace-wa", changefreq: "monthly", priority: "0.8" },
 
   // ── Service Area
   { url: "/service-area", changefreq: "monthly", priority: "0.8" },

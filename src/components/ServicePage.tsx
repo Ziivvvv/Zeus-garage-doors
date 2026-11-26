@@ -72,6 +72,11 @@ const CITIES = [
   { name: "Woodinville", href: "/locations/woodinville-wa" },
   { name: "Kenmore", href: "/locations/kenmore-wa" },
   { name: "Seattle", href: "/locations/seattle-wa" },
+  { name: "Issaquah", href: "/locations/issaquah-wa" },
+  { name: "Renton", href: "/locations/renton-wa" },
+  { name: "Shoreline", href: "/locations/shoreline-wa" },
+  { name: "Mill Creek", href: "/locations/mill-creek-wa" },
+  { name: "Mountlake Terrace", href: "/locations/mountlake-terrace-wa" },
 ];
 
 // ─────────────────────────────────────────────
@@ -107,38 +112,23 @@ function FadeIn({
 function Breadcrumbs({ items }: { items: { name: string; url: string }[] }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
-      <ol
-        className="flex flex-wrap items-center gap-2 text-sm text-white/60"
-        itemScope
-        itemType="https://schema.org/BreadcrumbList"
-      >
+      <ol className="flex flex-wrap items-center gap-2 text-sm text-white/60">
         {items.map((item, i) => (
-          <li
-            key={item.url}
-            itemScope
-            itemProp="itemListElement"
-            itemType="https://schema.org/ListItem"
-            className="flex items-center gap-2"
-          >
+          <li key={item.url} className="flex items-center gap-2">
             {i > 0 && (
               <svg className="w-3 h-3 text-white/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             )}
             {i === items.length - 1 ? (
-              <span className="text-white/90 font-medium" itemProp="name">
+              <span className="text-white/90 font-medium">
                 {item.name}
               </span>
             ) : (
-              <Link
-                to={item.url}
-                className="hover:text-white transition-colors"
-                itemProp="item"
-              >
-                <span itemProp="name">{item.name}</span>
+              <Link to={item.url} className="hover:text-white transition-colors">
+                {item.name}
               </Link>
             )}
-            <meta itemProp="position" content={String(i + 1)} />
           </li>
         ))}
       </ol>
@@ -400,9 +390,11 @@ export default function ServicePage({
                   <h2 className="text-2xl lg:text-3xl font-bold text-navy font-playfair mb-4">
                     {block.heading}
                   </h2>
-                  <p className="text-charcoal leading-relaxed text-base lg:text-lg whitespace-pre-line">
-                    {block.body}
-                  </p>
+                  {/* body is static page copy that may contain inline <a> links — it must render as HTML, not text */}
+                  <p
+                    className="text-charcoal leading-relaxed text-base lg:text-lg whitespace-pre-line [&_a]:text-forest [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-forest-dark"
+                    dangerouslySetInnerHTML={{ __html: block.body }}
+                  />
                 </FadeIn>
               ))}
             </div>
@@ -495,7 +487,7 @@ export default function ServicePage({
                 Need {serviceName} Today?
               </h2>
               <p className="text-navy text-lg mb-8">
-                Searching for garage door repair near me? Zeus Garage Doors serves Seattle, Kirkland, Bellevue, Redmond, Bothell, Woodinville, Kenmore, Lynnwood, and Mercer Island. Same-day service available — we come to you with flat-rate pricing.
+                Searching for garage door repair near me? Zeus Garage Doors serves Seattle, Kirkland, Bellevue, Redmond, Mercer Island, Renton, Issaquah, Shoreline, Bothell, Kenmore, Woodinville, Lynnwood, Mill Creek, and Mountlake Terrace. Same-day service available — we come to you with flat-rate pricing.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a

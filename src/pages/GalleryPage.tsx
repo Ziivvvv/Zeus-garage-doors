@@ -80,7 +80,7 @@ export default function GalleryPage() {
     <>
       <SEOHead
         title="Project Gallery | Zeus Garage Doors – Kirkland, WA"
-        description="Real photos of garage door installations, repairs, spring replacements, and opener installs completed by Zeus Garage Doors across Kirkland, Bellevue, Redmond, and the Eastside."
+        description="Real photos of garage door installations, spring replacements, and opener installs by Zeus Garage Doors across Kirkland, Bellevue, Redmond, and the Eastside."
         canonical="/gallery"
         pageType="about"
         ogImage="https://zeusgaragedoorswa.com/og-hero.webp"

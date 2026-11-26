@@ -352,9 +352,9 @@ export const GENERAL_FAQS: FAQItem[] = [
   {
     question: "Do you offer same-day garage door repair in Kirkland, WA?",
     answer:
-      "Yes — same-day service is our standard, not an upsell. When you call Zeus Garage Doors, we schedule a same-day appointment whenever possible. We serve Kirkland, Bellevue, Redmond, Mercer Island, Lynnwood, Bothell, and Woodinville.",
+      "Yes — same-day service is our standard, not an upsell. When you call Zeus Garage Doors, we schedule a same-day appointment whenever possible. We serve Kirkland, Bellevue, Redmond, Seattle, Mercer Island, Renton, Issaquah, Shoreline, Bothell, Kenmore, Woodinville, Lynnwood, Mill Creek, and Mountlake Terrace.",
     schemaAnswer:
-      "Yes. Same-day service is standard at Zeus Garage Doors across Kirkland, Bellevue, Redmond, and the greater Eastside WA area.",
+      "Yes. Same-day service is standard at Zeus Garage Doors across Kirkland, Bellevue, Redmond, Seattle, and 10 more cities in King and South Snohomish County.",
   },
   {
     question: "Are you licensed and insured in Washington state?",

@@ -196,7 +196,6 @@ For Kirkland homeowners who want to check their door balance between tune-up vis
 
       breadcrumbs={[
         { name: "Home", url: "/" },
-        { name: "Services", url: "/services" },
         { name: "Tune-Up & Maintenance", url: "/services/garage-door-tune-up" },
       ]}
     />

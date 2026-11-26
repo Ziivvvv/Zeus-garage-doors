@@ -101,7 +101,6 @@ If your current opener lacks battery backup, myQ smart home connectivity, or rol
       ]}
       breadcrumbs={[
         { name: "Home", url: "/" },
-        { name: "Services", url: "/services" },
         { name: "Opener Repair", url: "/services/opener-repair" }
       ]}
     />

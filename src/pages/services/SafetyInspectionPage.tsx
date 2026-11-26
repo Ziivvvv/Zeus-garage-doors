@@ -196,7 +196,6 @@ Zeus schedules inspection appointments with 24–48 hours notice across Kirkland
 
       breadcrumbs={[
         { name: "Home", url: "/" },
-        { name: "Services", url: "/services" },
         { name: "Safety Inspection", url: "/services/safety-inspection" },
       ]}
     />

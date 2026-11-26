@@ -28,7 +28,7 @@ const HOME_SCHEMA_FAQS: FAQItem[] = [
   {
     question: "Who do I call for emergency garage door repair near me in Washington?",
     answer:
-      "Call Zeus Garage Doors at 425-448-6443 for emergency garage door repair across Seattle and the Eastside of Washington state — Kirkland, Bellevue, Redmond, Bothell, Woodinville, Kenmore, and Mercer Island. Same-day dispatch, Sunday through Friday.",
+      "Call Zeus Garage Doors at 425-448-6443 for emergency garage door repair across Seattle, the Eastside, and South Snohomish County — Kirkland, Bellevue, Redmond, Mercer Island, Renton, Issaquah, Shoreline, Bothell, Kenmore, Woodinville, Lynnwood, Mill Creek, and Mountlake Terrace. Same-day dispatch, Sunday through Friday.",
   },
   {
     question: "Can a garage door be fixed the same day in Kirkland WA?",

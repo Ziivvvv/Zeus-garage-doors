@@ -65,6 +65,11 @@ const LOCATIONS_NAV = [
   { label: "Woodinville, WA", href: "/locations/woodinville-wa" },
   { label: "Kenmore, WA", href: "/locations/kenmore-wa" },
   { label: "Seattle, WA", href: "/locations/seattle-wa" },
+  { label: "Issaquah, WA", href: "/locations/issaquah-wa" },
+  { label: "Renton, WA", href: "/locations/renton-wa" },
+  { label: "Shoreline, WA", href: "/locations/shoreline-wa" },
+  { label: "Mill Creek, WA", href: "/locations/mill-creek-wa" },
+  { label: "Mountlake Terrace, WA", href: "/locations/mountlake-terrace-wa" },
 ];
 
 const PRIMARY_NAV = [
@@ -83,9 +88,10 @@ interface DropdownProps {
   isOpen: boolean;
   items: { label: string; href: string; description?: string }[];
   onClose: () => void;
+  twoColumns?: boolean;
 }
 
-function Dropdown({ isOpen, items, onClose }: DropdownProps) {
+function Dropdown({ isOpen, items, onClose, twoColumns = false }: DropdownProps) {
   return (
     <AnimatePresence>
       {isOpen && (
@@ -94,7 +100,9 @@ function Dropdown({ isOpen, items, onClose }: DropdownProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.18, ease: "easeOut" }}
-          className="absolute top-full left-0 mt-2 w-72 bg-white rounded-xl shadow-2xl border border-slate-100 overflow-hidden z-50"
+          className={`absolute top-full left-0 mt-2 max-h-[calc(100vh-9rem)] overflow-y-auto bg-white rounded-xl shadow-2xl border border-slate-100 z-50 ${
+            twoColumns ? "w-[30rem] grid grid-cols-2" : "w-72"
+          }`}
           role="menu"
           aria-label="Submenu"
         >
@@ -364,6 +372,7 @@ export default function Navbar() {
                   isOpen={locationsOpen}
                   items={LOCATIONS_NAV}
                   onClose={() => setLocationsOpen(false)}
+                  twoColumns
                 />
               </div>
 

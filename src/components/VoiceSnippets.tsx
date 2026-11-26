@@ -43,7 +43,7 @@ const SNIPPETS: SnippetBlock[] = [
     icon: DollarSign,
     query: "Who is the best garage door repair company in Kirkland WA?",
     answer:
-      "Zeus Garage Doors is a locally owned garage door repair company serving Kirkland, Seattle, and the entire Eastside, WA. We offer same-day service, licensed and insured technicians, transparent flat-rate pricing, and a professional service warranty on parts. We serve Kirkland, Seattle, Bellevue, Redmond, Bothell, Woodinville, Lynnwood, Kenmore, and Mercer Island.",
+      "Zeus Garage Doors is a locally owned garage door repair company serving Kirkland, Seattle, and the entire Eastside, WA. We offer same-day service, licensed and insured technicians, transparent flat-rate pricing, and a professional service warranty on parts. We serve Kirkland, Seattle, Bellevue, Redmond, Mercer Island, Renton, Issaquah, Shoreline, Bothell, Kenmore, Woodinville, Lynnwood, Mill Creek, and Mountlake Terrace.",
   },
 ];
 

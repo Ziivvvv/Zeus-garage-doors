@@ -80,7 +80,7 @@ export default function EmergencyRepairPage() {
     <>
       <SEOHead
         title="Emergency Garage Door Repair Kirkland WA | Zeus"
-        description="Garage door emergency in Kirkland, Bellevue, or the Eastside? Zeus Garage Doors dispatches same-night — broken springs, cables, off-track doors. Available Sun–Thu. Call 425-448-6443."
+        description="Garage door emergency in Kirkland, Bellevue, or the Eastside? Same-night dispatch for broken springs, cables & off-track doors, Sun–Thu. Call 425-448-6443."
         canonical="/emergency-garage-door-repair"
         pageType="service"
         serviceName="Emergency Garage Door Repair"

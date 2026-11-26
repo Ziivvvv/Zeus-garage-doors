@@ -248,7 +248,7 @@ export default function BlogIndex() {
                   Seattle & Eastside's Trusted Garage Door Repair Resource
                 </h2>
                 <p className="text-charcoal/70 mb-4 leading-relaxed">
-                  Zeus Garage Doors is a locally owned and operated garage door repair company based in Kirkland, WA. We serve Seattle, Bellevue, Redmond, Bothell, Woodinville, Kenmore, Lynnwood, Mercer Island, and the entire Eastside of Washington state. Our technicians are licensed and insured — and every repair carries a professional service warranty on parts.
+                  Zeus Garage Doors is a locally owned and operated garage door repair company based in Kirkland, WA. We serve Seattle, Bellevue, Redmond, Mercer Island, Renton, Issaquah, Shoreline, Bothell, Kenmore, Woodinville, Lynnwood, Mill Creek, and Mountlake Terrace. Our technicians are licensed and insured — and every repair carries a professional service warranty on parts.
                 </p>
                 <p className="text-charcoal/70 mb-4 leading-relaxed">
                   This blog exists because we believe an informed homeowner makes better decisions. Garage door repair is not complicated when you understand the basics: how springs counterbalance door weight, why cable failure is a safety emergency, and what separates a belt-drive opener from a chain-drive unit in the Pacific Northwest's damp climate.

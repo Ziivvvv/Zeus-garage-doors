@@ -180,7 +180,6 @@ Zeus Garage Doors offers <a href="/services/garage-door-tune-up">21-point garage
       ]}
       breadcrumbs={[
         { name: "Home", url: "/" },
-        { name: "Services", url: "/services" },
         { name: "Spring Replacement", url: "/services/spring-replacement" },
       ]}
     />

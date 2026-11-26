@@ -18,9 +18,9 @@ src/
   components/    # Reusable UI (QuoteForm, SEOHead, Navbar, Footer, etc.)
   components/ui/ # shadcn/ui library components — don't hand-edit these
   pages/         # One file per route
-    locations/   # 9 city pages (Kirkland, Bellevue, Seattle, etc.)
-    services/    # 6 service pages (spring, opener, cable, etc.)
-    blog/        # 3 specific blog posts + Blog index
+    locations/   # 14 city pages (Kirkland, Bellevue, Seattle, etc.)
+    services/    # 15 service pages (spring, opener, cable, etc.)
+    blog/        # 18 blog posts (Blog index lives in pages/BlogIndex.tsx)
   hooks/         # use-mobile, use-toast
   lib/           # cn() utility only
 public/          # Static assets, sitemap.xml, robots.txt
@@ -37,9 +37,13 @@ npm run test       # Vitest
 
 ## Key conventions
 - Every page exports a default component and receives `SEOHead` with full schema markup
-- Location pages follow the pattern in `src/pages/locations/KirklandWA.tsx`
-- Service pages follow the pattern in `src/pages/services/SpringReplacement.tsx`
-- When adding a new page, also add it to `scripts/generate-sitemap.cjs` PAGES array
+- Location pages follow the pattern in `src/pages/locations/KirklandLocation.tsx` — one standalone file per city, with city-specific copy (never a find-and-replace clone)
+- Service pages follow the pattern in `src/pages/services/SpringReplacementPage.tsx`
+- When adding a new page, register it in three places or it ships broken: the lazy route in `src/App.tsx`; the import, `ALL_ROUTES` entry, and route in `src/prerender.tsx` (without this it is not prerendered and crawlers get the homepage HTML); and the PAGES array in `scripts/generate-sitemap.cjs`
+- When adding a city, also add it to every city list: `BUSINESS.areaServed` in `SEOHead.tsx`, `LOCATIONS_NAV` in `Navbar.tsx`, `LOCATIONS` and the city matrix in `Footer.tsx`, `CITIES` in `ServicePage.tsx` and `ServiceAreaPage.tsx`, `CommunitiesGrid.tsx`, the city chips on the About / Contact / Quote pages, and `public/llms.txt`
+- The LocalBusiness schema address is always the real Kirkland address. Cities we serve go in `areaServed` — never in the address (NAP consistency)
+- Structured data is JSON-LD only, emitted by `SEOHead`. Don't add microdata (`itemScope` / `itemProp`) — it creates duplicate entities
+- Internal links must point at real routes and canonical URLs end with a trailing slash. There is no `/locations` or `/services` index page — the city hub is `/service-area`
 - Brand colors: Navy `#1B2A3B`, Gold `#C9A84C` — use Tailwind aliases `navy-*` / `gold-*`
 
 ## What's intentionally not strict

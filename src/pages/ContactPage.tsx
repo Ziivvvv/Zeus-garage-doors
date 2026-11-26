@@ -271,6 +271,11 @@ export default function ContactPage() {
                 { name: "Kenmore, WA", href: "/locations/kenmore-wa" },
                 { name: "Lynnwood, WA", href: "/locations/lynnwood-wa" },
                 { name: "Mercer Island, WA", href: "/locations/mercer-island-wa" },
+                { name: "Issaquah, WA", href: "/locations/issaquah-wa" },
+                { name: "Renton, WA", href: "/locations/renton-wa" },
+                { name: "Shoreline, WA", href: "/locations/shoreline-wa" },
+                { name: "Mill Creek, WA", href: "/locations/mill-creek-wa" },
+                { name: "Mountlake Terrace, WA", href: "/locations/mountlake-terrace-wa" },
               ].map(({ name, href }) => (
                 <Link key={href} to={href} className="inline-flex items-center gap-1.5 text-sm font-medium text-primary bg-primary/8 hover:bg-primary/15 rounded-full px-3 py-1 transition-colors">
                   <MapPin className="w-3 h-3" />

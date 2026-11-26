@@ -145,7 +145,7 @@ export default function QuotePage() {
               Free Quotes Across King & Snohomish Counties
             </h2>
             <p className="text-slate-600 mb-5">
-              We provide free, same-day garage door repair quotes across the entire Seattle metro and Eastside. Our Kirkland-based technicians dispatch to Seattle, Bellevue, Redmond, Bothell, Woodinville, Kenmore, Lynnwood, and Mercer Island. If you are searching for garage door repair near me in King or Snohomish County, we almost certainly serve your neighborhood.
+              We provide free, same-day garage door repair quotes across the entire Seattle metro and Eastside. Our Kirkland-based technicians dispatch to Seattle, Bellevue, Redmond, Mercer Island, Renton, Issaquah, Shoreline, Bothell, Kenmore, Woodinville, Lynnwood, Mill Creek, and Mountlake Terrace. If you are searching for garage door repair near me in King or Snohomish County, we almost certainly serve your neighborhood.
             </p>
             <div className="flex flex-wrap gap-2">
               {[
@@ -158,6 +158,11 @@ export default function QuotePage() {
                 { name: "Kenmore", href: "/locations/kenmore-wa" },
                 { name: "Lynnwood", href: "/locations/lynnwood-wa" },
                 { name: "Mercer Island", href: "/locations/mercer-island-wa" },
+                { name: "Issaquah", href: "/locations/issaquah-wa" },
+                { name: "Renton", href: "/locations/renton-wa" },
+                { name: "Shoreline", href: "/locations/shoreline-wa" },
+                { name: "Mill Creek", href: "/locations/mill-creek-wa" },
+                { name: "Mountlake Terrace", href: "/locations/mountlake-terrace-wa" },
               ].map(({ name, href }) => (
                 <Link key={href} to={href} className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-full px-3 py-1 transition-colors border border-amber-100">
                   <MapPin className="w-3 h-3" />

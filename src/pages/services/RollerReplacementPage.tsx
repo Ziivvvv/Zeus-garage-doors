@@ -191,7 +191,6 @@ For Kirkland homeowners who want a complete system service rather than just roll
 
       breadcrumbs={[
         { name: "Home", url: "/" },
-        { name: "Services", url: "/services" },
         { name: "Roller Replacement", url: "/services/roller-replacement" },
       ]}
     />

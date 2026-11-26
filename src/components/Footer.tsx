@@ -36,6 +36,11 @@ const LOCATIONS = [
   { label: "Woodinville, WA", href: "/locations/woodinville-wa" },
   { label: "Kenmore, WA", href: "/locations/kenmore-wa" },
   { label: "Seattle, WA", href: "/locations/seattle-wa" },
+  { label: "Issaquah, WA", href: "/locations/issaquah-wa" },
+  { label: "Renton, WA", href: "/locations/renton-wa" },
+  { label: "Shoreline, WA", href: "/locations/shoreline-wa" },
+  { label: "Mill Creek, WA", href: "/locations/mill-creek-wa" },
+  { label: "Mountlake Terrace, WA", href: "/locations/mountlake-terrace-wa" },
 ];
 
 const NEIGHBORHOODS = [
@@ -57,6 +62,11 @@ const NEIGHBORHOODS = [
   { label: "Canyon Park, Bothell", href: "/locations/bothell-wa" },
   { label: "Meadowdale, Lynnwood", href: "/locations/lynnwood-wa" },
   { label: "Alderwood, Lynnwood", href: "/locations/lynnwood-wa" },
+  { label: "Issaquah Highlands", href: "/locations/issaquah-wa" },
+  { label: "Kennydale, Renton", href: "/locations/renton-wa" },
+  { label: "Richmond Beach, Shoreline", href: "/locations/shoreline-wa" },
+  { label: "Town Center, Mill Creek", href: "/locations/mill-creek-wa" },
+  { label: "Lake Ballinger, Mountlake Terrace", href: "/locations/mountlake-terrace-wa" },
 ];
 
 const COMPANY = [
@@ -99,7 +109,7 @@ function FooterLinkList({
       </h3>
       <ul className="space-y-2">
         {links.map((link) => (
-          <li key={link.href}>
+          <li key={link.label}>
             <Link
               to={link.href}
               className="text-white/70 hover:text-white text-sm transition-colors leading-relaxed"
@@ -120,8 +130,6 @@ export default function Footer() {
     <footer
       role="contentinfo"
       className="bg-navy text-white"
-      itemScope
-      itemType="https://schema.org/LocalBusiness"
     >
       {/* ── TRUST BAR */}
       <div className="border-b border-white/10 py-5">
@@ -163,26 +171,17 @@ export default function Footer() {
               />
             </Link>
 
-            <address
-              className="not-italic text-white/70 text-sm space-y-2 mb-5 text-center md:text-left"
-              itemScope
-              itemType="https://schema.org/PostalAddress"
-            >
+            <address className="not-italic text-white/70 text-sm space-y-2 mb-5 text-center md:text-left">
               <p>
-                <strong className="text-white" itemProp="name">
+                <strong className="text-white">
                   Zeus Garage Doors and Gate Repair LLC
                 </strong>
               </p>
-              <p itemProp="addressLocality">
-                Kirkland,{" "}
-                <span itemProp="addressRegion">WA</span>{" "}
-                <span itemProp="postalCode">98034</span>
-              </p>
+              <p>Kirkland, WA 98034</p>
               <p>
                 <a
                   href="tel:+14254486443"
                   className="text-gold hover:text-white transition-colors font-semibold"
-                  itemProp="telephone"
                   aria-label="Call Zeus Garage Doors"
                 >
                   425-448-6443
@@ -192,7 +191,6 @@ export default function Footer() {
                 <a
                   href="mailto:info@zeusgaragedoorswa.com"
                   className="text-white/60 hover:text-white transition-colors text-xs"
-                  itemProp="email"
                 >
                   info@zeusgaragedoorswa.com
                 </a>
@@ -235,6 +233,11 @@ export default function Footer() {
               { text: "Garage Door Repair Mercer Island", href: "/locations/mercer-island-wa" },
               { text: "Garage Door Repair Woodinville WA", href: "/locations/woodinville-wa" },
               { text: "Garage Door Repair Kenmore WA", href: "/locations/kenmore-wa" },
+              { text: "Garage Door Repair Issaquah WA", href: "/locations/issaquah-wa" },
+              { text: "Garage Door Repair Renton WA", href: "/locations/renton-wa" },
+              { text: "Garage Door Repair Shoreline WA", href: "/locations/shoreline-wa" },
+              { text: "Garage Door Repair Mill Creek WA", href: "/locations/mill-creek-wa" },
+              { text: "Garage Door Repair Mountlake Terrace WA", href: "/locations/mountlake-terrace-wa" },
               { text: "Spring Replacement Kirkland", href: "/services/spring-replacement" },
               { text: "Smart Opener Install Bothell WA", href: "/services/opener-repair" },
               { text: "Opener Repair Bellevue WA", href: "/services/opener-repair" },
@@ -283,7 +286,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/40">
           <p>
             © {currentYear} Zeus Garage Doors and Gate Repair LLC. All rights reserved.
-            Serving Kirkland, Bellevue, Redmond, Bothell, Lynnwood, Mercer Island, Woodinville, Kenmore &amp; Seattle.
+            Serving Kirkland, Bellevue, Redmond, Seattle, Mercer Island, Renton, Issaquah, Shoreline, Bothell, Kenmore, Woodinville, Lynnwood, Mill Creek &amp; Mountlake Terrace.
             WA Lic. #ZEUSGGD740KN · Bonded &amp; Insured.
           </p>
           <div className="flex gap-4">

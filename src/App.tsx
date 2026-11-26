@@ -52,6 +52,11 @@ const BothellPage = lazy(() => import("./pages/locations/BothellLocation"));
 const WoodinvillePage = lazy(() => import("./pages/locations/WoodinvilleLocation"));
 const KenmorePage = lazy(() => import("./pages/locations/KenmoreLocation"));
 const SeattlePage = lazy(() => import("./pages/locations/SeattleLocation"));
+const IssaquahPage = lazy(() => import("./pages/locations/IssaquahLocation"));
+const RentonPage = lazy(() => import("./pages/locations/RentonLocation"));
+const ShorelinePage = lazy(() => import("./pages/locations/ShorelineLocation"));
+const MillCreekPage = lazy(() => import("./pages/locations/MillCreekLocation"));
+const MountlakeTerracePage = lazy(() => import("./pages/locations/MountlakeTerraceLocation"));
 
 // Blog
 const BlogIndex = lazy(() => import("./pages/BlogIndex"));
@@ -193,6 +198,11 @@ const App = () => (
               <Route path="/locations/woodinville-wa" element={<WoodinvillePage />} />
               <Route path="/locations/kenmore-wa" element={<KenmorePage />} />
               <Route path="/locations/seattle-wa" element={<SeattlePage />} />
+              <Route path="/locations/issaquah-wa" element={<IssaquahPage />} />
+              <Route path="/locations/renton-wa" element={<RentonPage />} />
+              <Route path="/locations/shoreline-wa" element={<ShorelinePage />} />
+              <Route path="/locations/mill-creek-wa" element={<MillCreekPage />} />
+              <Route path="/locations/mountlake-terrace-wa" element={<MountlakeTerracePage />} />
 
               {/* ── 404 */}
               <Route path="*" element={<NotFound />} />

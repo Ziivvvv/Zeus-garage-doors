@@ -1,7 +1,8 @@
 /**
  * pages/ServiceAreaPage.tsx — Zeus Garage Doors
  * Route: /service-area
- * Shows all 9 service cities with cards, coverage info, and emergency dispatch details.
+ * Shows every service city with cards, coverage info, and emergency dispatch details.
+ * City counts in the copy are derived from CITIES.length — add a city here and they update.
  */
 
 import { Link } from "react-router-dom";
@@ -59,13 +60,40 @@ const CITIES = [
     slug: "kenmore-wa",
     description: "Lake Washington shoreline communities and Kenmore neighborhoods — fast local dispatch.",
   },
+  {
+    name: "Issaquah, WA",
+    slug: "issaquah-wa",
+    description: "Issaquah Highlands, Talus, Squak Mountain, and Olde Town — equipped for hillside homes, steep driveways, and foothills weather.",
+  },
+  {
+    name: "Renton, WA",
+    slug: "renton-wa",
+    description: "Renton Highlands, Kennydale, Fairwood, and Benson Hill — from mid-century tilt-up doors to new construction.",
+  },
+  {
+    name: "Shoreline, WA",
+    slug: "shoreline-wa",
+    description: "Richmond Beach, Innis Arden, Echo Lake, and North City — corrosion-resistant hardware for Puget Sound salt air.",
+  },
+  {
+    name: "Mill Creek, WA",
+    slug: "mill-creek-wa",
+    description: "A direct run up SR 527 from Kirkland — same-day repairs and association-friendly door replacements.",
+  },
+  {
+    name: "Mountlake Terrace, WA",
+    slug: "mountlake-terrace-wa",
+    description: "Low-headroom and single-car garages in post-war neighborhoods, plus new townhomes near the light rail station.",
+  },
 ];
+
+const CITY_COUNT = CITIES.length;
 
 const FAQS = [
   {
     question: "Do you charge extra for locations outside Kirkland?",
     answer:
-      "No travel surcharges for any of our 9 service cities. Flat-rate pricing is assessed on-site after we inspect your door.",
+      `No travel surcharges for any of our ${CITY_COUNT} service cities. Flat-rate pricing is assessed on-site after we inspect your door.`,
   },
   {
     question: "How quickly can you arrive in Bellevue or Seattle?",
@@ -75,12 +103,12 @@ const FAQS = [
   {
     question: "Is emergency repair available in all service cities?",
     answer:
-      "Yes — emergency dispatch is available Sunday through Thursday nights in all 9 service cities. We do not offer Friday night or Saturday night emergency calls.",
+      `Yes — emergency dispatch is available Sunday through Thursday nights in all ${CITY_COUNT} service cities. We do not offer Friday night or Saturday night emergency calls.`,
   },
   {
-    question: "Do you serve areas beyond these 9 cities?",
+    question: `Do you serve areas beyond these ${CITY_COUNT} cities?`,
     answer:
-      "These 9 cities are our primary service area. For locations just outside this list, call us at 425-448-6443 and we'll let you know if we can reach you.",
+      `These ${CITY_COUNT} cities are our primary service area. For locations just outside this list, call us at 425-448-6443 and we'll let you know if we can reach you.`,
   },
 ];
 
@@ -119,7 +147,7 @@ export default function ServiceAreaPage() {
     <>
       <SEOHead
         title="Garage Door Service Area | Zeus Garage Doors — Kirkland WA"
-        description="Zeus Garage Doors serves Kirkland, Bellevue, Seattle, Redmond, Mercer Island, Lynnwood, Bothell, Woodinville, and Kenmore. Same-day service across the Eastside WA and South Snohomish County."
+        description={`Zeus Garage Doors serves ${CITY_COUNT} cities across King and South Snohomish County: Kirkland, Bellevue, Seattle, Redmond, Renton, Issaquah & more. Same-day service.`}
         canonical="/service-area"
         pageType="about"
         breadcrumbs={[
@@ -156,7 +184,7 @@ export default function ServiceAreaPage() {
                 Garage Door Repair Service Area — Eastside WA &amp; South Snohomish County
               </h1>
               <p className="text-white/70 text-xl leading-relaxed">
-                Zeus Garage Doors operates out of Kirkland and serves 9 cities within a 50-mile radius. Same-day availability, flat-rate pricing, no travel surcharges.
+                Zeus Garage Doors operates out of Kirkland and serves {CITY_COUNT} cities within a 50-mile radius. Same-day availability, flat-rate pricing, no travel surcharges.
               </p>
             </motion.div>
           </div>
@@ -170,7 +198,7 @@ export default function ServiceAreaPage() {
                 Cities We Serve
               </h2>
               <p className="text-charcoal text-lg mb-10 max-w-2xl">
-                Click any city below to see local pricing, common repairs, and what our customers say in that area.
+                Click any city below for local service details, common repairs, and the neighborhoods we cover.
               </p>
             </FadeIn>
 
@@ -216,7 +244,7 @@ export default function ServiceAreaPage() {
               <FadeIn delay={0.05}>
                 <div className="space-y-4 text-charcoal leading-relaxed">
                   <p>
-                    Zeus Garage Doors operates within a <strong className="text-navy">50-mile radius of our Kirkland home base</strong>. This covers all of the Eastside — Bellevue, Redmond, Mercer Island, Woodinville, Bothell, and Kenmore — plus South Snohomish County communities like Lynnwood, and extends west across Lake Washington to Seattle.
+                    Zeus Garage Doors operates within a <strong className="text-navy">50-mile radius of our Kirkland home base</strong>. This covers the Eastside — Bellevue, Redmond, Mercer Island, Issaquah, Woodinville, Bothell, and Kenmore — reaches south to Renton and north into South Snohomish County communities like Lynnwood, Mill Creek, and Mountlake Terrace, and extends west across Lake Washington to Seattle and Shoreline.
                   </p>
                   <p>
                     Every city on our service list receives the same flat-rate pricing structure. We never add hidden travel fees because we consider all of these communities our local market.
@@ -237,7 +265,7 @@ export default function ServiceAreaPage() {
                     {[
                       { label: "Service Radius", value: "50 miles from Kirkland" },
                       { label: "Counties Covered", value: "King County, South Snohomish County" },
-                      { label: "Cities Served", value: "9 primary service cities" },
+                      { label: "Cities Served", value: `${CITY_COUNT} primary service cities` },
                       { label: "Same-Day Availability", value: "Most calls within 1–2 hrs" },
                       { label: "Travel Surcharge", value: "None — flat-rate pricing" },
                     ].map((item) => (
@@ -267,7 +295,7 @@ export default function ServiceAreaPage() {
                   Night Emergency Service — Sunday Through Thursday
                 </h2>
                 <p className="text-white/80 text-lg leading-relaxed mb-2">
-                  Garage door emergencies don't wait for business hours. Zeus offers night emergency dispatch for all 9 service cities — <strong className="text-white">Sunday, Monday, Tuesday, Wednesday, and Thursday evenings.</strong>
+                  Garage door emergencies don't wait for business hours. Zeus offers night emergency dispatch for all {CITY_COUNT} service cities —<strong className="text-white">Sunday, Monday, Tuesday, Wednesday, and Thursday evenings.</strong>
                 </p>
                 <p className="text-white/60 text-sm mb-8">
                   Note: Emergency night service is not available Friday or Saturday evenings. For non-urgent weekend needs, we'll schedule you first thing the following business day.
@@ -317,7 +345,7 @@ export default function ServiceAreaPage() {
                 Ready to Book a Repair?
               </h2>
               <p className="text-charcoal text-lg mb-8">
-                Call us or request a quote online. Same-day service available across all 9 cities.
+                Call us or request a quote online. Same-day service available across all {CITY_COUNT} cities.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a

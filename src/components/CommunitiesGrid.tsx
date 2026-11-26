@@ -52,13 +52,16 @@ const communities = [
   },
 ];
 
-const secondaryCities = [
-  { label: "Lynnwood, WA",   href: "/locations/lynnwood-wa" },
-  { label: "Sammamish, WA",  href: "/areas/sammamish-wa" },
-  { label: "Issaquah, WA",   href: "/areas/issaquah-wa" },
-  { label: "Renton, WA",     href: "/areas/renton-wa" },
-  { label: "Newcastle, WA",  href: "/areas/newcastle-wa" },
-  { label: "Clyde Hill, WA", href: "/areas/clyde-hill-wa" },
+// Entries without an href have no city page yet — rendered as plain text, never as a link to a missing route.
+const secondaryCities: { label: string; href?: string }[] = [
+  { label: "Lynnwood, WA",          href: "/locations/lynnwood-wa" },
+  { label: "Issaquah, WA",          href: "/locations/issaquah-wa" },
+  { label: "Renton, WA",            href: "/locations/renton-wa" },
+  { label: "Shoreline, WA",         href: "/locations/shoreline-wa" },
+  { label: "Mill Creek, WA",        href: "/locations/mill-creek-wa" },
+  { label: "Mountlake Terrace, WA", href: "/locations/mountlake-terrace-wa" },
+  { label: "Newcastle, WA" },
+  { label: "Clyde Hill, WA" },
 ];
 
 export default function CommunitiesGrid() {
@@ -110,15 +113,24 @@ export default function CommunitiesGrid() {
             Also Providing Same-Day Garage Door Service To:
           </p>
           <div className="flex flex-wrap justify-center gap-2">
-            {secondaryCities.map(({ label, href }) => (
-              <Link
-                key={label}
-                to={href}
-                className="px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-sm font-medium shadow-sm hover:border-gold/50 hover:text-gold transition-colors duration-200"
-              >
-                {label}
-              </Link>
-            ))}
+            {secondaryCities.map(({ label, href }) =>
+              href ? (
+                <Link
+                  key={label}
+                  to={href}
+                  className="px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-sm font-medium shadow-sm hover:border-gold/50 hover:text-gold transition-colors duration-200"
+                >
+                  {label}
+                </Link>
+              ) : (
+                <span
+                  key={label}
+                  className="px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-sm font-medium shadow-sm"
+                >
+                  {label}
+                </span>
+              )
+            )}
           </div>
         </div>
       </div>

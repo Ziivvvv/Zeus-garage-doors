@@ -190,7 +190,6 @@ Final calibration involves setting the travel limits (exactly where the door sto
 
       breadcrumbs={[
         { name: "Home", url: "/" },
-        { name: "Services", url: "/services" },
         { name: "Opener Installation", url: "/services/manual-to-automatic-conversion" },
       ]}
     />
