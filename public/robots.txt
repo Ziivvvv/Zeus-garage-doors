@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+# Cloudflare-internal endpoints. Email obfuscation rewrites the footer mailto into
+# /cdn-cgi/l/email-protection, which returns 404 to crawlers on every page.
+Disallow: /cdn-cgi/
 
 # AI crawlers — explicitly welcome for search + citation visibility
 User-agent: GPTBot
