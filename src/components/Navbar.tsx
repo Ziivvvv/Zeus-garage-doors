@@ -159,7 +159,7 @@ function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               aria-label="Zeus Garage Doors — Home"
             >
               <img
-                src="/zeus-logo-footer.png"
+                src="/zeus-logo-footer.webp"
                 alt="Zeus Garage Doors"
                 loading="eager"
                 decoding="async"
@@ -311,7 +311,7 @@ export default function Navbar() {
               aria-label="Zeus Garage Doors — Kirkland WA — Home"
             >
               <img
-                src="/zeus-logo-navbar.png"
+                src="/zeus-logo-navbar.webp"
                 alt="Zeus Garage Doors"
                 loading="eager"
                 decoding="async"

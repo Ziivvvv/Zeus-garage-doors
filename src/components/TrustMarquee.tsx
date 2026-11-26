@@ -2,25 +2,25 @@ const brands: { name: string; url: string; logo: string; alt: string }[] = [
   {
     name: "LiftMaster",
     url: "https://www.liftmaster.com/",
-    logo: "/liftmaster-garage-door-opener-logo.png",
+    logo: "/liftmaster-garage-door-opener-logo.webp",
     alt: "LiftMaster garage door opener brand logo - Zeus Garage Doors Washington",
   },
   {
     name: "Genie",
     url: "https://www.geniecompany.com/",
-    logo: "/genie-garage-door-openers-logo.png",
+    logo: "/genie-garage-door-openers-logo.webp",
     alt: "Genie garage door openers logo - Zeus Garage Doors WA",
   },
   {
     name: "Amarr",
     url: "https://www.amarr.com/",
-    logo: "/amarr-residential-garage-doors-logo.png",
+    logo: "/amarr-residential-garage-doors-logo.webp",
     alt: "Amarr residential garage doors logo - Zeus Garage Doors",
   },
   {
     name: "Clopay",
     url: "https://www.clopaydoor.com/",
-    logo: "/clopay-garage-doors-logo.png",
+    logo: "/clopay-garage-doors-logo.webp",
     alt: "Clopay garage doors logo - Zeus Garage Doors Washington",
   },
   {
@@ -32,7 +32,7 @@ const brands: { name: string; url: string; logo: string; alt: string }[] = [
   {
     name: "Wayne Dalton",
     url: "https://www.wayne-dalton.com/",
-    logo: "/wayne-dalton-garage-doors-logo.png",
+    logo: "/wayne-dalton-garage-doors-logo.webp",
     alt: "Wayne Dalton garage doors logo - Washington State",
   },
 ];

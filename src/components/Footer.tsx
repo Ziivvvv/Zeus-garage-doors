@@ -163,7 +163,7 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-3 lg:col-span-1 flex flex-col items-center md:items-start">
             <Link to="/" className="inline-block mb-5" aria-label="Zeus Garage Doors Home">
               <img
-                src="/zeus-logo-footer.png"
+                src="/zeus-logo-footer.webp"
                 alt="Zeus Garage Doors"
                 loading="lazy"
                 decoding="async"
