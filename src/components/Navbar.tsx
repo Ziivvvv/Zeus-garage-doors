@@ -304,7 +304,7 @@ export default function Navbar() {
         className={`fixed top-10 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
             ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-100"
-            : "bg-black/40 backdrop-blur-md"
+            : "bg-navy/90 backdrop-blur-md"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -312,15 +312,33 @@ export default function Navbar() {
 
             <Link
               to="/"
-              className="shrink-0"
+              className="relative shrink-0"
               aria-label="Zeus Garage Doors — Kirkland WA — Home"
             >
+              {/* Gold logo while the bar is dark (top of page), navy once it turns white on scroll */}
+              <img
+                src="/zeus-logo-navbar-gold.webp"
+                alt="Zeus Garage Doors"
+                width={397}
+                height={160}
+                loading="eager"
+                decoding="async"
+                className={`h-10 lg:h-12 w-auto object-contain transition-opacity duration-300 ${
+                  scrolled ? "opacity-0" : "opacity-100"
+                }`}
+              />
               <img
                 src="/zeus-logo-navbar.webp"
                 alt="Zeus Garage Doors"
+                aria-hidden="true"
+                width={397}
+                height={160}
                 loading="eager"
+                fetchPriority="low"
                 decoding="async"
-                className="h-10 lg:h-12 w-auto object-contain"
+                className={`absolute inset-0 h-10 lg:h-12 w-auto object-contain transition-opacity duration-300 ${
+                  scrolled ? "opacity-100" : "opacity-0"
+                }`}
               />
             </Link>
 
