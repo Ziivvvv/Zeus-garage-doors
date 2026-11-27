@@ -1,10 +1,8 @@
-// Every quote request goes three ways at once, so a lead still arrives if one of them is down:
-//  1. the Make.com scenario that emails and texts dispatch
-//  2. straight to the business inbox through FormSubmit (no Make involved)
-//  3. a new row in the "Zeus Leads" Google Sheet, through the sheet's own Apps Script web app
-// Make accepts webhook calls even while its scenario is switched off (they wait in a queue), so a
-// "success" from Make alone does not prove anyone was notified — the other two cover that case.
-const QUOTE_WEBHOOK_URL = "https://hook.us2.make.com/9a2qgfao1orrdhd4e5h8nty15990acz9";
+// Every quote request goes two ways at once, so a lead still arrives if one of them is down:
+//  1. the "Zeus Leads" Google Sheet's own Apps Script web app: adds a row and texts the owner
+//     through Quo (the Quo API key lives only in that script, in the owner's Google account)
+//  2. straight to the business inbox through FormSubmit
+// (Make.com was the old route; it was dropped in Nov 2026 after its scenario silently stopped.)
 const DIRECT_EMAIL_URL = "https://formsubmit.co/ajax/info@zeusgaragedoorswa.com";
 const LEADS_SHEET_URL =
   "https://script.google.com/macros/s/AKfycbyXD5zoi5XwagL6wKlmK-na-MVjp2_NdB4qK0XHm4-6edAu6NgGqaacrws2KZ5aOCBXKw/exec";
@@ -43,11 +41,6 @@ async function post(
   } finally {
     clearTimeout(timer);
   }
-}
-
-async function sendToMake(lead: Record<string, string>): Promise<boolean> {
-  const res = await post(QUOTE_WEBHOOK_URL, JSON.stringify(lead), { "Content-Type": "application/json" });
-  return res?.ok ?? false;
 }
 
 async function sendDirectEmail(lead: Record<string, string>): Promise<boolean> {
@@ -95,7 +88,7 @@ function anyDelivered(routes: Promise<boolean>[]): Promise<boolean> {
  */
 export function sendQuoteRequest(payload: Record<string, string>): Promise<boolean> {
   const lead = { ...payload, page: window.location.pathname };
-  return anyDelivered([sendToMake(lead), sendDirectEmail(lead), sendToSheet(lead)]);
+  return anyDelivered([sendToSheet(lead), sendDirectEmail(lead)]);
 }
 
 // ── Timed quote popup ──────────────────────────────────────────────────────────
