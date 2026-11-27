@@ -65,34 +65,27 @@ export default function AboutPage() {
       <section className="relative bg-background pt-28 pb-20 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,hsl(var(--gold)/0.06),transparent_60%)]" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="text-primary text-sm font-semibold tracking-widest uppercase mb-4"
+          <p
+            className="animate-fade-in text-primary text-sm font-semibold tracking-widest uppercase mb-4"
           >
             About Us
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE_OUT }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-[1.05] text-wrap-balance mb-6"
+          </p>
+          <h1
+            className="animate-fade-up font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-[1.05] text-wrap-balance mb-6"
+            style={{ animationDuration: "0.7s" }}
           >
             Your Eastside Garage Door Experts
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15, ease: EASE_OUT }}
-            className="text-muted-foreground text-lg max-w-2xl leading-relaxed"
+          </h1>
+          <p
+            className="animate-fade-up text-muted-foreground text-lg max-w-2xl leading-relaxed"
+            style={{ animationDelay: "0.15s" }}
           >
             Zeus Garage Doors was founded with a simple belief: homeowners on the
             Eastside deserve honest, expert garage door repair without the
             runaround. No corporate call centers, no bait-and-switch pricing —
             just a local technician who shows up on time, diagnoses the real
             problem, and fixes it right the first time.
-          </motion.p>
+          </p>
         </div>
       </section>
 

@@ -237,11 +237,7 @@ export default function ServicesPage() {
               </ol>
             </nav>
 
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
+            <div className="animate-fade-up">
               <h1 className="text-3xl lg:text-5xl font-bold text-white font-playfair leading-tight mb-6">
                 Garage Door Services in Kirkland &amp; the Eastside
               </h1>
@@ -267,7 +263,7 @@ export default function ServicesPage() {
                   Get a Free Quote
                 </Link>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 

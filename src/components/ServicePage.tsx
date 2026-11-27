@@ -182,23 +182,20 @@ export default function ServicePage({
           className="relative bg-navy pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden"
           aria-label={`${serviceName} hero`}
         >
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-40"
-            style={{ backgroundImage: `url(${heroImage.src})` }}
-            role="presentation"
-            aria-hidden="true"
+          {/* A real <img> (not a CSS background) so the browser finds it in the HTML immediately and the alt text is indexed */}
+          <img
+            src={heroImage.src}
+            alt={heroImage.alt}
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/60 to-navy" aria-hidden="true" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Breadcrumbs items={breadcrumbs} />
 
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="max-w-3xl"
-            >
+            <div className="animate-fade-up max-w-3xl">
               <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
                 Same-Day Service · Kirkland & Eastside WA
               </p>
@@ -240,7 +237,7 @@ export default function ServicePage({
                   Get Free Estimate
                 </Link>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 

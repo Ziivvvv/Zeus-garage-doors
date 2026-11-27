@@ -207,11 +207,7 @@ export default function RentonLocation() {
             </nav>
 
             <div className="grid lg:grid-cols-2 gap-12 items-start">
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-              >
+              <div className="animate-fade-up">
                 <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
                   Renton Highlands · Kennydale · Fairwood · Benson Hill
                 </p>
@@ -262,13 +258,11 @@ export default function RentonLocation() {
                     Free Estimate
                   </Link>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.15 }}
-                className="bg-white rounded-2xl shadow-2xl p-7"
+              <div
+                className="animate-fade-up bg-white rounded-2xl shadow-2xl p-7"
+                style={{ animationDelay: "0.15s" }}
               >
                 <p className="text-gold text-xs font-bold uppercase tracking-widest mb-1">
                   Free Estimate — No Obligation
@@ -280,7 +274,7 @@ export default function RentonLocation() {
                   We'll call you back promptly during business hours (Sun–Fri).
                 </p>
                 <QuoteForm />
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>

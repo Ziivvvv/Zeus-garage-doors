@@ -6,15 +6,17 @@ import "swiper/css";
 import "swiper/css/effect-fade";
 // @ts-expect-error — swiper css module has no type declarations
 import "swiper/css/pagination";
-import { motion } from "framer-motion";
 import { Phone, FileText, Tag } from "lucide-react";
 import { Link } from "react-router-dom";
 import hero1 from "@/assets/hero-1.webp";
 import hero2 from "@/assets/hero-2.webp";
+// Centre 9:16 crops of the same photos: on a portrait phone, object-cover shows only this strip anyway
+import hero1Mobile from "@/assets/hero-1-mobile.webp";
+import hero2Mobile from "@/assets/hero-2-mobile.webp";
 
 const slides = [
-  { img: hero1, headline: "Kirkland & Eastside's Trusted Garage Door Repair", sub: "Same-day emergency service across Kirkland, Bellevue & Mercer Island." },
-  { img: hero2, headline: "Premium Garage Door Installation & Repair", sub: "Certified technicians. LiftMaster, Amarr & Clopay specialist." },
+  { img: hero1, mobileImg: hero1Mobile, headline: "Kirkland & Eastside's Trusted Garage Door Repair", sub: "Same-day emergency service across Kirkland, Bellevue & Mercer Island." },
+  { img: hero2, mobileImg: hero2Mobile, headline: "Premium Garage Door Installation & Repair", sub: "Certified technicians. LiftMaster, Amarr & Clopay specialist." },
 ];
 
 export default function HeroCarousel() {
@@ -31,53 +33,52 @@ export default function HeroCarousel() {
         {slides.map((slide, i) => (
           <SwiperSlide key={i}>
             <div className="relative h-full w-full">
-              <img src={slide.img} alt={slide.headline} loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+              {/* Only the first slide is visible on load; the second must not compete with it for bandwidth */}
+              <picture>
+                <source media="(max-width: 767px)" srcSet={slide.mobileImg} />
+                <img
+                  src={slide.img}
+                  alt={slide.headline}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : "low"}
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              </picture>
               <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/30 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-white via-white/50 to-transparent" />
               <div className="relative z-10 h-full flex items-center pb-16">
                 <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
-                  <motion.p
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2, duration: 0.6 }}
-                    className="text-amber-400 font-semibold text-sm uppercase tracking-widest mb-4"
+                  <p
+                    className="animate-fade-up text-amber-400 font-semibold text-sm uppercase tracking-widest mb-4"
+                    style={{ animationDelay: "0.2s" }}
                   >
                     Zeus Garage Doors
-                  </motion.p>
+                  </p>
                   {i === 0 ? (
-                    <motion.h1
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.35, duration: 0.7 }}
-                      className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.08] mb-6 drop-shadow-lg"
-                      style={{ textWrap: "balance" }}
+                    <h1
+                      className="animate-fade-up font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.08] mb-6 drop-shadow-lg"
+                      style={{ textWrap: "balance", animationDelay: "0.35s", animationDuration: "0.7s" }}
                     >
                       {slide.headline}
-                    </motion.h1>
+                    </h1>
                   ) : (
-                    <motion.h2
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.35, duration: 0.7 }}
-                      className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.08] mb-6 drop-shadow-lg"
-                      style={{ textWrap: "balance" }}
+                    <h2
+                      className="animate-fade-up font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.08] mb-6 drop-shadow-lg"
+                      style={{ textWrap: "balance", animationDelay: "0.35s", animationDuration: "0.7s" }}
                     >
                       {slide.headline}
-                    </motion.h2>
+                    </h2>
                   )}
-                  <motion.p
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5, duration: 0.6 }}
-                    className="text-white/85 text-lg mb-8 max-w-xl drop-shadow"
+                  <p
+                    className="animate-fade-up text-white/85 text-lg mb-8 max-w-xl drop-shadow"
+                    style={{ animationDelay: "0.5s" }}
                   >
                     {slide.sub}
-                  </motion.p>
-                  <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.65, duration: 0.6 }}
-                    className="flex flex-col gap-4"
+                  </p>
+                  <div
+                    className="animate-fade-up flex flex-col gap-4"
+                    style={{ animationDelay: "0.65s" }}
                   >
                     <div className="flex flex-wrap gap-4">
                       <Link to="/quote" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-gold hover:bg-gold-dark text-navy font-semibold shadow-lg transition-all active:scale-[0.97]">
@@ -93,7 +94,7 @@ export default function HeroCarousel() {
                         10% OFF for First-Time Customers — mention this offer when booking
                       </span>
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
               </div>
             </div>

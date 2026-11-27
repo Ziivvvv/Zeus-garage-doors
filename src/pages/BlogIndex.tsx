@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, Tag, Wrench, Zap, BookOpen } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
@@ -133,10 +132,13 @@ const posts = [
 ];
 
 function formatDate(dateStr: string) {
+  // Dates are stored as YYYY-MM-DD (parsed as UTC midnight). Formatting in UTC keeps the published day
+  // the same for every visitor and identical to the prerendered HTML.
   return new Date(dateStr).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
+    timeZone: "UTC",
   });
 }
 
@@ -154,7 +156,7 @@ export default function BlogIndex() {
         {/* Hero */}
         <section className="pt-28 pb-16 bg-navy">
           <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
-            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <div className="animate-fade-up">
               <p className="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Blog</p>
               <h1 className="font-playfair text-3xl sm:text-4xl lg:text-5xl font-bold text-white" style={{ lineHeight: 1.1 }}>
                 Resources & Guides
@@ -162,7 +164,7 @@ export default function BlogIndex() {
               <p className="text-white/60 mt-4 max-w-lg text-base">
                 Expert advice on garage door repair, maintenance, and smart upgrades for PNW homeowners.
               </p>
-            </motion.div>
+            </div>
           </div>
         </section>
 
@@ -194,11 +196,10 @@ export default function BlogIndex() {
           <div className="container mx-auto px-4 lg:px-8 max-w-5xl">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
               {posts.map((p, i) => (
-                <motion.div
+                <div
                   key={p.slug}
-                  initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  transition={{ duration: 0.55, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className="animate-fade-up"
+                  style={{ animationDelay: `${i * 0.08}s`, animationDuration: "0.55s" }}
                 >
                   <Link
                     to={`/blog/${p.slug}`}
@@ -233,7 +234,7 @@ export default function BlogIndex() {
                       </div>
                     </div>
                   </Link>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>

@@ -205,10 +205,13 @@ function FadeIn({
 }
 
 function formatDate(dateStr: string) {
+  // Dates are stored as YYYY-MM-DD (parsed as UTC midnight). Formatting in UTC keeps the published day
+  // the same for every visitor and identical to the prerendered HTML.
   return new Date(dateStr).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
+    timeZone: "UTC",
   });
 }
 
@@ -297,10 +300,9 @@ export default function BlogPost({
               </ol>
             </nav>
 
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            <div
+              className="animate-fade-up"
+              style={{ animationDuration: "0.65s" }}
             >
               {/* Tags */}
               {tags && tags.length > 0 && (
@@ -351,7 +353,7 @@ export default function BlogPost({
                   </span>
                 )}
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 

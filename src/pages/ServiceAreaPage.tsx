@@ -175,18 +175,14 @@ export default function ServiceAreaPage() {
               </ol>
             </nav>
 
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
+            <div className="animate-fade-up">
               <h1 className="text-3xl lg:text-5xl font-bold text-white font-playfair leading-tight mb-4">
                 Garage Door Repair Service Area — Eastside WA &amp; South Snohomish County
               </h1>
               <p className="text-white/70 text-xl leading-relaxed">
                 Zeus Garage Doors operates out of Kirkland and serves {CITY_COUNT} cities within a 50-mile radius. Same-day availability, flat-rate pricing, no travel surcharges.
               </p>
-            </motion.div>
+            </div>
           </div>
         </section>
 

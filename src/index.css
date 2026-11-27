@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
-
+/* Fonts (Playfair Display, DM Sans) are self-hosted: @font-face rules live in index.html */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -81,7 +80,7 @@
   }
 
   .font-body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'DM Sans', system-ui, sans-serif;
   }
 
   .text-gold-gradient {
@@ -123,6 +122,14 @@
 }
 .animate-marquee {
   animation: marquee 25s linear infinite;
+}
+
+/* Hero entrance animations are CSS (not framer-motion) so prerendered content paints before JS loads */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in {
+    animation: none;
+  }
 }
 
 /* Scrollbar */

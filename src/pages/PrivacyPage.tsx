@@ -31,7 +31,7 @@ export default function PrivacyPage() {
 
       <section className="bg-background pt-28 pb-24">
         <motion.div
-          initial="hidden"
+          initial={false}
           animate="visible"
           variants={fadeUp}
           className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8"

@@ -2,7 +2,6 @@ import SEOHead from "@/components/SEOHead";
 import QuoteForm from "@/components/QuoteForm";
 
 import type { FAQItem, BreadcrumbItem } from "@/components/SEOHead";
-import { motion } from "framer-motion";
 
 const EMERGENCY_FAQS: FAQItem[] = [
   {
@@ -102,10 +101,9 @@ export default function EmergencyRepairPage() {
         />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-start">
           {/* Left — copy */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+          <div
+            className="animate-fade-up"
+            style={{ animationDuration: "0.5s" }}
           >
             {/* Urgency badge */}
             <div className="inline-flex items-center gap-2 bg-red-600/90 text-white text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-6">
@@ -184,14 +182,12 @@ export default function EmergencyRepairPage() {
                 Or fill the form — we'll call you back within minutes
               </p>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right — Quote form */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="bg-white rounded-2xl shadow-2xl p-6 lg:p-8"
+          <div
+            className="animate-fade-up bg-white rounded-2xl shadow-2xl p-6 lg:p-8"
+            style={{ animationDelay: "0.15s", animationDuration: "0.5s" }}
           >
             <p className="text-xs font-bold uppercase tracking-widest text-red-600 mb-1">
               Emergency Request
@@ -203,7 +199,7 @@ export default function EmergencyRepairPage() {
               Fill in your details — dispatch calls you back within minutes.
             </p>
             <QuoteForm />
-          </motion.div>
+          </div>
         </div>
       </section>
 

@@ -1,6 +1,5 @@
 import SEOHead from "@/components/SEOHead";
 import MultiStepQuoteForm from "@/components/MultiStepQuoteForm";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ShieldCheck, Wrench, MapPin, Clock, DollarSign, CheckCircle } from "lucide-react";
 
@@ -22,45 +21,36 @@ export default function QuotePage() {
       <section className="relative bg-[hsl(var(--navy))] pt-28 pb-16 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,hsl(43_90%_48%/0.12),transparent_65%)]" />
         <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center relative">
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="text-[hsl(var(--primary))] text-sm font-semibold tracking-widest uppercase mb-4"
+          <p
+            className="animate-fade-in text-[hsl(var(--primary))] text-sm font-semibold tracking-widest uppercase mb-4"
           >
             Free Estimate — No Obligation
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-4xl sm:text-5xl font-bold text-white leading-[1.08] mb-4"
+          </p>
+          <h1
+            className="animate-fade-up font-display text-4xl sm:text-5xl font-bold text-white leading-[1.08] mb-4"
+            style={{ animationDuration: "0.65s" }}
           >
             Get Your Free Quote Today
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="text-white/70 text-lg"
+          </h1>
+          <p
+            className="animate-fade-up text-white/70 text-lg"
+            style={{ animationDelay: "0.15s" }}
           >
             Fill out the form below and our dispatch team will call you back
             promptly during business hours (Sunday–Friday).
-          </motion.p>
+          </p>
         </div>
       </section>
 
       {/* ── FORM CARD ─────────────────────────────────────────────────────── */}
       <section className="bg-background py-16">
         <div className="max-w-xl mx-auto px-4 sm:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-card border border-border rounded-2xl shadow-xl p-8"
+          <div
+            className="animate-fade-up bg-card border border-border rounded-2xl shadow-xl p-8"
+            style={{ animationDelay: "0.2s" }}
           >
             <MultiStepQuoteForm />
-          </motion.div>
+          </div>
         </div>
       </section>
 
