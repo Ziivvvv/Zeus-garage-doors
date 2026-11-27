@@ -1,11 +1,14 @@
-// Every quote request goes two ways at once, so a lead still arrives if one of them is down:
+// Every quote request goes three ways at once, so a lead still arrives if one of them is down:
 //  1. the Make.com scenario that emails and texts dispatch
 //  2. straight to the business inbox through FormSubmit (no Make involved)
+//  3. a new row in the "Zeus Leads" Google Sheet, through the sheet's own Apps Script web app
 // Make accepts webhook calls even while its scenario is switched off (they wait in a queue), so a
-// "success" from Make alone does not prove anyone was notified — the direct email covers that case.
+// "success" from Make alone does not prove anyone was notified — the other two cover that case.
 const QUOTE_WEBHOOK_URL = "https://hook.us2.make.com/9a2qgfao1orrdhd4e5h8nty15990acz9";
 const DIRECT_EMAIL_URL = "https://formsubmit.co/ajax/info@zeusgaragedoorswa.com";
-const TIMEOUT_MS = 12_000;
+const LEADS_SHEET_URL =
+  "https://script.google.com/macros/s/AKfycbyXD5zoi5XwagL6wKlmK-na-MVjp2_NdB4qK0XHm4-6edAu6NgGqaacrws2KZ5aOCBXKw/exec";
+const TIMEOUT_MS = 15_000;
 
 const LABELS: Record<string, string> = {
   name: "Name",
@@ -14,16 +17,17 @@ const LABELS: Record<string, string> = {
   location: "Location",
   message: "Message",
   submittedAt: "Submitted",
+  page: "Page",
 };
 
-async function post(url: string, body: unknown, headers: Record<string, string> = {}): Promise<Response | null> {
+async function post(url: string, body: string, headers: Record<string, string>): Promise<Response | null> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
     return await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json", ...headers },
-      body: JSON.stringify(body),
+      headers,
+      body,
       signal: controller.signal,
     });
   } catch {
@@ -33,25 +37,25 @@ async function post(url: string, body: unknown, headers: Record<string, string> 
   }
 }
 
-async function sendToMake(payload: Record<string, string>): Promise<boolean> {
-  const res = await post(QUOTE_WEBHOOK_URL, payload);
+async function sendToMake(lead: Record<string, string>): Promise<boolean> {
+  const res = await post(QUOTE_WEBHOOK_URL, JSON.stringify(lead), { "Content-Type": "application/json" });
   return res?.ok ?? false;
 }
 
-async function sendDirectEmail(payload: Record<string, string>): Promise<boolean> {
+async function sendDirectEmail(lead: Record<string, string>): Promise<boolean> {
   const fields: Record<string, string> = {};
-  for (const [key, value] of Object.entries(payload)) {
+  for (const [key, value] of Object.entries(lead)) {
     if (value) fields[LABELS[key] ?? key] = value;
   }
   const res = await post(
     DIRECT_EMAIL_URL,
-    {
-      _subject: `New quote request: ${payload.name || "website visitor"}${payload.location ? ` (${payload.location})` : ""}`,
+    JSON.stringify({
+      _subject: `New quote request: ${lead.name || "website visitor"}${lead.location ? ` (${lead.location})` : ""}`,
       _template: "table",
       _captcha: "false",
       ...fields,
-    },
-    { Accept: "application/json" },
+    }),
+    { "Content-Type": "application/json", Accept: "application/json" },
   );
   if (!res?.ok) return false;
   // FormSubmit answers 200 even when it did not send (e.g. before the inbox owner activated the form)
@@ -59,13 +63,35 @@ async function sendDirectEmail(payload: Record<string, string>): Promise<boolean
   return data?.success === true || data?.success === "true";
 }
 
+async function sendToSheet(lead: Record<string, string>): Promise<boolean> {
+  // Plain-text body keeps this a "simple" request (no CORS preflight, which Apps Script can't answer)
+  const res = await post(LEADS_SHEET_URL, JSON.stringify(lead), { "Content-Type": "text/plain;charset=utf-8" });
+  if (!res?.ok) return false;
+  const data = await res.json().catch(() => null);
+  return data?.ok === true;
+}
+
+/** Resolves true as soon as any route confirms delivery; false only when every route failed. */
+function anyDelivered(routes: Promise<boolean>[]): Promise<boolean> {
+  return new Promise((resolve) => {
+    let pending = routes.length;
+    for (const route of routes) {
+      route.then((ok) => {
+        if (ok) resolve(true);
+        else if (--pending === 0) resolve(false);
+      });
+    }
+  });
+}
+
 /**
- * Sends a quote request. Resolves to false only when neither route accepted it, so the form can tell
- * the visitor to call instead of showing a success message for a lead that never arrived.
+ * Sends a quote request. Resolves to false only when no route accepted it, so the form can tell the
+ * visitor to call instead of showing a success message for a lead that never arrived. The slower
+ * routes keep running in the background after the first one confirms.
  */
-export async function sendQuoteRequest(payload: Record<string, string>): Promise<boolean> {
-  const [make, email] = await Promise.all([sendToMake(payload), sendDirectEmail(payload)]);
-  return make || email;
+export function sendQuoteRequest(payload: Record<string, string>): Promise<boolean> {
+  const lead = { ...payload, page: window.location.pathname };
+  return anyDelivered([sendToMake(lead), sendDirectEmail(lead), sendToSheet(lead)]);
 }
 
 // ── Timed quote popup ──────────────────────────────────────────────────────────
