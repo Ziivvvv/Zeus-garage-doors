@@ -9,6 +9,8 @@ const DIRECT_EMAIL_URL = "https://formsubmit.co/ajax/info@zeusgaragedoorswa.com"
 const LEADS_SHEET_URL =
   "https://script.google.com/macros/s/AKfycbyXD5zoi5XwagL6wKlmK-na-MVjp2_NdB4qK0XHm4-6edAu6NgGqaacrws2KZ5aOCBXKw/exec";
 const TIMEOUT_MS = 15_000;
+// FormSubmit holds each request ~60 s before answering (its delay for forms without a captcha)
+const EMAIL_TIMEOUT_MS = 120_000;
 
 const LABELS: Record<string, string> = {
   name: "Name",
@@ -20,15 +22,21 @@ const LABELS: Record<string, string> = {
   page: "Page",
 };
 
-async function post(url: string, body: string, headers: Record<string, string>): Promise<Response | null> {
+async function post(
+  url: string,
+  body: BodyInit,
+  headers: Record<string, string>,
+  { timeoutMs = TIMEOUT_MS, keepalive = false } = {},
+): Promise<Response | null> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     return await fetch(url, {
       method: "POST",
       headers,
       body,
       signal: controller.signal,
+      keepalive,
     });
   } catch {
     return null;
@@ -43,20 +51,16 @@ async function sendToMake(lead: Record<string, string>): Promise<boolean> {
 }
 
 async function sendDirectEmail(lead: Record<string, string>): Promise<boolean> {
-  const fields: Record<string, string> = {};
+  // Form-encoded keeps this a "simple" request (no CORS preflight), which allows keepalive:
+  // the email still goes out if the visitor closes the page during FormSubmit's ~60 s wait
+  const form = new URLSearchParams();
+  form.set("_subject", `New quote request: ${lead.name || "website visitor"}${lead.location ? ` (${lead.location})` : ""}`);
+  form.set("_template", "table");
+  form.set("_captcha", "false");
   for (const [key, value] of Object.entries(lead)) {
-    if (value) fields[LABELS[key] ?? key] = value;
+    if (value) form.set(LABELS[key] ?? key, value);
   }
-  const res = await post(
-    DIRECT_EMAIL_URL,
-    JSON.stringify({
-      _subject: `New quote request: ${lead.name || "website visitor"}${lead.location ? ` (${lead.location})` : ""}`,
-      _template: "table",
-      _captcha: "false",
-      ...fields,
-    }),
-    { "Content-Type": "application/json", Accept: "application/json" },
-  );
+  const res = await post(DIRECT_EMAIL_URL, form, { Accept: "application/json" }, { timeoutMs: EMAIL_TIMEOUT_MS, keepalive: true });
   if (!res?.ok) return false;
   // FormSubmit answers 200 even when it did not send (e.g. before the inbox owner activated the form)
   const data = await res.json().catch(() => null);
