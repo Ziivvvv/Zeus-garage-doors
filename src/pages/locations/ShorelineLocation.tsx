@@ -369,7 +369,7 @@ export default function ShorelineLocation() {
                       "Full liability insurance on every job",
                       "Parts stocked for same-day service",
                       "Satisfaction guaranteed — we make it right",
-                      "5-year warranty on all parts & labor",
+                      "Warranty on the parts we install",
                       "No upselling, no manufactured urgency",
                       "10% off for first-time customers",
                       "12.5% off — veterans & seniors",
@@ -528,7 +528,7 @@ export default function ShorelineLocation() {
                   <div className="grid grid-cols-2 gap-4">
                     {[
                       { label: "Service", value: "Same-Day" },
-                      { label: "Parts & Labor Warranty", value: "5-Year" },
+                      { label: "On the parts we install", value: "Warranty" },
                       { label: "Pricing, Confirmed On-Site", value: "Flat-Rate" },
                       { label: "Days Available", value: "Sun–Fri" },
                     ].map((stat) => (
@@ -651,7 +651,7 @@ export default function ShorelineLocation() {
                   Zeus Garage Doors is owned and operated locally, out of Kirkland. You won't be routed through a franchise network or a national call center. Dial 425-448-6443 and you get the people who set the schedule and send the technician.
                 </p>
                 <p className="text-white/70 leading-relaxed text-base">
-                  Shoreline is a short drive west of us on SR 522. We bring the same truck and the same standards we use at home in Kirkland, plus the corrosion-resistant parts that homes near the Sound need, all backed by a 5-year parts and labor warranty.
+                  Shoreline is a short drive west of us on SR 522. We bring the same truck and the same standards we use at home in Kirkland, plus the corrosion-resistant parts that homes near the Sound need, with the parts backed by our warranty.
                 </p>
               </FadeIn>
             </div>
@@ -696,7 +696,7 @@ export default function ShorelineLocation() {
                     "Licensed & insured WA contractor",
                     "Flat-rate pricing — confirmed on-site",
                     "Same-day availability, Sunday–Friday",
-                    "5-year warranty on parts & labor",
+                    "Warranty on the parts we install",
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-3 text-charcoal text-sm">
                       <CheckCircle size={16} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
@@ -730,7 +730,7 @@ export default function ShorelineLocation() {
                 Need Garage Door Repair in Shoreline?
               </h2>
               <p className="text-white/70 text-lg mb-9 max-w-3xl mx-auto">
-                From Richmond Beach to North City, Zeus Garage Doors covers all of Shoreline from Kirkland. Hardware that stands up to salt air, a price agreed before work starts, and a 5-year warranty.
+                From Richmond Beach to North City, Zeus Garage Doors covers all of Shoreline from Kirkland. Hardware that stands up to salt air, a price agreed before work starts, and a warranty on parts.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a

@@ -250,7 +250,7 @@ export default function ServicePage({
             {[
               { icon: Zap, text: "Same-Day Available" },
               { icon: Wrench, text: "Licensed · Bonded · Insured", strong: true },
-              { icon: ShieldCheck, text: "5-Year Warranty on Parts & Labor" },
+              { icon: ShieldCheck, text: "Warranty on Parts" },
               { icon: BadgeDollarSign, text: "Upfront Pricing" },
               { icon: MapPin, text: "Local Kirkland Business" },
             ].map(({ icon: Icon, text, strong }, i) => (

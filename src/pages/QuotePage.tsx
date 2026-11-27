@@ -38,7 +38,7 @@ export default function QuotePage() {
             <MultiStepQuoteForm />
           </div>
           <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-slate-600">
-            {["Free on-site assessment", "Flat-rate price before work", "5-year parts & labor warranty"].map((t) => (
+            {["Free on-site assessment", "Flat-rate price before work", "Warranty on parts"].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <Check size={15} strokeWidth={3} className="text-gold-ink" aria-hidden="true" /> {t}
               </li>
@@ -166,7 +166,7 @@ export default function QuotePage() {
           <h2 className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-8">Quote & Pricing FAQ</h2>
           <div className="grid gap-4">
             {[
-              { q: "How long does it take to get a quote?", a: "After you submit the form, our dispatch team will call you back during business hours — typically within one hour. We'll ask a few quick questions about the issue and schedule your on-site assessment at the earliest available time, often the same day." },
+              { q: "How long does it take to get a quote?", a: "After you submit the form, our dispatch team will call you back as soon as possible during business hours. We'll ask a few quick questions about the issue and schedule your on-site assessment at the earliest available time, often the same day." },
               { q: "Is the on-site assessment free?", a: "Yes. Zeus Garage Doors provides free on-site inspections and written flat-rate quotes. There is absolutely no charge if you choose not to proceed with the repair after receiving your quote." },
               { q: "Do you offer discounts?", a: "Yes. We offer 10% off for first-time customers (mention at time of booking) and 12.5% off for veterans and seniors. Discounts apply to the labor portion of the repair and cannot be combined." },
               { q: "What payment methods do you accept?", a: "We accept all major credit and debit cards, cash, and check. Payment is collected at the time of service after the repair is complete and you're satisfied with the work." },

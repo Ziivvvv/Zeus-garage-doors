@@ -127,7 +127,7 @@ function FooterLinkList({
 const TRUST = [
   { icon: Zap, text: "Same-Day Service Available" },
   { icon: ShieldCheck, text: "Licensed & Insured" },
-  { icon: BadgeCheck, text: "5-Year Warranty on Parts & Labor" },
+  { icon: BadgeCheck, text: "Warranty on Parts" },
   { icon: BadgeDollarSign, text: "Honest Upfront Pricing" },
   { icon: Wrench, text: "LiftMaster Specialist" },
   { icon: MapPin, text: "Locally Owned — Kirkland, WA" },

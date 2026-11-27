@@ -369,7 +369,7 @@ export default function MillCreekLocation() {
                       "Full liability insurance on every job",
                       "Parts stocked for same-day service",
                       "Satisfaction guaranteed — we make it right",
-                      "5-year warranty on all parts & labor",
+                      "Warranty on the parts we install",
                       "No upselling, no manufactured urgency",
                       "10% off for first-time customers",
                       "12.5% off — veterans & seniors",
@@ -528,7 +528,7 @@ export default function MillCreekLocation() {
                   <div className="grid grid-cols-2 gap-4">
                     {[
                       { label: "Service", value: "Same-Day" },
-                      { label: "Parts & Labor Warranty", value: "5-Year" },
+                      { label: "On the parts we install", value: "Warranty" },
                       { label: "Pricing, Confirmed On-Site", value: "Flat-Rate" },
                       { label: "Days Available", value: "Sun–Fri" },
                     ].map((stat) => (
@@ -651,7 +651,7 @@ export default function MillCreekLocation() {
                   Zeus Garage Doors is an independent, locally owned company in Kirkland. There is no franchise behind us and no national call center between you and the technician. Call 425-448-6443 and you're talking to the team that books the job and sends the truck.
                 </p>
                 <p className="text-white/70 leading-relaxed text-base">
-                  Mill Creek sits at the north end of the SR 527 corridor we already serve through Bothell, so it's a natural part of our route. Every job here comes with an on-site price before we start and five years of coverage on parts and labor.
+                  Mill Creek sits at the north end of the SR 527 corridor we already serve through Bothell, so it's a natural part of our route. Every job here comes with an on-site price before we start and our warranty on the parts we install.
                 </p>
               </FadeIn>
             </div>
@@ -696,7 +696,7 @@ export default function MillCreekLocation() {
                     "Licensed & insured WA contractor",
                     "Flat-rate pricing — confirmed on-site",
                     "Same-day availability, Sunday–Friday",
-                    "5-year warranty on parts & labor",
+                    "Warranty on the parts we install",
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-3 text-charcoal text-sm">
                       <CheckCircle size={16} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
@@ -730,7 +730,7 @@ export default function MillCreekLocation() {
                 Need Garage Door Repair in Mill Creek?
               </h2>
               <p className="text-white/70 text-lg mb-9 max-w-3xl mx-auto">
-                Zeus Garage Doors reaches Mill Creek straight up I-405 and SR 527 from Kirkland. Repairs the same day, door replacements chosen to fit your association's guidelines, and a 5-year warranty on parts and labor.
+                Zeus Garage Doors reaches Mill Creek straight up I-405 and SR 527 from Kirkland. Repairs the same day, door replacements chosen to fit your association's guidelines, and our warranty on parts.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a

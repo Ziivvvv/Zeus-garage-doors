@@ -51,7 +51,7 @@ export default function OpenerRepairPage() {
         {
           icon: "🛡️",
           heading: "Certified Parts",
-          body: "We only use OEM parts from LiftMaster and Genie. Every repair is covered by our 5-year parts and labor warranty — the strongest guarantee on the Eastside."
+          body: "We only use OEM parts from LiftMaster and Genie, and the parts we install are covered by our warranty."
         }
       ]}
       contentBlocks={[

@@ -104,7 +104,7 @@ export default function Index() {
                 {[
                   "Night emergency dispatch (Sun–Thur) — urgent after-hours repairs",
                   "Licensed & insured technicians on every job",
-                  "5-year warranty on all parts & labor — strongest in the area",
+                  "Warranty on the parts we install",
                   "Transparent flat-rate pricing — no surprise fees",
                   "Parts stocked on every truck for one-visit fixes",
                 ].map((item) => (

@@ -375,7 +375,7 @@ export default function WoodinvilleLocation() {
                       "In-person assessment — never phone quotes",
                       "High-cycle springs & stainless cables stocked",
                       "Parts stocked for same-day service",
-                      "5-year warranty on all parts & labor",
+                      "Warranty on the parts we install",
                       "Satisfaction guaranteed — we make it right",
                       "No upselling, no manufactured urgency",
                       "10% off for first-time customers",

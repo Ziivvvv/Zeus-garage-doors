@@ -29,7 +29,7 @@ export default function SpringReplacementPage() {
       serviceTagline="Broken springs are the #1 cause of garage door failure in the Pacific Northwest. Zeus Garage Doors provides same-day torsion and extension spring repair across Kirkland, Bellevue, Redmond, and all Eastside WA communities."
 
       // Featured snippet block: 40-60 words, direct answer, voice-search optimized
-      directAnswer="Zeus Garage Doors provides same-day garage door spring repair in Kirkland, WA and across the Eastside. We replace torsion and extension springs, always replace both at once, and back every job with a 5-year parts and labor warranty. Call 425-448-6443 for a free on-site assessment."
+      directAnswer="Zeus Garage Doors provides same-day garage door spring repair in Kirkland, WA and across the Eastside. We replace torsion and extension springs, always replace both at once, and back the springs we install with our warranty. Call 425-448-6443 for a free on-site assessment."
 
       heroImage={{
         src: "/images/services/real-photos/torsion-spring-cable-replacement-kirkland-wa.webp",
@@ -98,8 +98,8 @@ export default function SpringReplacementPage() {
         },
         {
           icon: "🛡️",
-          heading: "5-Year Warranty on Springs",
-          body: "Every spring repair is backed by our 5-year parts and labor warranty — the strongest on the Eastside. If a spring fails due to a defect or installation error, we return at no charge.",
+          heading: "Warranty on Parts",
+          body: "The springs we install are covered by our warranty on parts. Your technician explains the coverage before work starts.",
         },
       ]}
 

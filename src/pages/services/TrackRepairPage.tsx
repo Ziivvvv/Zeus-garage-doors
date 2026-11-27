@@ -117,8 +117,8 @@ export default function TrackRepairPage() {
         },
         {
           icon: "🛡️",
-          heading: "5-Year Warranty",
-          body: "All track repair and replacement work is backed by our 5-year parts and labor warranty. New track sections that fail due to installation defect are replaced at no charge.",
+          heading: "Warranty on Parts",
+          body: "New track sections and hardware are covered by our warranty on parts. Your technician explains the coverage before work starts.",
         },
         {
           icon: "📍",

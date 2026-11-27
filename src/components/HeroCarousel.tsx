@@ -18,7 +18,7 @@ const slides = [
 
 const TRUST = [
   { icon: ShieldCheck, text: "Licensed, bonded & insured" },
-  { icon: BadgeCheck, text: "5-year parts & labor warranty" },
+  { icon: BadgeCheck, text: "Warranty on parts" },
   { icon: Clock, text: "Same-day service" },
 ];
 

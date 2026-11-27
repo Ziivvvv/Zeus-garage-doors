@@ -65,7 +65,7 @@ export default function ContactPage() {
         ]}
         eyebrow="Contact Us"
         title="Let's Get Your Door Fixed"
-        lead="Call us for immediate service or fill out the form below for a free estimate. We respond to all inquiries within one business hour."
+        lead="Call us for immediate service or fill out the form below for a free estimate. We respond to every inquiry as soon as possible during business hours."
       />
 
       {/* ── MAIN CONTENT ──────────────────────────────────────────────────── */}
@@ -290,7 +290,7 @@ export default function ContactPage() {
             {[
               {
                 q: "How quickly can you get to me for emergency garage door repair?",
-                a: "For same-day emergency garage door repair near me requests received before 12:00 PM (PT) on business days, we aim to dispatch a technician the same afternoon. In Kirkland, Bellevue, Redmond, and most of the Eastside, we typically arrive within 2–4 hours. Seattle and Lynnwood may have slightly longer windows depending on routing. For overnight emergencies Sunday through Thursday, our after-hours emergency line is available at 425-448-6443."
+                a: "For emergency garage door repair near me requests, we dispatch a technician ASAP. Requests received before 12:00 PM (PT) on business days are usually scheduled for the same afternoon. Exact arrival depends on your location, traffic, and the calls ahead of yours, so we give you a real estimate when you call. For overnight emergencies Sunday through Thursday, our after-hours emergency line is available at 425-448-6443."
               },
               {
                 q: "Do you give free quotes over the phone?",

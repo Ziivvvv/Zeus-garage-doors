@@ -369,7 +369,7 @@ export default function RentonLocation() {
                       "Full liability insurance on every job",
                       "Parts stocked for same-day service",
                       "Satisfaction guaranteed — we make it right",
-                      "5-year warranty on all parts & labor",
+                      "Warranty on the parts we install",
                       "No upselling, no manufactured urgency",
                       "10% off for first-time customers",
                       "12.5% off — veterans & seniors",
@@ -528,7 +528,7 @@ export default function RentonLocation() {
                   <div className="grid grid-cols-2 gap-4">
                     {[
                       { label: "Service", value: "Same-Day" },
-                      { label: "Parts & Labor Warranty", value: "5-Year" },
+                      { label: "On the parts we install", value: "Warranty" },
                       { label: "Pricing, Confirmed On-Site", value: "Flat-Rate" },
                       { label: "Days Available", value: "Sun–Fri" },
                     ].map((stat) => (
@@ -651,7 +651,7 @@ export default function RentonLocation() {
                   Zeus Garage Doors is locally owned and run out of Kirkland. We aren't a franchise and we don't hand jobs to subcontractors: whoever answers 425-448-6443 is the same team that books your visit and knows where the truck is.
                 </p>
                 <p className="text-white/70 leading-relaxed text-base">
-                  Renton is the southern end of our service area, and we're straight with customers about what that means: an honest arrival window, a truck stocked to finish the job in one trip, and the same 5-year warranty on parts and labor that every Zeus customer gets.
+                  Renton is the southern end of our service area, and we're straight with customers about what that means: an honest arrival window, a truck stocked to finish the job in one trip, and the same warranty on parts that every Zeus customer gets.
                 </p>
               </FadeIn>
             </div>
@@ -696,7 +696,7 @@ export default function RentonLocation() {
                     "Licensed & insured WA contractor",
                     "Flat-rate pricing — confirmed on-site",
                     "Same-day availability, Sunday–Friday",
-                    "5-year warranty on parts & labor",
+                    "Warranty on the parts we install",
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-3 text-charcoal text-sm">
                       <CheckCircle size={16} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
@@ -730,7 +730,7 @@ export default function RentonLocation() {
                 Need Garage Door Repair in Renton?
               </h2>
               <p className="text-white/70 text-lg mb-9 max-w-3xl mx-auto">
-                Zeus Garage Doors covers every Renton neighborhood from Kirkland. A tilt-up door from the 1950s or a smart opener from last year — the visit is same-day, the price is flat-rate, and the work carries a 5-year warranty.
+                Zeus Garage Doors covers every Renton neighborhood from Kirkland. A tilt-up door from the 1950s or a smart opener from last year — the visit is same-day, the price is flat-rate, and the parts carry our warranty.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a

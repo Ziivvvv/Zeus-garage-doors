@@ -333,7 +333,7 @@ export default function MultiStepQuoteForm() {
               </button>
 
               <p className="text-center text-xs text-slate-500">
-                No spam. No commitment. We call you back within the hour.
+                No spam. No commitment. We'll call you back as soon as possible.
               </p>
             </form>
           </motion.div>

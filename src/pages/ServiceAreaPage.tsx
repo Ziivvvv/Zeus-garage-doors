@@ -251,7 +251,7 @@ export default function ServiceAreaPage() {
                       { label: "Service Radius", value: "50 miles from Kirkland" },
                       { label: "Counties Covered", value: "King County, South Snohomish County" },
                       { label: "Cities Served", value: `${CITY_COUNT} primary service cities` },
-                      { label: "Same-Day Availability", value: "Most calls within 1–2 hrs" },
+                      { label: "Same-Day Availability", value: "Same-day service on most calls" },
                       { label: "Travel Surcharge", value: "None — flat-rate pricing" },
                     ].map((item) => (
                       <li key={item.label} className="flex items-start gap-3">

@@ -14,7 +14,7 @@ const EMERGENCY_FAQS: FAQItem[] = [
   {
     question: "How fast can a technician arrive for emergency service?",
     answer:
-      "In most Eastside WA cities we aim to arrive within 60–90 minutes of your call. We keep parts stocked on every truck so most emergency repairs — broken springs, snapped cables, off-track doors — are completed in a single visit.",
+      "We dispatch emergency calls ASAP. Arrival time depends on where you are, traffic, and the calls ahead of yours, so we give you a real estimate when you call. We keep parts stocked on every truck so most emergency repairs — broken springs, snapped cables, off-track doors — are completed in a single visit.",
   },
   {
     question: "What counts as a garage door emergency?",
@@ -24,7 +24,7 @@ const EMERGENCY_FAQS: FAQItem[] = [
   {
     question: "Is emergency garage door service available on weekends?",
     answer:
-      "Emergency dispatch is available Sunday through Thursday nights. We do not offer after-hours service on Friday or Saturday nights. For Saturday daytime calls, contact us and we'll do our best to accommodate.",
+      "Emergency dispatch is available Sunday through Thursday nights. We do not offer after-hours service on Friday or Saturday nights. We're closed on Saturdays — leave a message or send the form and we'll get back to you when we reopen on Sunday.",
   },
   {
     question: "Do you fix garage doors that won't close after a power outage?",
@@ -34,7 +34,7 @@ const EMERGENCY_FAQS: FAQItem[] = [
   {
     question: "How much does emergency garage door repair cost?",
     answer:
-      "Our technician assesses the situation on-site and provides a flat-rate quote before any work begins. No surprise fees. Every repair includes our 5-year parts and labor warranty.",
+      "Our technician assesses the situation on-site and provides a flat-rate quote before any work begins. No surprise fees. The parts we install are covered by our warranty.",
   },
 ];
 
@@ -144,9 +144,9 @@ export default function EmergencyRepairPage() {
             {/* Trust checklist */}
             <ul className="space-y-3">
               {[
-                "60–90 min arrival across the Eastside",
+                "ASAP dispatch across the Eastside",
                 "All parts stocked on every truck — one visit fix",
-                "5-year warranty on all parts & labor",
+                "Warranty on the parts we install",
                 "Licensed & insured technicians on every job",
                 "Flat-rate quote before any work starts",
               ].map((item) => (
@@ -169,7 +169,7 @@ export default function EmergencyRepairPage() {
                 Call 425-448-6443
               </a>
               <p className="text-white/50 text-xs mt-3">
-                Or fill the form — we'll call you back within minutes
+                Or fill the form — we'll call you back ASAP
               </p>
             </div>
           </div>
@@ -186,7 +186,7 @@ export default function EmergencyRepairPage() {
               Get a Technician Tonight
             </h2>
             <p className="text-slate-500 text-sm mb-6">
-              Fill in your details — dispatch calls you back within minutes.
+              Fill in your details — dispatch calls you back ASAP.
             </p>
             <QuoteForm />
           </div>
@@ -237,9 +237,9 @@ export default function EmergencyRepairPage() {
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { icon: Timer, stat: "60–90 min", label: "Average arrival time" },
+              { icon: Timer, stat: "ASAP", label: "Emergency dispatch" },
               { icon: Wrench, stat: "1 visit", label: "Most repairs done same night" },
-              { icon: ShieldCheck, stat: "5 years", label: "Warranty on parts & labor" },
+              { icon: ShieldCheck, stat: "Warranty", label: "On the parts we install" },
               { icon: MapPin, stat: "Local", label: "Kirkland-based, Eastside-focused" },
             ].map((item) => (
               <div key={item.label} className="card-glass p-6 text-center">

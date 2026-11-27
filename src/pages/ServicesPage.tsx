@@ -18,7 +18,7 @@ import FAQAccordion from "@/components/FAQAccordion";
 // ─────────────────────────────────────────────
 
 const DIRECT_ANSWER =
-  "Zeus Garage Doors repairs, installs, and maintains residential garage doors across Kirkland, Seattle, and the Eastside: spring and cable replacement, opener repair and installation, off-track and track repair, rollers, sensors, panels, weather seals, tune-ups, and new doors. Same-day service, flat-rate pricing confirmed on-site, and a 5-year parts and labor warranty. Call 425-448-6443.";
+  "Zeus Garage Doors repairs, installs, and maintains residential garage doors across Kirkland, Seattle, and the Eastside: spring and cable replacement, opener repair and installation, off-track and track repair, rollers, sensors, panels, weather seals, tune-ups, and new doors. Same-day service, flat-rate pricing confirmed on-site, and a warranty on parts. Call 425-448-6443.";
 
 const GROUPS = [
   {
@@ -157,7 +157,7 @@ const FAQS = [
   {
     question: "Is your garage door work covered by a warranty?",
     answer:
-      "Yes. Every repair and installation carries a 5-year warranty on parts and labor. If something we installed fails because of a defect or an installation error, we come back and correct it at no charge.",
+      "Yes. The parts we install are covered by our warranty, and your technician explains the coverage for your job before any work starts.",
   },
 ];
 
@@ -215,7 +215,7 @@ export default function ServicesPage() {
     <>
       <SEOHead
         title="Garage Door Services | Kirkland & Eastside WA | Zeus"
-        description="Every garage door service from Zeus: springs, cables, openers, off-track repair, tune-ups & new doors. Same-day, flat-rate, 5-year warranty. Call 425-448-6443."
+        description="Every garage door service from Zeus: springs, cables, openers, off-track repair, tune-ups & new doors. Same-day, flat-rate, parts warranty. Call 425-448-6443."
         canonical="/services"
         pageType="about"
         faqs={FAQS}
@@ -320,7 +320,7 @@ export default function ServicesPage() {
                 {[
                   { label: "Same-day service", body: "Sunday through Friday, with night emergency dispatch Sunday through Thursday." },
                   { label: "Price before work", body: "A flat-rate price confirmed on-site after we inspect the door. No phone quotes, no surprise fees." },
-                  { label: "5-year warranty", body: "Parts and labor are covered for five years on every repair and installation." },
+                  { label: "Warranty on parts", body: "The parts we install on every repair and installation are covered by our warranty." },
                   { label: "Licensed and insured", body: "A Washington state contractor, with a Zeus technician on every job." },
                 ].map((item) => (
                   <div key={item.label} className="card-glass p-6">

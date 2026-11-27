@@ -369,7 +369,7 @@ export default function IssaquahLocation() {
                       "Full liability insurance on every job",
                       "Parts stocked for same-day service",
                       "Satisfaction guaranteed — we make it right",
-                      "5-year warranty on all parts & labor",
+                      "Warranty on the parts we install",
                       "No upselling, no manufactured urgency",
                       "10% off for first-time customers",
                       "12.5% off — veterans & seniors",
@@ -528,7 +528,7 @@ export default function IssaquahLocation() {
                   <div className="grid grid-cols-2 gap-4">
                     {[
                       { label: "Service", value: "Same-Day" },
-                      { label: "Parts & Labor Warranty", value: "5-Year" },
+                      { label: "On the parts we install", value: "Warranty" },
                       { label: "Pricing, Confirmed On-Site", value: "Flat-Rate" },
                       { label: "Days Available", value: "Sun–Fri" },
                     ].map((stat) => (
@@ -651,7 +651,7 @@ export default function IssaquahLocation() {
                   Zeus Garage Doors is a locally owned business based in Kirkland, WA. We're not a franchise, and there's no national call center routing your job to whoever happens to be available. When you call 425-448-6443, you reach the people who run the schedule and send the truck.
                 </p>
                 <p className="text-white/70 leading-relaxed text-base">
-                  Issaquah homeowners get the same standard as every city we serve: same-day service, a price confirmed on-site before work begins, and a 5-year warranty on parts and labor. If a door we repaired isn't right, we come back and make it right.
+                  Issaquah homeowners get the same standard as every city we serve: same-day service, a price confirmed on-site before work begins, and a warranty on parts. If a door we repaired isn't right, we come back and make it right.
                 </p>
               </FadeIn>
             </div>
@@ -696,7 +696,7 @@ export default function IssaquahLocation() {
                     "Licensed & insured WA contractor",
                     "Flat-rate pricing — confirmed on-site",
                     "Same-day availability, Sunday–Friday",
-                    "5-year warranty on parts & labor",
+                    "Warranty on the parts we install",
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-3 text-charcoal text-sm">
                       <CheckCircle size={16} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
@@ -730,7 +730,7 @@ export default function IssaquahLocation() {
                 Need Garage Door Repair in Issaquah?
               </h2>
               <p className="text-white/70 text-lg mb-9 max-w-3xl mx-auto">
-                Zeus Garage Doors serves every Issaquah neighborhood from our Kirkland base — hillside or valley floor. Same-day service, honest flat-rate pricing, and a 5-year warranty.
+                Zeus Garage Doors serves every Issaquah neighborhood from our Kirkland base — hillside or valley floor. Same-day service, honest flat-rate pricing, and a warranty on parts.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a

@@ -369,7 +369,7 @@ export default function MountlakeTerraceLocation() {
                       "Full liability insurance on every job",
                       "Parts stocked for same-day service",
                       "Satisfaction guaranteed — we make it right",
-                      "5-year warranty on all parts & labor",
+                      "Warranty on the parts we install",
                       "No upselling, no manufactured urgency",
                       "10% off for first-time customers",
                       "12.5% off — veterans & seniors",
@@ -528,7 +528,7 @@ export default function MountlakeTerraceLocation() {
                   <div className="grid grid-cols-2 gap-4">
                     {[
                       { label: "Service", value: "Same-Day" },
-                      { label: "Parts & Labor Warranty", value: "5-Year" },
+                      { label: "On the parts we install", value: "Warranty" },
                       { label: "Pricing, Confirmed On-Site", value: "Flat-Rate" },
                       { label: "Days Available", value: "Sun–Fri" },
                     ].map((stat) => (
@@ -651,7 +651,7 @@ export default function MountlakeTerraceLocation() {
                   We're a small, locally owned garage door company based in Kirkland. No franchise stands behind us and no dispatch center in another state takes your call. Ring 425-448-6443 and you reach the people who book the job and send the technician.
                 </p>
                 <p className="text-white/70 leading-relaxed text-base">
-                  Older garages reward a company that takes the time to measure and explain. That's how we work in Mountlake Terrace: we show you what we found, agree on the price, do the job the same day, and stand behind it for five years.
+                  Older garages reward a company that takes the time to measure and explain. That's how we work in Mountlake Terrace: we show you what we found, agree on the price, do the job the same day, and back the parts with our warranty.
                 </p>
               </FadeIn>
             </div>
@@ -696,7 +696,7 @@ export default function MountlakeTerraceLocation() {
                     "Licensed & insured WA contractor",
                     "Flat-rate pricing — confirmed on-site",
                     "Same-day availability, Sunday–Friday",
-                    "5-year warranty on parts & labor",
+                    "Warranty on the parts we install",
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-3 text-charcoal text-sm">
                       <CheckCircle size={16} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
@@ -730,7 +730,7 @@ export default function MountlakeTerraceLocation() {
                 Need Garage Door Repair in Mountlake Terrace?
               </h2>
               <p className="text-white/70 text-lg mb-9 max-w-3xl mx-auto">
-                Zeus Garage Doors covers all of Mountlake Terrace from Kirkland. Whether it's a 1950s rambler or a new townhome, we measure first, quote on-site, and back the work with a 5-year warranty.
+                Zeus Garage Doors covers all of Mountlake Terrace from Kirkland. Whether it's a 1950s rambler or a new townhome, we measure first, quote on-site, and back the parts with our warranty.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a

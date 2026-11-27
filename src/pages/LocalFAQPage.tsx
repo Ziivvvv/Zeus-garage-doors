@@ -36,7 +36,7 @@ const LOCAL_FAQS: FAQItem[] = [
   {
     question: "How fast can you reach Totem Lake or Juanita in Kirkland?",
     answer:
-      "Since our technicians are based right here in Kirkland, we typically provide same-day service to neighborhoods like Totem Lake, Juanita, and Finn Hill. In most cases, we can have a pro at your door within 2–4 hours of your call.",
+      "Since our technicians are based right here in Kirkland, we typically provide same-day service to neighborhoods like Totem Lake, Juanita, and Finn Hill. Exact timing depends on traffic and the calls ahead of yours, so we give you a real arrival estimate when you call.",
   },
   {
     question:

@@ -54,8 +54,8 @@ export default function CableReplacementPage() {
         },
         {
           icon: "🛡️",
-          heading: "5-Year Warranty",
-          body: "Every cable replacement comes backed by our 5-year parts and labor warranty — the strongest guarantee in the Eastside. If anything fails, we come back at no charge."
+          heading: "Warranty on Parts",
+          body: "New cables are covered by our warranty on parts. Your technician explains the coverage before work starts."
         }
       ]}
       contentBlocks={[

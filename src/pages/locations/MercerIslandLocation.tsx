@@ -38,7 +38,7 @@ const MERCER_ISLAND_FAQS = [
   {
     question: "How does the I-90 bridge access work for your service calls to Mercer Island?",
     answer:
-      "The I-90 floating bridge makes Mercer Island one of the most accessible island communities in the region for service calls from our Kirkland base. From Kirkland, we travel south on I-405 to I-90 West, cross the bridge, and are on the island in typically 20–30 minutes outside of peak commute hours. For calls on the North End near the I-90 interchange, we can often be onsite in under 25 minutes. South End properties, farther from the bridge, add 5–10 minutes of island driving. We factor current I-90 bridge traffic into every ETA we give — the floating bridge has its own congestion patterns that we know well.",
+      "The I-90 floating bridge makes Mercer Island one of the most accessible island communities in the region for service calls from our Kirkland base. From Kirkland, we travel south on I-405 to I-90 West, cross the bridge, and are on the island in typically 20–30 minutes outside of peak commute hours. For calls on the North End near the I-90 interchange, the drive is often under 25 minutes. South End properties, farther from the bridge, add 5–10 minutes of island driving. We factor current I-90 bridge traffic into every ETA we give — the floating bridge has its own congestion patterns that we know well.",
   },
   {
     question: "My South End property is directly on Lake Washington — what hardware specification do I need?",

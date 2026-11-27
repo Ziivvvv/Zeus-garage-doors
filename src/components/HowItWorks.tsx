@@ -6,7 +6,7 @@ const STEPS = [
     number: "01",
     icon: PhoneCall,
     title: "Call or Request Online",
-    body: "Call 425-448-6443 or fill out the quote form. Our dispatch team calls you back within the hour to schedule.",
+    body: "Call 425-448-6443 or fill out the quote form. Our dispatch team calls you back as soon as possible to schedule.",
   },
   {
     number: "02",
@@ -18,7 +18,7 @@ const STEPS = [
     number: "03",
     icon: CheckCircle2,
     title: "Fixed — Backed by Warranty",
-    body: "Most repairs are done in one visit. Every job is covered by our 5-year parts & labor warranty.",
+    body: "Most repairs are done in one visit, and the parts we install are covered by our warranty.",
   },
 ];
 

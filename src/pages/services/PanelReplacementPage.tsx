@@ -55,8 +55,8 @@ export default function PanelReplacementPage() {
         },
         {
           icon: "🛡️",
-          heading: "5-Year Warranty",
-          body: "Panel replacements are backed by our 5-year parts and labor warranty — the longest guarantee on the Eastside. Materials defects or fitting issues are covered, no questions asked."
+          heading: "Warranty on Parts",
+          body: "Replacement panels are covered by our warranty on parts. Your technician explains the coverage before work starts."
         }
       ]}
       contentBlocks={[

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BadgeDollarSign, Ban, RotateCcw, ShieldCheck } from "lucide-react";
 
 const POINTS = [
-  { icon: ShieldCheck, title: "5-Year Parts & Labor Warranty", body: "Every repair is covered. If the same part fails within 5 years, we fix it — no charge." },
+  { icon: ShieldCheck, title: "Warranty on Parts", body: "The parts we install are covered by our warranty — your technician explains the coverage for your job." },
   { icon: BadgeDollarSign, title: "Flat-Rate Price Before We Start", body: "You approve the price before we touch anything. What we quote is what you pay." },
   { icon: RotateCcw, title: "We Come Back If You're Not Happy", body: "Not satisfied with the result? We return and make it right. No arguments, no hassle." },
   { icon: Ban, title: "No Diagnostic Fees", body: "Our technician assesses your door and quotes the repair at no charge. You only pay if we fix it." },

@@ -237,18 +237,6 @@ function buildServiceSchema(
         availableLanguage: "English",
       },
     },
-    offers: {
-      "@type": "Offer",
-      warranty: {
-        "@type": "WarrantyPromise",
-        durationOfWarranty: {
-          "@type": "QuantitativeValue",
-          value: 5,
-          unitCode: "ANN",
-        },
-        warrantyScope: "https://schema.org/LaborsAndParts",
-      },
-    },
   };
 }
 

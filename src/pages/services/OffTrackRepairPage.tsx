@@ -55,8 +55,8 @@ export default function OffTrackRepairPage() {
         },
         {
           icon: "🛡️",
-          heading: "5-Year Warranty",
-          body: "Every off-track repair is backed by our 5-year parts and labor warranty — the strongest in the Eastside. If the door goes off-track again due to our repair, we return at no charge."
+          heading: "Warranty on Parts",
+          body: "The parts we install on an off-track repair are covered by our warranty. Your technician explains the coverage before work starts."
         }
       ]}
       contentBlocks={[

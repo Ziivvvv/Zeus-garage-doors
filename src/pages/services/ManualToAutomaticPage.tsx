@@ -120,8 +120,8 @@ export default function ManualToAutomaticPage() {
         },
         {
           icon: "🛡️",
-          heading: "5-Year Warranty",
-          body: "Every opener installation is backed by our 5-year parts and labor warranty. Manufacturer warranties on LiftMaster openers run 1–5 years depending on model — our warranty covers the gap.",
+          heading: "Warranty on Parts",
+          body: "The parts we install are covered by our warranty, on top of the manufacturer's own warranty on the opener.",
         },
         {
           icon: "⚡",

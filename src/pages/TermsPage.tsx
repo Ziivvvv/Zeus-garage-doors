@@ -68,7 +68,7 @@ export default function TermsPage() {
             <div>
               <h2>4. Warranty</h2>
               <p>
-                Zeus Garage Doors provides a limited warranty on parts and labor for all repair and installation services. Warranty terms vary by service type and will be communicated to you at the time of service. Warranty claims must be reported to us within the warranty period by contacting{" "}
+                Zeus Garage Doors provides a limited warranty on parts for repair and installation services. Warranty terms vary by service type and will be communicated to you at the time of service. Warranty claims must be reported to us within the warranty period by contacting{" "}
                 <a href="mailto:info@zeusgaragedoorswa.com">
                   info@zeusgaragedoorswa.com
                 </a>{" "}

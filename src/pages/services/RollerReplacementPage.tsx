@@ -113,8 +113,8 @@ export default function RollerReplacementPage() {
         },
         {
           icon: "🛡️",
-          heading: "5-Year Warranty",
-          body: "Every roller replacement is backed by our 5-year parts and labor warranty. If a roller fails due to a defect or installation error within 5 years, we return and fix it at no charge — the strongest warranty on the Eastside.",
+          heading: "Warranty on Parts",
+          body: "New rollers are covered by our warranty on parts. Your technician explains the coverage before work starts.",
         },
         {
           icon: "🔍",

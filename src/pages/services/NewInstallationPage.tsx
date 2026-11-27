@@ -55,8 +55,8 @@ export default function NewInstallationPage() {
         },
         {
           icon: "🛡️",
-          heading: "5-Year Warranty",
-          body: "Every new installation is backed by our 5-year parts and labor warranty — the best on the Eastside. If anything fails due to installation workmanship, we fix it free."
+          heading: "Warranty on Parts",
+          body: "Every new installation comes with our warranty on the parts we install. Your technician explains the coverage before work starts."
         }
       ]}
       contentBlocks={[

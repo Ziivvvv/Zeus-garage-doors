@@ -81,7 +81,7 @@ const CONTENT = `
   Work through the DIY checks above in order: test for RFI by clearing the opener memory, inspect the wall station wiring, clean and realign the sensors, and remove remote batteries one at a time. If none of those steps resolve the issue, the problem is likely inside the motor unit — a failing logic board, a drifted limit module, or a damaged capacitor — and a technician visit is the next step.
 </p>
 <p>
-  If you're in Kirkland, Bellevue, Redmond, Bothell, or anywhere on the Eastside of Washington, <a href="/contact">contact Zeus Garage Doors</a> for a same-day diagnosis. We carry replacement logic boards and control boards for all major brands including <a href="https://www.liftmaster.com" target="_blank" rel="noopener noreferrer">LiftMaster</a>, Genie, and Chamberlain, and we back every repair with our 5-year parts and labor warranty. We also offer professional <a href="/services/opener-repair">garage door opener repair and installation</a> and full <a href="/services/spring-replacement">spring replacement</a> services across the entire Eastside.
+  If you're in Kirkland, Bellevue, Redmond, Bothell, or anywhere on the Eastside of Washington, <a href="/contact">contact Zeus Garage Doors</a> for a same-day diagnosis. We carry replacement logic boards and control boards for all major brands including <a href="https://www.liftmaster.com" target="_blank" rel="noopener noreferrer">LiftMaster</a>, Genie, and Chamberlain, and the parts we install are covered by our warranty. We also offer professional <a href="/services/opener-repair">garage door opener repair and installation</a> and full <a href="/services/spring-replacement">spring replacement</a> services across the entire Eastside.
 </p>
 `;
 
