@@ -49,6 +49,7 @@ npm run test       # Vitest
 - Adding a page: add one entry to `ROUTES` in `src/routes.ts` (that makes it a route, its own chunk, and a prerendered HTML file) and add it to the PAGES array in `scripts/generate-sitemap.cjs`
 - When adding a city, also add it to every city list: `BUSINESS.areaServed` in `SEOHead.tsx`, `LOCATIONS_NAV` in `Navbar.tsx`, `LOCATIONS` in `Footer.tsx`, `CITIES` in `ServicePage.tsx` and `ServiceAreaPage.tsx`, `CommunitiesGrid.tsx`, the city chips on the About / Contact / Quote pages, and `public/llms.txt`
 - When adding a service page, also add it to the card groups in `pages/ServicesPage.tsx` and the `SERVICES` list in `Footer.tsx`
+- Claims the owner set (Nov 2026): never promise an exact arrival or callback time — emergency wording is "ASAP", otherwise "as soon as possible" / "same-day" (drive-time facts on city pages are fine). The warranty is on parts only and its length is not stated: write "warranty on parts", never "5-year" or "labor"
 - The LocalBusiness schema address is always the real Kirkland address. Cities we serve go in `areaServed` — never in the address (NAP consistency)
 - Structured data is JSON-LD only, emitted by `SEOHead`. Don't add microdata (`itemScope` / `itemProp`) — it creates duplicate entities
 - Internal links must point at real routes and canonical URLs end with a trailing slash. The hubs are `/services` (all services, `pages/ServicesPage.tsx`) and `/service-area` (all cities); there is no `/locations` index page
