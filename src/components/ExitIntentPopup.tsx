@@ -4,16 +4,33 @@ import { X } from "lucide-react";
 
 const STORAGE_KEY = "zeus_exit_popup_seen";
 
+// Storage can throw (blocked cookies, some private modes); treat that as "already seen" rather than crash
+function alreadySeen(): boolean {
+  try {
+    return sessionStorage.getItem(STORAGE_KEY) !== null;
+  } catch {
+    return true;
+  }
+}
+
+function markSeen(): void {
+  try {
+    sessionStorage.setItem(STORAGE_KEY, "1");
+  } catch {
+    // storage unavailable
+  }
+}
+
 export default function ExitIntentPopup() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (sessionStorage.getItem(STORAGE_KEY)) return;
+    if (alreadySeen()) return;
 
     function handleMouseLeave(e: MouseEvent) {
       if (e.clientY <= 0) {
         setVisible(true);
-        sessionStorage.setItem(STORAGE_KEY, "1");
+        markSeen();
         document.removeEventListener("mouseleave", handleMouseLeave);
       }
     }

@@ -1,8 +1,7 @@
 /**
  * Footer.tsx — Zeus Garage Doors
- * Internal linking engine: every city × every service
- * Semantic HTML5 footer with schema-friendly markup
- * Link equity flows from footer → city pages → service pages (bidirectional)
+ * Sitewide links to every service, city, and key page. Plain descriptive anchors only —
+ * no keyword-stuffed "service + city" link lists (Google treats those as over-optimization).
  */
 
 import { Link } from "react-router-dom";
@@ -216,68 +215,6 @@ export default function Footer() {
           <div className="space-y-8">
             <FooterLinkList title="Company" links={COMPANY} />
             <FooterLinkList title="Recent Posts" links={BLOG_POSTS} />
-          </div>
-        </div>
-
-        {/* ── CITY × SERVICE MATRIX */}
-        <div className="mt-12 pt-10 border-t border-white/10">
-          <p className="text-gold text-xs font-bold uppercase tracking-widest mb-5">
-            Garage Door Repair by City
-          </p>
-          <div className="flex flex-wrap gap-x-4 gap-y-2">
-            {[
-              { text: "Garage Door Repair Kirkland WA", href: "/locations/kirkland-wa" },
-              { text: "Garage Door Repair Bellevue WA", href: "/locations/bellevue-wa" },
-              { text: "Garage Door Repair Redmond WA", href: "/locations/redmond-wa" },
-              { text: "Garage Door Repair Lynnwood WA", href: "/locations/lynnwood-wa" },
-              { text: "Garage Door Repair Bothell WA", href: "/locations/bothell-wa" },
-              { text: "Garage Door Repair Mercer Island", href: "/locations/mercer-island-wa" },
-              { text: "Garage Door Repair Woodinville WA", href: "/locations/woodinville-wa" },
-              { text: "Garage Door Repair Kenmore WA", href: "/locations/kenmore-wa" },
-              { text: "Garage Door Repair Issaquah WA", href: "/locations/issaquah-wa" },
-              { text: "Garage Door Repair Renton WA", href: "/locations/renton-wa" },
-              { text: "Garage Door Repair Shoreline WA", href: "/locations/shoreline-wa" },
-              { text: "Garage Door Repair Mill Creek WA", href: "/locations/mill-creek-wa" },
-              { text: "Garage Door Repair Mountlake Terrace WA", href: "/locations/mountlake-terrace-wa" },
-              { text: "Spring Replacement Kirkland", href: "/services/spring-replacement" },
-              { text: "Smart Opener Install Bothell WA", href: "/services/opener-repair" },
-              { text: "Opener Repair Bellevue WA", href: "/services/opener-repair" },
-              { text: "Emergency Garage Door Eastside WA", href: "/emergency-garage-door-repair" },
-              { text: "LiftMaster Repair Kirkland WA", href: "/services/opener-repair" },
-              { text: "Off-Track Repair Kirkland", href: "/services/off-track-repair" },
-              { text: "Cable Repair Bellevue WA", href: "/services/cable-replacement" },
-              { text: "Luxury Door Repair Mercer Island", href: "/locations/mercer-island-wa" },
-              { text: "Spring Replacement Lynnwood WA", href: "/services/spring-replacement" },
-              { text: "New Garage Door Installation Kirkland", href: "/services/new-installation" },
-              { text: "Garage Door Repair Seattle WA", href: "/locations/seattle-wa" },
-              { text: "Emergency Garage Door Repair Seattle", href: "/emergency-garage-door-repair" },
-              { text: "Garage Door Spring Replacement Seattle", href: "/services/spring-replacement" },
-              { text: "Alley Garage Door Repair Seattle", href: "/locations/seattle-wa" },
-              { text: "Garage Door Repair Queen Anne Seattle", href: "/locations/seattle-wa" },
-              { text: "Garage Door Repair Capitol Hill Seattle", href: "/locations/seattle-wa" },
-              { text: "Garage Door Repair Ballard Seattle", href: "/locations/seattle-wa" },
-              { text: "Garage Door Roller Replacement Kirkland", href: "/services/roller-replacement" },
-              { text: "Garage Door Sensor Repair Bellevue WA", href: "/services/sensor-repair" },
-              { text: "Garage Door Tune-Up Kirkland WA", href: "/services/garage-door-tune-up" },
-              { text: "Garage Door Maintenance Redmond WA", href: "/services/garage-door-tune-up" },
-              { text: "Weather Seal Replacement Kirkland", href: "/services/weather-seal-replacement" },
-              { text: "Garage Door Remote Programming Bellevue", href: "/services/remote-keypad-programming" },
-              { text: "Garage Door Track Repair Kirkland WA", href: "/services/track-repair" },
-              { text: "Garage Door Safety Inspection Kirkland", href: "/services/safety-inspection" },
-              { text: "Garage Door Opener Installation Bellevue", href: "/services/manual-to-automatic-conversion" },
-              { text: "Noisy Garage Door Repair Kirkland WA", href: "/services/noise-reduction" },
-              { text: "Quiet Garage Door Upgrade Redmond WA", href: "/services/noise-reduction" },
-              { text: "Garage Door Roller Replacement Seattle", href: "/services/roller-replacement" },
-              { text: "Garage Door Track Repair Bellevue WA", href: "/services/track-repair" },
-            ].map((link) => (
-              <Link
-                key={link.href + link.text}
-                to={link.href}
-                className="text-white/40 hover:text-white/70 text-xs transition-colors"
-              >
-                {link.text}
-              </Link>
-            ))}
           </div>
         </div>
       </div>

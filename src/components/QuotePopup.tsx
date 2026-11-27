@@ -1,33 +1,55 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import QuoteModal from "@/components/QuoteModal";
+import { isQuotePopupDismissed, dismissQuotePopup } from "@/lib/quote-requests";
 
-const STORAGE_KEY   = "zeus_quote_popup_dismissed";
-const DELAY_MS      = 6000;
+const DELAY_MS      = 45_000; // time on the site — keeps counting across in-site page changes
+const RETRY_MS      = 5_000;  // re-check interval while the visitor is busy
 const AUTO_CLOSE_MS = 4000;
+// Visitors on these pages are already filling in a quote or contact form
+const FORM_PAGES = ["/quote", "/contact"];
 
-/** Auto-triggers the QuoteModal 6 s after first landing — once per session. */
+/**
+ * Offers the quote form once a visitor has spent DELAY_MS on the site. Mounted in AppShell, so the
+ * timer survives navigation between pages. Never opens on a form page or while the visitor is typing
+ * in a form, and never again after it is closed or any quote form has been sent.
+ */
 export default function QuotePopup() {
-  const [open, setOpen]   = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (localStorage.getItem(STORAGE_KEY)) return;
-    const t = setTimeout(() => setOpen(true), DELAY_MS);
-    return () => clearTimeout(t);
+    if (isQuotePopupDismissed()) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const tryOpen = () => {
+      if (isQuotePopupDismissed()) return;
+      const onFormPage = FORM_PAGES.includes(pathnameRef.current.replace(/\/+$/, ""));
+      const typingInForm = document.activeElement?.closest("form") != null;
+      if (onFormPage || typingInForm) {
+        timer = setTimeout(tryOpen, RETRY_MS);
+        return;
+      }
+      setOpen(true);
+    };
+    timer = setTimeout(tryOpen, DELAY_MS);
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
-    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
+    return () => { if (closeTimerRef.current) clearTimeout(closeTimerRef.current); };
   }, []);
 
   function dismiss() {
-    localStorage.setItem(STORAGE_KEY, "1");
+    dismissQuotePopup();
     setOpen(false);
   }
 
   function handleFormSuccess() {
-    localStorage.setItem(STORAGE_KEY, "1");
-    timerRef.current = setTimeout(() => setOpen(false), AUTO_CLOSE_MS);
+    dismissQuotePopup();
+    closeTimerRef.current = setTimeout(() => setOpen(false), AUTO_CLOSE_MS);
   }
 
   return (

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Send, CheckCircle, Loader2, MapPin, Phone } from "lucide-react";
+import { sendQuoteRequest, dismissQuotePopup } from "@/lib/quote-requests";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -37,16 +38,6 @@ export interface QuoteFormProps {
   onSuccess?: () => void;
 }
 
-// ─── Dispatch stub ────────────────────────────────────────────────────────────
-
-async function sendToDispatch(payload: Record<string, string>): Promise<void> {
-  await fetch("https://hook.us2.make.com/9a2qgfao1orrdhd4e5h8nty15990acz9", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-}
-
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function QuoteForm({ onSuccess }: QuoteFormProps) {
@@ -58,6 +49,7 @@ export default function QuoteForm({ onSuccess }: QuoteFormProps) {
   const [zipLookup, setZipLookup]       = useState<"idle" | "loading" | "found" | "error">("idle");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted]       = useState(false);
+  const [sendFailed, setSendFailed]     = useState(false);
   const [errors, setErrors]             = useState<FormErrors>({});
 
   // ── Zip → city lookup ──────────────────────────────────────────────────────
@@ -109,6 +101,7 @@ export default function QuoteForm({ onSuccess }: QuoteFormProps) {
     if (!validate()) return;
 
     setIsSubmitting(true);
+    setSendFailed(false);
 
     const location = cityName ? `${cityName}, ${form.zip}` : form.zip;
     const payload: Record<string, string> = {
@@ -120,13 +113,15 @@ export default function QuoteForm({ onSuccess }: QuoteFormProps) {
       submittedAt: new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "2-digit", day: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true }) + " PT",
     };
 
-    try {
-      await sendToDispatch(payload);
-    } catch {
-      // Fail silently — form shows success regardless to avoid frustrating users
+    const delivered = await sendQuoteRequest(payload);
+    setIsSubmitting(false);
+    if (!delivered) {
+      // Keep what they typed and tell them to call — never show success for a lead that didn't arrive
+      setSendFailed(true);
+      return;
     }
 
-    setIsSubmitting(false);
+    dismissQuotePopup();
     setSubmitted(true);
     onSuccess?.();
   }
@@ -264,6 +259,14 @@ export default function QuoteForm({ onSuccess }: QuoteFormProps) {
         rows={3}
         className="w-full px-4 py-3 rounded-lg bg-[hsl(var(--secondary))] border border-[hsl(var(--border))] text-[hsl(var(--foreground))] placeholder:text-[hsl(var(--muted-foreground))] text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))]/50 transition resize-none disabled:opacity-60"
       />
+
+      {sendFailed && (
+        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          We couldn't send your request. Please call{" "}
+          <a href="tel:+14254486443" className="font-bold underline">425-448-6443</a>{" "}
+          — or try again.
+        </div>
+      )}
 
       {/* CTA button */}
       <button

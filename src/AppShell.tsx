@@ -6,6 +6,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import StickyMobileFooter from "./components/StickyMobileFooter";
 import StickyQuoteCTA from "./components/StickyQuoteCTA";
+import QuotePopup from "./components/QuotePopup";
 import { ROUTES } from "./routes";
 
 /**
@@ -32,6 +33,7 @@ export default function AppShell() {
         <Footer />
         <StickyMobileFooter />
         <StickyQuoteCTA />
+        <QuotePopup />
       </div>
     </>
   );

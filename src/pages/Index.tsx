@@ -1,5 +1,4 @@
 import SEOHead from "@/components/SEOHead";
-import QuotePopup from "@/components/QuotePopup";
 import QuoteForm from "@/components/QuoteForm";
 import HeroCarousel from "@/components/HeroCarousel";
 import AuthorityBar from "@/components/AuthorityBar";
@@ -72,7 +71,6 @@ const HOME_SCHEMA_FAQS: FAQItem[] = [
 export default function Index() {
   return (
     <main className="pt-16">
-      <QuotePopup />
       <ExitIntentPopup />
       <SEOHead
         title="Zeus Garage Doors | Washington State's Trusted Experts"

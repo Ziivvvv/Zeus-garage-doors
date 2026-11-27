@@ -46,7 +46,7 @@ npm run test       # Vitest
 - Location pages follow the pattern in `src/pages/locations/KirklandLocation.tsx` — one standalone file per city, with city-specific copy (never a find-and-replace clone)
 - Service pages follow the pattern in `src/pages/services/SpringReplacementPage.tsx`
 - Adding a page: add one entry to `ROUTES` in `src/routes.ts` (that makes it a route, its own chunk, and a prerendered HTML file) and add it to the PAGES array in `scripts/generate-sitemap.cjs`
-- When adding a city, also add it to every city list: `BUSINESS.areaServed` in `SEOHead.tsx`, `LOCATIONS_NAV` in `Navbar.tsx`, `LOCATIONS` and the city matrix in `Footer.tsx`, `CITIES` in `ServicePage.tsx` and `ServiceAreaPage.tsx`, `CommunitiesGrid.tsx`, the city chips on the About / Contact / Quote pages, and `public/llms.txt`
+- When adding a city, also add it to every city list: `BUSINESS.areaServed` in `SEOHead.tsx`, `LOCATIONS_NAV` in `Navbar.tsx`, `LOCATIONS` in `Footer.tsx`, `CITIES` in `ServicePage.tsx` and `ServiceAreaPage.tsx`, `CommunitiesGrid.tsx`, the city chips on the About / Contact / Quote pages, and `public/llms.txt`
 - When adding a service page, also add it to the card groups in `pages/ServicesPage.tsx` and the `SERVICES` list in `Footer.tsx`
 - The LocalBusiness schema address is always the real Kirkland address. Cities we serve go in `areaServed` — never in the address (NAP consistency)
 - Structured data is JSON-LD only, emitted by `SEOHead`. Don't add microdata (`itemScope` / `itemProp`) — it creates duplicate entities
@@ -68,7 +68,8 @@ npm run test       # Vitest
 - Don't enable these without a full cleanup pass first
 
 ## Lead handling
-- `QuoteForm.tsx` `sendToDispatch()` posts quote requests to the Make.com webhook (`hook.us2.make.com`, allowed in the CSP in `public/_headers`)
+- Both quote forms send through `sendQuoteRequest()` in `src/lib/quote-requests.ts`, which posts to the Make.com webhook (`hook.us2.make.com`, allowed in the CSP in `public/_headers`). It reports failure (network error or non-2xx), and the forms then show "call 425-448-6443" — never a success message for a lead that didn't arrive
+- `QuotePopup` (mounted in `AppShell`) offers the quote form after 45 s on the site, counted across pages; never on /quote or /contact, never while the visitor is typing in a form, never again once closed or after any quote is sent. Don't test forms against the live webhook — intercept the request
 
 ## Deployment
 Cloudflare Pages auto-deploys on push to `main`. Build command: `npm run build`, output dir: `dist`.

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, Loader2, MapPin, Phone, ChevronLeft } from "lucide-react";
 import { SERVICES } from "./QuoteForm";
+import { sendQuoteRequest, dismissQuotePopup } from "@/lib/quote-requests";
 
 const SERVICE_ICONS: Record<string, string> = {
   "Broken Spring Replacement":       "🔧",
@@ -15,14 +16,6 @@ const SERVICE_ICONS: Record<string, string> = {
   "Other":                           "❓",
 };
 
-async function sendToDispatch(payload: Record<string, string>): Promise<void> {
-  await fetch("https://hook.us2.make.com/9a2qgfao1orrdhd4e5h8nty15990acz9", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-}
-
 export default function MultiStepQuoteForm() {
   const [step, setStep]             = useState(1);
   const [service, setService]       = useState("");
@@ -34,6 +27,7 @@ export default function MultiStepQuoteForm() {
   const [message, setMessage]       = useState("");
   const [errors, setErrors]         = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
   const [done, setDone]             = useState(false);
 
   // Zip → city lookup
@@ -77,6 +71,7 @@ export default function MultiStepQuoteForm() {
     if (Object.keys(next).length) { setErrors(next); return; }
     setErrors({});
     setSubmitting(true);
+    setSendFailed(false);
 
     const location = cityName ? `${cityName}, ${zip}` : zip;
     const payload: Record<string, string> = {
@@ -92,8 +87,14 @@ export default function MultiStepQuoteForm() {
       }) + " PT",
     };
 
-    try { await sendToDispatch(payload); } catch { /* fail silently */ }
+    const delivered = await sendQuoteRequest(payload);
     setSubmitting(false);
+    if (!delivered) {
+      // Keep what they typed and tell them to call — never show success for a lead that didn't arrive
+      setSendFailed(true);
+      return;
+    }
+    dismissQuotePopup();
     setDone(true);
   }
 
@@ -296,6 +297,14 @@ export default function MultiStepQuoteForm() {
                 rows={3}
                 className="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 transition resize-none"
               />
+
+              {sendFailed && (
+                <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                  We couldn't send your request. Please call{" "}
+                  <a href="tel:+14254486443" className="font-bold underline">425-448-6443</a>{" "}
+                  — or try again.
+                </div>
+              )}
 
               <button
                 type="submit"
