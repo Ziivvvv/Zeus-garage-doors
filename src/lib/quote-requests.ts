@@ -1,22 +1,71 @@
-// Quote requests go to the Make.com scenario that notifies dispatch.
+// Every quote request goes two ways at once, so a lead still arrives if one of them is down:
+//  1. the Make.com scenario that emails and texts dispatch
+//  2. straight to the business inbox through FormSubmit (no Make involved)
+// Make accepts webhook calls even while its scenario is switched off (they wait in a queue), so a
+// "success" from Make alone does not prove anyone was notified — the direct email covers that case.
 const QUOTE_WEBHOOK_URL = "https://hook.us2.make.com/9a2qgfao1orrdhd4e5h8nty15990acz9";
+const DIRECT_EMAIL_URL = "https://formsubmit.co/ajax/info@zeusgaragedoorswa.com";
+const TIMEOUT_MS = 12_000;
+
+const LABELS: Record<string, string> = {
+  name: "Name",
+  phone: "Phone",
+  service: "Service",
+  location: "Location",
+  message: "Message",
+  submittedAt: "Submitted",
+};
+
+async function post(url: string, body: unknown, headers: Record<string, string> = {}): Promise<Response | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    return await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...headers },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function sendToMake(payload: Record<string, string>): Promise<boolean> {
+  const res = await post(QUOTE_WEBHOOK_URL, payload);
+  return res?.ok ?? false;
+}
+
+async function sendDirectEmail(payload: Record<string, string>): Promise<boolean> {
+  const fields: Record<string, string> = {};
+  for (const [key, value] of Object.entries(payload)) {
+    if (value) fields[LABELS[key] ?? key] = value;
+  }
+  const res = await post(
+    DIRECT_EMAIL_URL,
+    {
+      _subject: `New quote request: ${payload.name || "website visitor"}${payload.location ? ` (${payload.location})` : ""}`,
+      _template: "table",
+      _captcha: "false",
+      ...fields,
+    },
+    { Accept: "application/json" },
+  );
+  if (!res?.ok) return false;
+  // FormSubmit answers 200 even when it did not send (e.g. before the inbox owner activated the form)
+  const data = await res.json().catch(() => null);
+  return data?.success === true || data?.success === "true";
+}
 
 /**
- * Sends a quote request. Resolves to false when it was not delivered (network error or a non-2xx
- * reply, e.g. the webhook was removed or its queue is full) so the form can tell the visitor to call
- * instead of showing a success message for a lead that never arrived.
+ * Sends a quote request. Resolves to false only when neither route accepted it, so the form can tell
+ * the visitor to call instead of showing a success message for a lead that never arrived.
  */
 export async function sendQuoteRequest(payload: Record<string, string>): Promise<boolean> {
-  try {
-    const res = await fetch(QUOTE_WEBHOOK_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
+  const [make, email] = await Promise.all([sendToMake(payload), sendDirectEmail(payload)]);
+  return make || email;
 }
 
 // ── Timed quote popup ──────────────────────────────────────────────────────────
