@@ -1,21 +1,22 @@
 import { motion } from "framer-motion";
+import { PhoneCall, Truck, CheckCircle2, Phone } from "lucide-react";
 
 const STEPS = [
   {
-    number: "1",
-    icon: "📞",
+    number: "01",
+    icon: PhoneCall,
     title: "Call or Request Online",
     body: "Call 425-448-6443 or fill out the quote form. Our dispatch team calls you back within the hour to schedule.",
   },
   {
-    number: "2",
-    icon: "🚚",
+    number: "02",
+    icon: Truck,
     title: "Technician Comes to You",
     body: "We arrive same day in most cases. Our tech inspects the full system and gives you a flat-rate price — no surprises.",
   },
   {
-    number: "3",
-    icon: "✅",
+    number: "03",
+    icon: CheckCircle2,
     title: "Fixed — Backed by Warranty",
     body: "Most repairs are done in one visit. Every job is covered by our 5-year parts & labor warranty.",
   },
@@ -23,45 +24,51 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section className="bg-offwhite py-16 lg:py-20" aria-labelledby="how-it-works-heading">
+    <section className="bg-offwhite py-20 lg:py-28" aria-labelledby="how-it-works-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
-          className="text-center mb-12"
+          className="text-center mb-14"
         >
-          <p className="text-gold text-xs font-bold uppercase tracking-widest mb-2">Simple Process</p>
-          <h2 id="how-it-works-heading" className="text-3xl lg:text-4xl font-bold text-navy font-playfair">
+          <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">Simple Process</p>
+          <h2 id="how-it-works-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-[1.1]">
             How It Works
           </h2>
-          <p className="text-charcoal/60 mt-3 max-w-md mx-auto">
+          <p className="text-slate-600 text-lg mt-4 max-w-md mx-auto">
             From first call to finished repair — here's what to expect.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6 relative">
+        <div className="relative">
           {/* Connector line — desktop only */}
-          <div className="hidden md:block absolute top-12 left-[calc(16.666%+1rem)] right-[calc(16.666%+1rem)] h-0.5 bg-gradient-to-r from-gold/30 via-gold to-gold/30" aria-hidden="true" />
+          <div className="hidden md:block absolute top-[52px] left-[16%] right-[16%] border-t-2 border-dashed border-gold/35" aria-hidden="true" />
+        <ol className="relative grid md:grid-cols-3 gap-5">
 
           {STEPS.map((step, i) => (
-            <motion.div
+            <motion.li
               key={step.number}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.12 }}
-              className="relative bg-white rounded-2xl p-7 shadow-sm border border-slate-100 text-center"
+              className="card relative p-7 lg:p-8"
             >
-              <div className="w-14 h-14 rounded-full bg-navy flex items-center justify-center mx-auto mb-5 relative z-10">
-                <span className="text-2xl" aria-hidden="true">{step.icon}</span>
+              <div className="flex items-center justify-between mb-6">
+                <span className="icon-tile h-12 w-12" aria-hidden="true">
+                  <step.icon size={22} />
+                </span>
+                <span className="text-4xl font-extrabold tracking-tight text-slate-200 tabular-nums" aria-hidden="true">
+                  {step.number}
+                </span>
               </div>
-              <span className="absolute top-5 right-5 text-xs font-bold text-slate-300">0{step.number}</span>
-              <h3 className="text-navy font-bold text-lg font-playfair mb-2">{step.title}</h3>
-              <p className="text-charcoal/70 text-sm leading-relaxed">{step.body}</p>
-            </motion.div>
+              <h3 className="text-navy font-bold text-xl mb-2">{step.title}</h3>
+              <p className="text-slate-600 leading-relaxed">{step.body}</p>
+            </motion.li>
           ))}
+        </ol>
         </div>
 
         <motion.div
@@ -69,13 +76,10 @@ export default function HowItWorks() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.4 }}
-          className="text-center mt-10"
+          className="text-center mt-12"
         >
-          <a
-            href="tel:+14254486443"
-            className="inline-flex items-center gap-2 bg-gold text-white font-bold px-8 py-3.5 rounded-xl hover:bg-gold/90 transition-colors shadow-md"
-          >
-            📞 Call Now — Same-Day Available
+          <a href="tel:+14254486443" className="btn btn-navy btn-lg">
+            <Phone size={18} className="text-gold" aria-hidden="true" /> Call Now — Same-Day Available
           </a>
         </motion.div>
       </div>

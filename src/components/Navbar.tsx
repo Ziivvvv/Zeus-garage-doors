@@ -7,12 +7,23 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown, Menu, Phone, Siren, X, FileText } from "lucide-react";
 
 // ─────────────────────────────────────────────
 // NAV DATA — drives both nav and internal links
 // ─────────────────────────────────────────────
 
-const SERVICES_NAV = [
+type NavItem = {
+  label: string;
+  href: string;
+  description?: string;
+  /** Shown with a red siren icon */
+  emergency?: boolean;
+  /** Starts a new group (thin line above it) */
+  divider?: boolean;
+};
+
+const SERVICES_NAV: NavItem[] = [
   {
     label: "Spring Replacement",
     href: "/services/spring-replacement",
@@ -44,14 +55,16 @@ const SERVICES_NAV = [
     description: "Full door & opener packages",
   },
   {
-    label: "🚨 Emergency Repair",
+    label: "Emergency Repair",
     href: "/emergency-garage-door-repair",
     description: "Same-night dispatch Sun–Thu",
+    emergency: true,
   },
   {
     label: "All Services",
     href: "/services",
     description: "Every repair, install & tune-up",
+    divider: true,
   },
   {
     label: "Other / Need an Estimate?",
@@ -60,7 +73,7 @@ const SERVICES_NAV = [
   },
 ];
 
-const LOCATIONS_NAV = [
+const LOCATIONS_NAV: NavItem[] = [
   { label: "Kirkland, WA", href: "/locations/kirkland-wa" },
   { label: "Bellevue, WA", href: "/locations/bellevue-wa" },
   { label: "Redmond, WA", href: "/locations/redmond-wa" },
@@ -85,13 +98,16 @@ const PRIMARY_NAV = [
   { label: "Contact", href: "/contact" },
 ];
 
+/** "/gallery/" and "/gallery" are the same page (static hosting adds the slash) */
+const samePath = (a: string, b: string) => (a.replace(/\/+$/, "") || "/") === (b.replace(/\/+$/, "") || "/");
+
 // ─────────────────────────────────────────────
 // SUB-MENU
 // ─────────────────────────────────────────────
 
 interface DropdownProps {
   isOpen: boolean;
-  items: { label: string; href: string; description?: string }[];
+  items: NavItem[];
   onClose: () => void;
   twoColumns?: boolean;
 }
@@ -101,33 +117,41 @@ function Dropdown({ isOpen, items, onClose, twoColumns = false }: DropdownProps)
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.18, ease: "easeOut" }}
-          className={`absolute top-full left-0 mt-2 max-h-[calc(100vh-8rem)] overflow-y-auto bg-white rounded-xl shadow-2xl border border-slate-100 z-50 ${
-            twoColumns ? "w-[30rem] grid grid-cols-2" : "w-72"
+          initial={{ opacity: 0, y: -6, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -6, scale: 0.98 }}
+          transition={{ duration: 0.16, ease: "easeOut" }}
+          className={`absolute top-full left-0 mt-3 max-h-[calc(100vh-8rem)] overflow-y-auto origin-top-left rounded-2xl bg-white p-2 shadow-[0_24px_60px_-20px_rgba(13,22,34,0.35)] ring-1 ring-slate-200/80 z-50 ${
+            twoColumns ? "w-[30rem] grid grid-cols-2 gap-0.5" : "w-80"
           }`}
           role="menu"
           aria-label="Submenu"
         >
           {items.map((item) => (
-            <Link
-              key={item.href}
-              to={item.href}
-              role="menuitem"
-              onClick={onClose}
-              className="flex flex-col px-5 py-3 hover:bg-offwhite transition-colors group"
-            >
-              <span className="text-navy font-semibold text-sm group-hover:text-forest transition-colors">
-                {item.label}
-              </span>
-              {item.description && (
-                <span className="text-slate-400 text-xs mt-0.5">
-                  {item.description}
+            <div key={item.href} className={item.divider ? "mt-1.5 border-t border-slate-100 pt-1.5" : undefined}>
+              <Link
+                to={item.href}
+                role="menuitem"
+                onClick={onClose}
+                className="flex items-start gap-3 rounded-xl px-3.5 py-2.5 hover:bg-slate-50 transition-colors group"
+              >
+                {item.emergency && (
+                  <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600" aria-hidden="true">
+                    <Siren size={15} />
+                  </span>
+                )}
+                <span className="flex flex-col">
+                  <span className="text-navy font-semibold text-sm group-hover:text-gold-ink transition-colors">
+                    {item.label}
+                  </span>
+                  {item.description && (
+                    <span className="text-slate-500 text-xs mt-0.5">
+                      {item.description}
+                    </span>
+                  )}
                 </span>
-              )}
-            </Link>
+              </Link>
+            </div>
           ))}
         </motion.div>
       )}
@@ -145,6 +169,14 @@ interface MobileMenuProps {
 }
 
 function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
+  // Escape closes the menu
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isOpen, onClose]);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -153,20 +185,21 @@ function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           animate={{ x: 0 }}
           exit={{ x: "100%" }}
           transition={{ type: "tween", duration: 0.28, ease: "easeInOut" }}
-          className="fixed inset-0 z-50 bg-navy flex flex-col overflow-y-auto"
+          className="fixed inset-0 z-50 bg-navy-mesh flex flex-col overflow-y-auto"
           aria-label="Mobile navigation"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <Link
               to="/"
               onClick={onClose}
               aria-label="Zeus Garage Doors — Home"
             >
               <img
-                src="/zeus-logo-footer.webp"
+                src="/zeus-logo-navbar-gold.webp"
                 alt="Zeus Garage Doors"
-                loading="eager"
+                width={397}
+                height={160}
                 decoding="async"
                 className="h-10 w-auto object-contain"
               />
@@ -174,40 +207,42 @@ function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <button
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="text-white/70 hover:text-white p-2"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
             >
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <X size={20} />
             </button>
           </div>
 
           {/* CTA */}
-          <div className="px-6 py-4 bg-gold">
+          <div className="grid grid-cols-2 gap-3 px-5 py-5">
             <a
               href="tel:+14254486443"
-              className="block text-center text-navy font-bold text-lg py-3"
-              aria-label="Call Zeus Garage Doors now"
+              className="btn btn-gold"
+              aria-label="Call Zeus Garage Doors now at 425-448-6443"
             >
-              📞 Call Now: 425-448-6443
+              <Phone size={17} aria-hidden="true" /> Call now
             </a>
+            <Link to="/quote" onClick={onClose} className="btn btn-glass">
+              <FileText size={17} aria-hidden="true" /> Free quote
+            </Link>
           </div>
 
           {/* Links */}
-          <div className="flex-1 px-6 py-6 space-y-6 pb-24">
+          <div className="flex-1 px-5 pb-28 space-y-8">
             {/* Services */}
             <div>
-              <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+              <p className="text-gold text-xs font-semibold uppercase tracking-[0.18em] mb-2">
                 Our Services
               </p>
-              <ul className="space-y-1">
+              <ul className="divide-y divide-white/[0.06]">
                 {SERVICES_NAV.map((s) => (
                   <li key={s.href}>
                     <Link
                       to={s.href}
                       onClick={onClose}
-                      className="block py-2 text-white/90 hover:text-gold transition-colors text-base"
+                      className="flex items-center gap-2.5 py-3 text-white/90 hover:text-gold transition-colors text-base font-medium"
                     >
+                      {s.emergency && <Siren size={16} className="text-red-400" aria-hidden="true" />}
                       {s.label}
                     </Link>
                   </li>
@@ -217,16 +252,16 @@ function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
             {/* Locations */}
             <div>
-              <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+              <p className="text-gold text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                 Service Areas
               </p>
-              <ul className="space-y-1">
+              <ul className="grid grid-cols-2 gap-2">
                 {LOCATIONS_NAV.map((l) => (
                   <li key={l.href}>
                     <Link
                       to={l.href}
                       onClick={onClose}
-                      className="block py-2 text-white/90 hover:text-gold transition-colors text-base"
+                      className="block rounded-xl bg-white/[0.04] ring-1 ring-inset ring-white/10 px-3 py-2.5 text-white/85 hover:text-white hover:bg-white/10 transition-colors text-sm"
                     >
                       {l.label}
                     </Link>
@@ -237,13 +272,13 @@ function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
             {/* Primary */}
             <div>
-              <ul className="space-y-1">
+              <ul className="divide-y divide-white/[0.06] border-t border-white/[0.06]">
                 {PRIMARY_NAV.slice(1).map((p) => (
                   <li key={p.href}>
                     <Link
                       to={p.href}
                       onClick={onClose}
-                      className="block py-2 text-white/90 hover:text-gold transition-colors text-base"
+                      className="block py-3 text-white/90 hover:text-gold transition-colors text-base font-medium"
                     >
                       {p.label}
                     </Link>
@@ -286,25 +321,34 @@ export default function Navbar() {
       setServicesOpen(false);
       setLocationsOpen(false);
     };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     document.addEventListener("click", close);
-    return () => document.removeEventListener("click", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", close);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
+
+  const linkTone = scrolled
+    ? "text-navy hover:bg-slate-100"
+    : "text-white/90 hover:text-white hover:bg-white/10";
 
   return (
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-forest text-white px-4 py-2 rounded z-[100]"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-navy text-white px-4 py-2 rounded z-[100]"
       >
         Skip to main content
       </a>
 
       <header
         role="banner"
-        className={`fixed top-10 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed top-10 left-0 right-0 z-40 transition-[background-color,box-shadow,border-color] duration-300 border-b ${
           scrolled
-            ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-100"
-            : "bg-navy/90 backdrop-blur-md"
+            ? "bg-white/90 backdrop-blur-xl border-slate-200/70 shadow-[0_10px_30px_-18px_rgba(13,22,34,0.35)]"
+            : "bg-navy/90 backdrop-blur-xl border-white/[0.08]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -343,7 +387,7 @@ export default function Navbar() {
             </Link>
 
             <nav
-              className="hidden lg:flex items-center gap-1"
+              className="hidden lg:flex items-center gap-0.5"
               aria-label="Main navigation"
             >
               <div className="relative" onClick={(e) => e.stopPropagation()}>
@@ -354,16 +398,10 @@ export default function Navbar() {
                   }}
                   aria-expanded={servicesOpen}
                   aria-haspopup="true"
-                  className={`flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                    scrolled
-                      ? "text-navy hover:bg-slate-100"
-                      : "text-white hover:bg-white/10"
-                  }`}
+                  className={`flex items-center gap-1 px-3.5 py-2 rounded-full text-[15px] font-medium transition-colors ${linkTone}`}
                 >
                   Services
-                  <svg className={`w-4 h-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
+                  <ChevronDown size={16} className={`transition-transform ${servicesOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                 </button>
                 <Dropdown
                   isOpen={servicesOpen}
@@ -380,16 +418,10 @@ export default function Navbar() {
                   }}
                   aria-expanded={locationsOpen}
                   aria-haspopup="true"
-                  className={`flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                    scrolled
-                      ? "text-navy hover:bg-slate-100"
-                      : "text-white hover:bg-white/10"
-                  }`}
+                  className={`flex items-center gap-1 px-3.5 py-2 rounded-full text-[15px] font-medium transition-colors ${linkTone}`}
                 >
                   Areas We Serve
-                  <svg className={`w-4 h-4 transition-transform ${locationsOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
+                  <ChevronDown size={16} className={`transition-transform ${locationsOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                 </button>
                 <Dropdown
                   isOpen={locationsOpen}
@@ -399,54 +431,48 @@ export default function Navbar() {
                 />
               </div>
 
-              {PRIMARY_NAV.slice(1).map((item) => (
-                <Link
-                  key={item.href}
-                  to={item.href}
-                  className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                    scrolled
-                      ? "text-navy hover:bg-slate-100"
-                      : "text-white hover:bg-white/10"
-                  } ${location.pathname === item.href ? "underline underline-offset-4" : ""}`}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {PRIMARY_NAV.slice(1).map((item) => {
+                const active = samePath(location.pathname, item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    to={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`px-3.5 py-2 rounded-full text-[15px] font-medium transition-colors ${linkTone} ${
+                      active ? (scrolled ? "bg-slate-100" : "bg-white/10 text-white") : ""
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
 
-              <div className="ml-4 flex flex-col items-center gap-0.5">
-                <span className="flex items-center gap-1.5 text-red-400 text-[9px] font-bold uppercase tracking-widest leading-none">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" aria-hidden="true" />
-                  Night Emergency (Sun–Thur)
-                </span>
-                <a
-                  href="tel:+14254486443"
-                  className="bg-gold hover:bg-gold-dark text-navy font-bold px-5 py-2.5 rounded-xl text-sm transition-colors shadow-md"
-                  aria-label="Call Zeus Garage Doors now at 425-448-6443"
-                >
-                  📞 Call Now
-                </a>
-              </div>
-            </nav>
-
-            <div className="flex lg:hidden items-center gap-3">
               <a
                 href="tel:+14254486443"
-                className="bg-gold text-navy text-sm font-bold px-4 py-2 rounded-lg"
+                className="btn btn-gold btn-sm ml-4 py-2.5"
+                aria-label="Call Zeus Garage Doors now at 425-448-6443"
+              >
+                <Phone size={16} aria-hidden="true" /> 425-448-6443
+              </a>
+            </nav>
+
+            <div className="flex lg:hidden items-center gap-2">
+              <a
+                href="tel:+14254486443"
+                className="btn btn-gold btn-sm"
                 aria-label="Call now"
               >
-                Call Now
+                <Phone size={15} aria-hidden="true" /> Call
               </a>
               <button
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open navigation menu"
                 aria-expanded={mobileOpen}
-                className={`p-2 rounded-lg transition-colors ${
-                  scrolled ? "text-navy" : "text-white"
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors ${
+                  scrolled ? "text-navy hover:bg-slate-100" : "text-white hover:bg-white/10"
                 }`}
               >
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
+                <Menu size={24} />
               </button>
             </div>
           </div>

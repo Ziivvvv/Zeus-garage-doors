@@ -1,4 +1,4 @@
-import { CheckCircle2 } from "lucide-react";
+import { Check, Phone } from "lucide-react";
 
 const specialties = [
   "Custom Garage Door Installation",
@@ -15,37 +15,39 @@ const specialties = [
 
 export default function SpecialtyServices() {
   return (
-    <section className="py-20 bg-slate-50 border-t border-slate-100">
-      <div className="container mx-auto px-4 lg:px-8">
+    <section className="py-20 lg:py-28 bg-white" aria-labelledby="specialty-heading">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="max-w-2xl mx-auto text-center mb-12">
-          <p className="text-blue-900 font-semibold text-sm uppercase tracking-widest mb-3">
+          <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
             Full Service Capabilities
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900" style={{ textWrap: "balance" }}>
+          <h2 id="specialty-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-[1.1]">
             The Complete Range of Garage Door Services
           </h2>
-          <p className="mt-4 text-slate-600">
+          <p className="mt-5 text-slate-600 text-lg">
             From routine tune-ups to complex mechanical overhauls, Zeus Garage Doors handles every aspect of garage door service across the Eastside — one trusted team, one call.
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-x-16">
+        <ul className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-3">
           {specialties.map((service) => (
-            <div
+            <li
               key={service}
-              className="flex items-center gap-3 py-3.5 border-b border-slate-200 last:border-0"
+              className="flex items-center gap-3 rounded-xl bg-offwhite ring-1 ring-inset ring-slate-200/70 px-4 py-3.5"
             >
-              <CheckCircle2 size={17} className="text-blue-900 flex-shrink-0" />
-              <span className="text-slate-800 font-medium text-sm">{service}</span>
-            </div>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy" aria-hidden="true">
+                <Check size={13} strokeWidth={3} className="text-gold" />
+              </span>
+              <span className="text-navy font-medium text-[15px]">{service}</span>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <p className="mt-10 text-center text-slate-500 text-sm max-w-lg mx-auto">
+        <p className="mt-10 text-center text-slate-600 max-w-lg mx-auto">
           Not sure which service you need? Our Eastside technicians diagnose every issue on the first visit —{" "}
-          <a href="tel:+14254486443" className="text-blue-900 font-semibold hover:underline">
-            call for a free same-day estimate
+          <a href="tel:+14254486443" className="inline-flex items-center gap-1 text-navy font-semibold underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-ink">
+            <Phone size={14} aria-hidden="true" />call for a free same-day estimate
           </a>
           .
         </p>

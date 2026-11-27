@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { X, Gift, Phone } from "lucide-react";
 
 const STORAGE_KEY = "zeus_exit_popup_seen";
 
@@ -28,7 +28,8 @@ export default function ExitIntentPopup() {
     if (alreadySeen()) return;
 
     function handleMouseLeave(e: MouseEvent) {
-      if (e.clientY <= 0) {
+      // Never stack on top of another open dialog (e.g. the quote form)
+      if (e.clientY <= 0 && !document.querySelector('[role="dialog"]')) {
         setVisible(true);
         markSeen();
         document.removeEventListener("mouseleave", handleMouseLeave);
@@ -60,7 +61,7 @@ export default function ExitIntentPopup() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[200] bg-navy-deep/60 backdrop-blur-sm"
             onClick={close}
             aria-hidden="true"
           />
@@ -77,43 +78,43 @@ export default function ExitIntentPopup() {
             transition={{ type: "spring", stiffness: 300, damping: 26 }}
             className="fixed inset-0 z-[201] flex items-center justify-center px-4 pointer-events-none"
           >
-            <div className="relative bg-white rounded-2xl shadow-2xl max-w-sm w-full p-8 pointer-events-auto text-center">
+            <div className="relative bg-white rounded-3xl shadow-[0_40px_100px_-30px_rgba(0,0,0,0.55)] max-w-sm w-full p-8 pointer-events-auto text-center">
               {/* Close */}
               <button
                 onClick={close}
                 aria-label="Close"
-                className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors"
+                className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
               >
-                <X size={20} />
+                <X size={18} />
               </button>
 
               {/* Badge */}
-              <div className="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-4">
-                <span className="text-3xl" aria-hidden="true">🎁</span>
+              <div className="icon-tile flex h-14 w-14 rounded-2xl mx-auto mb-5">
+                <Gift size={26} aria-hidden="true" />
               </div>
 
-              <h2 id="exit-popup-heading" className="text-2xl font-bold text-navy font-playfair mb-2">
+              <h2 id="exit-popup-heading" className="text-2xl font-bold text-navy mb-2">
                 Wait — Before You Go
               </h2>
-              <p className="text-charcoal/70 text-sm mb-2">
-                First-time customers get <strong className="text-gold text-base">10% off</strong> any service.
+              <p className="text-slate-600 mb-1.5">
+                First-time customers get <strong className="text-navy">10% off</strong> any service.
               </p>
-              <p className="text-charcoal/50 text-xs mb-6">
+              <p className="text-slate-500 text-sm mb-6">
                 Mention this when you call — no code needed.
               </p>
 
               <a
                 href="tel:+14254486443"
-                className="block w-full bg-gold text-white font-bold py-3.5 rounded-xl hover:bg-gold/90 transition-colors shadow-md mb-3 text-base"
+                className="btn btn-gold btn-lg w-full mb-3"
               >
-                📞 Call Now — 425-448-6443
+                <Phone size={18} aria-hidden="true" /> Call Now — 425-448-6443
               </a>
 
               <button
                 onClick={close}
-                className="text-xs text-slate-400 hover:text-slate-600 transition-colors underline"
+                className="text-sm text-slate-500 hover:text-slate-700 transition-colors"
               >
-                No thanks, I'll pay full price
+                No thanks
               </button>
             </div>
           </motion.div>

@@ -1,19 +1,22 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle, Loader2, MapPin, Phone, ChevronLeft } from "lucide-react";
+import {
+  ArrowRight, CheckCircle, ChevronLeft, CircleHelp, DoorOpen, Hammer, Home, Link2, Loader2, MapPin, Phone, RefreshCw,
+  Send, Settings, Wrench, Zap, type LucideIcon,
+} from "lucide-react";
 import { SERVICES } from "./QuoteForm";
 import { sendQuoteRequest, dismissQuotePopup } from "@/lib/quote-requests";
 
-const SERVICE_ICONS: Record<string, string> = {
-  "Broken Spring Replacement":       "🔧",
-  "Broken Cable Replacement":        "🪢",
-  "Off-Track Door Repair":           "🚪",
-  "Damaged Panel Replacement":       "🔨",
-  "Roller & Hinge Replacement":      "⚙️",
-  "Opener Motor Repair / Installation": "📡",
-  "New Door Installation":           "🏠",
-  "General Repair":                  "🛠️",
-  "Other":                           "❓",
+const SERVICE_ICONS: Record<string, LucideIcon> = {
+  "Broken Spring Replacement":          RefreshCw,
+  "Broken Cable Replacement":           Link2,
+  "Off-Track Door Repair":              DoorOpen,
+  "Damaged Panel Replacement":          Hammer,
+  "Roller & Hinge Replacement":         Settings,
+  "Opener Motor Repair / Installation": Zap,
+  "New Door Installation":              Home,
+  "General Repair":                     Wrench,
+  "Other":                              CircleHelp,
 };
 
 export default function MultiStepQuoteForm() {
@@ -110,7 +113,7 @@ export default function MultiStepQuoteForm() {
           <CheckCircle size={48} className="text-emerald-500" />
         </div>
         <div>
-          <h3 className="font-display text-2xl font-bold text-navy mb-2">We got it!</h3>
+          <h3 className="text-2xl font-bold text-navy mb-2">We got it!</h3>
           <p className="text-charcoal font-medium">Our dispatch team will call you shortly.</p>
           {cityName && (
             <p className="mt-2 text-sm text-slate-400 flex items-center justify-center gap-1">
@@ -123,9 +126,10 @@ export default function MultiStepQuoteForm() {
     );
   }
 
+  // 16px text: anything smaller makes iPhones zoom into the page when a field is tapped
   const inputCls = (err?: string) =>
-    `w-full px-4 py-3 rounded-lg border text-sm focus:outline-none focus:ring-2 transition ${
-      err ? "border-red-400 focus:ring-red-300" : "border-slate-200 focus:ring-gold/50"
+    `w-full px-4 py-3 rounded-xl bg-white border text-navy placeholder:text-slate-400 text-[16px] leading-6 focus:outline-none focus:ring-4 transition ${
+      err ? "border-red-400 focus:border-red-400 focus:ring-red-100" : "border-slate-200 hover:border-slate-300 focus:border-gold focus:ring-gold/15"
     }`;
 
   const progress = ((step - 1) / 3) * 100;
@@ -135,9 +139,9 @@ export default function MultiStepQuoteForm() {
       {/* Progress bar */}
       <div className="mb-6">
         <div className="flex justify-between text-xs text-slate-400 mb-1.5">
-          <span className={step >= 1 ? "text-gold font-semibold" : ""}>Service</span>
-          <span className={step >= 2 ? "text-gold font-semibold" : ""}>Location</span>
-          <span className={step >= 3 ? "text-gold font-semibold" : ""}>Contact</span>
+          <span className={step >= 1 ? "text-gold-ink font-semibold" : ""}>Service</span>
+          <span className={step >= 2 ? "text-gold-ink font-semibold" : ""}>Location</span>
+          <span className={step >= 3 ? "text-gold-ink font-semibold" : ""}>Contact</span>
         </div>
         <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
           <motion.div
@@ -165,24 +169,32 @@ export default function MultiStepQuoteForm() {
                   key={s}
                   type="button"
                   onClick={() => { setService(s); setErrors({}); }}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl border-2 text-sm font-medium text-left transition-all ${
+                  aria-pressed={service === s}
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl border text-sm font-medium text-left transition-all ${
                     service === s
-                      ? "border-gold bg-gold/5 text-navy"
-                      : "border-slate-200 text-slate-600 hover:border-gold/40 hover:bg-slate-50"
+                      ? "border-gold bg-gold/[0.06] text-navy ring-2 ring-gold/25"
+                      : "border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50"
                   }`}
                 >
-                  <span className="text-xl shrink-0" aria-hidden="true">{SERVICE_ICONS[s] ?? "🔧"}</span>
+                  {(() => {
+                    const Icon = SERVICE_ICONS[s] ?? Wrench;
+                    return (
+                      <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${service === s ? "bg-gold text-navy-deep" : "bg-slate-100 text-navy"}`} aria-hidden="true">
+                        <Icon size={18} />
+                      </span>
+                    );
+                  })()}
                   {s}
                 </button>
               ))}
             </div>
-            {errors.service && <p className="text-xs text-red-500 mb-3">{errors.service}</p>}
+            {errors.service && <p className="text-xs font-medium text-red-600 mb-3">{errors.service}</p>}
             <button
               type="button"
               onClick={goStep2}
-              className="w-full bg-gold text-white font-bold py-3.5 rounded-xl hover:bg-gold/90 transition-colors"
+              className="btn btn-gold btn-lg w-full"
             >
-              Next — Choose Location →
+              Next — Choose Location <ArrowRight size={18} aria-hidden="true" />
             </button>
           </motion.div>
         )}
@@ -213,7 +225,7 @@ export default function MultiStepQuoteForm() {
                 placeholder="Enter your zip code"
                 inputMode="numeric"
                 maxLength={5}
-                className={`${inputCls(errors.zip)} pr-10 text-base`}
+                className={`${inputCls(errors.zip)} pr-10`}
               />
               <span className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
                 {zipStatus === "loading" && <Loader2 size={16} className="animate-spin text-slate-300" />}
@@ -227,14 +239,14 @@ export default function MultiStepQuoteForm() {
               </p>
             )}
             {zipStatus === "error" && (
-              <p className="text-xs text-red-500 mb-3">Zip not found — call us at 425-448-6443 to confirm coverage.</p>
+              <p className="text-xs font-medium text-red-600 mb-3">Zip not found — call us at 425-448-6443 to confirm coverage.</p>
             )}
-            {errors.zip && <p className="text-xs text-red-500 mb-3">{errors.zip}</p>}
+            {errors.zip && <p className="text-xs font-medium text-red-600 mb-3">{errors.zip}</p>}
 
             <button
               type="button"
               onClick={goStep3}
-              className="w-full bg-gold text-white font-bold py-3.5 rounded-xl hover:bg-gold/90 transition-colors mt-2"
+              className="btn btn-gold btn-lg w-full mt-2"
             >
               Next — Your Contact Info →
             </button>
@@ -269,37 +281,40 @@ export default function MultiStepQuoteForm() {
                   value={name}
                   onChange={e => { setName(e.target.value); setErrors(p => ({ ...p, name: "" })); }}
                   placeholder="Full Name *"
+                  aria-label="Full name (required)"
                   autoComplete="name"
                   className={inputCls(errors.name)}
                 />
-                {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
+                {errors.name && <p className="text-xs font-medium text-red-600 mt-1">{errors.name}</p>}
               </div>
 
               <div>
                 <div className="relative">
-                  <Phone size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <Phone size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" aria-hidden="true" />
                   <input
                     value={phone}
                     onChange={e => { setPhone(e.target.value); setErrors(p => ({ ...p, phone: "" })); }}
                     type="tel"
                     placeholder="Phone Number *"
+                    aria-label="Phone number (required)"
                     autoComplete="tel"
                     className={`${inputCls(errors.phone)} pl-9`}
                   />
                 </div>
-                {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone}</p>}
+                {errors.phone && <p className="text-xs font-medium text-red-600 mt-1">{errors.phone}</p>}
               </div>
 
               <textarea
                 value={message}
                 onChange={e => setMessage(e.target.value)}
                 placeholder="Describe the issue... (optional)"
+                aria-label="Describe the issue (optional)"
                 rows={3}
-                className="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 transition resize-none"
+                className={`${inputCls()} resize-none`}
               />
 
               {sendFailed && (
-                <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                   We couldn't send your request. Please call{" "}
                   <a href="tel:+14254486443" className="font-bold underline">425-448-6443</a>{" "}
                   — or try again.
@@ -309,15 +324,15 @@ export default function MultiStepQuoteForm() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full flex items-center justify-center gap-2 bg-gold text-white font-bold py-4 rounded-xl hover:bg-gold/90 transition-colors shadow-md disabled:opacity-70 text-base"
+                className="btn btn-gold btn-lg w-full"
               >
                 {submitting
-                  ? <><Loader2 size={18} className="animate-spin" /> Sending…</>
-                  : "Send Quote Request 🚀"
+                  ? <><Loader2 size={18} className="animate-spin" aria-hidden="true" /> Sending…</>
+                  : <><Send size={18} aria-hidden="true" /> Send Quote Request</>
                 }
               </button>
 
-              <p className="text-center text-[10px] text-slate-400">
+              <p className="text-center text-xs text-slate-500">
                 No spam. No commitment. We call you back within the hour.
               </p>
             </form>

@@ -4,16 +4,11 @@
  */
 
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import { Phone } from "lucide-react";
+import { Plus } from "lucide-react";
+import PageHero from "../components/PageHero";
+import CtaBand from "../components/CtaBand";
 import SEOHead from "../components/SEOHead";
-import { UNIVERSAL_FAQS } from "../components/FAQAccordion";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { UNIVERSAL_FAQS, type FAQItem } from "../components/FAQAccordion";
 
 function FadeIn({
   children,
@@ -37,7 +32,7 @@ function FadeIn({
   );
 }
 
-const LOCAL_FAQS = [
+const LOCAL_FAQS: FAQItem[] = [
   {
     question: "How fast can you reach Totem Lake or Juanita in Kirkland?",
     answer:
@@ -99,80 +94,66 @@ export default function LocalFAQPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <main className="pt-24 pb-20">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <FadeIn>
-            <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">Complete Resource</p>
-            <h1 className="text-4xl md:text-5xl font-bold text-navy mb-4 text-pretty">
-              Garage Door Repair — Complete FAQ
-            </h1>
-            <p className="text-lg text-navy/60 mb-4 text-pretty max-w-2xl">
-              Straightforward answers to the questions homeowners in Seattle, Kirkland, Bellevue, and across the Eastside search for most often. No fluff, no upsells.
-            </p>
-            <p className="text-sm text-navy/50 mb-12 max-w-2xl">
-              Covers: troubleshooting · springs · openers · cables · panels · maintenance · cold weather · insurance · noise · and more.
-            </p>
-          </FadeIn>
-
-          <FadeIn delay={0.05}>
-            <h2 className="text-xl font-bold text-navy mb-4">Troubleshooting & General Questions</h2>
-            <Accordion type="single" collapsible className="w-full mb-10">
-              {UNIVERSAL_FAQS.map((faq, i) => (
-                <AccordionItem key={`u-${i}`} value={`universal-${i}`}>
-                  <AccordionTrigger className="text-left text-base md:text-lg font-semibold text-navy hover:no-underline">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-navy/70 leading-relaxed text-base">
-                    <div dangerouslySetInnerHTML={{ __html: faq.answer }} />
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </FadeIn>
-
-          <FadeIn delay={0.1}>
-            <h2 className="text-xl font-bold text-navy mb-4">Pacific Northwest & Local Service Questions</h2>
-            <Accordion type="single" collapsible className="w-full">
-              {LOCAL_FAQS.map((faq, i) => (
-                <AccordionItem key={`l-${i}`} value={`local-${i}`}>
-                  <AccordionTrigger className="text-left text-base md:text-lg font-semibold text-navy hover:no-underline">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-navy/70 leading-relaxed text-base">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </FadeIn>
-
-          <FadeIn delay={0.2}>
-            <div className="mt-20 p-8 md:p-10 bg-navy/5 border border-navy/10 rounded-2xl text-center">
-              <h2 className="text-2xl font-bold text-navy mb-4">
-                Have a specific question about your neighborhood?
-              </h2>
-              <p className="mb-8 text-navy/60 text-lg text-pretty">
-                We've likely worked on a home just down the street from you.
-                Contact us for a local expert's opinion.
+      <main id="main-content">
+        <PageHero
+          eyebrow="Complete Resource"
+          title="Garage Door Repair — Complete FAQ"
+          lead={
+            <>
+              <p>Straightforward answers to the questions homeowners in Seattle, Kirkland, Bellevue, and across the Eastside search for most often. No fluff, no upsells.</p>
+              <p className="mt-4 text-sm text-white/55">
+                Covers: troubleshooting · springs · openers · cables · panels · maintenance · cold weather · insurance · noise · and more.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href="tel:+14254486443"
-                  className="inline-flex items-center justify-center gap-2 bg-navy text-white px-8 py-4 rounded-full font-bold hover:bg-navy/90 active:scale-[0.97] transition-all text-lg"
-                >
-                  <Phone className="w-5 h-5" />
-                  Call Now
-                </a>
-                <Link
-                  to="/contact"
-                  className="border border-navy/20 text-navy px-8 py-4 rounded-full font-bold hover:bg-navy/5 active:scale-[0.97] transition-all text-lg"
-                >
-                  Request an Estimate
-                </Link>
-              </div>
-            </div>
-          </FadeIn>
+            </>
+          }
+        />
+
+        <div className="bg-offwhite py-16 lg:py-24">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+            {[
+              { title: "Troubleshooting & General Questions", items: UNIVERSAL_FAQS, html: true },
+              { title: "Pacific Northwest & Local Service Questions", items: LOCAL_FAQS, html: false },
+            ].map((group, gi) => (
+              <FadeIn key={group.title} delay={gi * 0.05}>
+                <h2 className="text-2xl lg:text-3xl font-bold text-navy leading-tight mb-6">{group.title}</h2>
+                {/* Native <details>: every answer is in the HTML for search engines and AI assistants */}
+                <div className="space-y-3">
+                  {group.items.map((faq) => (
+                    <details
+                      key={faq.question}
+                      className="group rounded-2xl border border-slate-200/80 bg-white open:border-gold/40 open:shadow-[0_12px_32px_-18px_rgba(13,22,34,0.25)] transition-colors"
+                    >
+                      <summary className="flex items-center justify-between gap-4 px-5 sm:px-6 py-5 cursor-pointer list-none font-semibold text-navy text-base lg:text-lg [&::-webkit-details-marker]:hidden">
+                        {faq.question}
+                        <span className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center bg-slate-100 text-navy transition-all duration-300 group-open:rotate-45 group-open:bg-gold group-open:text-navy-deep" aria-hidden="true">
+                          <Plus size={16} strokeWidth={2.5} />
+                        </span>
+                      </summary>
+                      {group.html ? (
+                        <div
+                          className="px-5 sm:px-6 pb-6 text-slate-600 leading-relaxed [&_a]:font-semibold [&_a]:text-navy [&_a]:underline [&_a]:decoration-gold [&_a]:decoration-2 [&_a]:underline-offset-4 [&_strong]:text-navy"
+                          dangerouslySetInnerHTML={{ __html: faq.answer }}
+                        />
+                      ) : (
+                        <p className="px-5 sm:px-6 pb-6 text-slate-600 leading-relaxed">{faq.answer}</p>
+                      )}
+                    </details>
+                  ))}
+                </div>
+              </FadeIn>
+            ))}
+          </div>
         </div>
+
+        <CtaBand
+          id="local-faq-cta"
+          title="Have a specific question about your neighborhood?"
+          body="We've likely worked on a home just down the street from you. Contact us for a local expert's opinion."
+          callLabel="Call Now"
+          linkTo="/contact"
+          linkLabel="Request an Estimate"
+          surface="white"
+        />
       </main>
     </>
   );

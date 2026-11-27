@@ -50,56 +50,56 @@ const SNIPPETS: SnippetBlock[] = [
 export default function VoiceSnippets() {
   return (
     <section
-      className="py-16 lg:py-20 bg-slate-50 border-t border-slate-100"
-      aria-label="Quick answers about garage door repair in Kirkland WA"
+      className="py-20 lg:py-28 bg-offwhite"
+      aria-labelledby="quick-answers-heading"
     >
-      <div className="container mx-auto px-4 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55 }}
-          className="text-center mb-12"
+          className="text-center mb-12 lg:mb-14"
         >
-          <p className="text-amber-600 font-semibold text-xs uppercase tracking-widest mb-3">
+          <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
             Quick Answers
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900" style={{ textWrap: "balance" }}>
+          <h2 id="quick-answers-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-[1.1]">
             Common Garage Door Repair Questions — Answered
           </h2>
-          <p className="mt-4 text-slate-500 max-w-xl mx-auto text-base">
+          <p className="mt-4 text-slate-600 max-w-xl mx-auto text-lg">
             Straight answers for Kirkland and Eastside homeowners — no fluff.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-6xl mx-auto">
           {SNIPPETS.map((block, i) => (
-            <motion.div
+            <motion.article
               key={i}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: i * 0.07 }}
-              className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col gap-3"
+              className="card p-7 flex flex-col gap-4"
             >
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-blue-900 flex items-center justify-center shrink-0">
-                  <block.icon size={16} className="text-white" />
-                </div>
-                {/* The question text is the SEO-targeted query — rendered as a visible label */}
-                <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide leading-tight">
+              <div className="flex items-start gap-4">
+                <span className="icon-tile" aria-hidden="true">
+                  <block.icon size={20} />
+                </span>
+                {/* The question is the search query people type or say — a real heading helps it match */}
+                <h3 className="text-lg font-bold text-navy leading-snug pt-1.5">
                   {block.query}
-                </p>
+                </h3>
               </div>
 
               {/*
                * SNIPPET BODY — this paragraph is what Google extracts for featured snippets.
                * Format: direct answer, 40–60 words, no hedging language at the start.
                */}
-              <p className="text-slate-700 text-sm leading-relaxed">
+              <p className="text-slate-600 text-[15px] leading-relaxed">
                 {block.answer}
               </p>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

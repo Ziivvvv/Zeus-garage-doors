@@ -66,49 +66,49 @@ const secondaryCities: { label: string; href?: string }[] = [
 
 export default function CommunitiesGrid() {
   return (
-    <section className="py-16 bg-slate-50">
-      <div className="container mx-auto px-4 lg:px-8">
-        <div className="text-center mb-12">
-          <p className="text-blue-900 font-semibold text-sm uppercase tracking-widest mb-2">
+    <section className="py-20 lg:py-28 bg-offwhite" aria-labelledby="communities-heading">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12 lg:mb-14">
+          <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
             Service Areas
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900">
+          <h2 id="communities-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-[1.1]">
             Proudly Serving the Eastside
           </h2>
-          <p className="mt-3 text-slate-600 max-w-xl mx-auto">
+          <p className="mt-4 text-slate-600 text-lg max-w-xl mx-auto">
             Zeus Garage Doors provides expert repair and installation across Seattle and the entire Eastside.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
           {communities.map(({ name, tag, desc, href }) => (
             <Link
               key={name}
               to={href}
-              className="group p-6 rounded-2xl border border-slate-200 bg-white shadow-card hover:shadow-card-hover hover:border-gold/40 transition-all duration-300 flex flex-col"
+              className="card card-hover group p-6 flex flex-col"
             >
-              <div className="flex items-center gap-2 mb-3">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-900 flex items-center justify-center group-hover:bg-gold transition-colors duration-300">
-                  <MapPin size={14} className="text-white" />
-                </div>
-                <h3 className="font-display text-xl font-bold text-slate-900 group-hover:text-gold transition-colors duration-300">
-                  {name}
-                </h3>
+              <div className="flex items-center justify-between mb-4">
+                <span className="icon-tile h-10 w-10 transition-colors duration-300 group-hover:bg-gold group-hover:text-navy-deep group-hover:ring-gold" aria-hidden="true">
+                  <MapPin size={18} />
+                </span>
                 {tag && (
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-900/10 text-blue-900">
+                  <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${tag === "HQ" ? "bg-navy text-gold" : "bg-gold/15 text-gold-ink"}`}>
                     {tag}
                   </span>
                 )}
               </div>
+              <h3 className="text-xl font-bold text-navy mb-2">
+                {name}
+              </h3>
               <p className="text-slate-600 text-sm leading-relaxed flex-1">{desc}</p>
-              <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                View Service Area <ArrowRight size={12} />
-              </div>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy">
+                View service area <ArrowRight size={15} className="text-gold-ink transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              </span>
             </Link>
           ))}
         </div>
 
-        <div className="mt-10 pt-8 border-t border-slate-200 text-center">
+        <div className="mt-12 text-center">
           <p className="text-slate-500 text-sm font-medium mb-4">
             Also Providing Same-Day Garage Door Service To:
           </p>
@@ -118,14 +118,14 @@ export default function CommunitiesGrid() {
                 <Link
                   key={label}
                   to={href}
-                  className="px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-sm font-medium shadow-sm hover:border-gold/50 hover:text-gold transition-colors duration-200"
+                  className="px-4 py-2 rounded-full bg-white ring-1 ring-inset ring-slate-200 text-slate-700 text-sm font-medium hover:ring-gold hover:text-navy transition"
                 >
                   {label}
                 </Link>
               ) : (
                 <span
                   key={label}
-                  className="px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-sm font-medium shadow-sm"
+                  className="px-4 py-2 rounded-full bg-white/60 ring-1 ring-inset ring-slate-200 text-slate-500 text-sm font-medium"
                 >
                   {label}
                 </span>

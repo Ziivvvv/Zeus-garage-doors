@@ -10,8 +10,13 @@
 
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import {
+  ArrowRight, BadgeCheck, BadgeDollarSign, BookOpen, Check, ChevronRight, MapPin, Phone, ShieldCheck,
+  TriangleAlert, Wrench, Zap,
+} from "lucide-react";
 import SEOHead, { FAQItem } from "./SEOHead";
 import FAQAccordion from "./FAQAccordion";
+import FeatureIcon from "./FeatureIcon";
 
 // ─────────────────────────────────────────────
 // TYPES
@@ -115,11 +120,7 @@ function Breadcrumbs({ items }: { items: { name: string; url: string }[] }) {
       <ol className="flex flex-wrap items-center gap-2 text-sm text-white/60">
         {items.map((item, i) => (
           <li key={item.url} className="flex items-center gap-2">
-            {i > 0 && (
-              <svg className="w-3 h-3 text-white/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            )}
+            {i > 0 && <ChevronRight size={14} className="text-white/30" aria-hidden="true" />}
             {i === items.length - 1 ? (
               <span className="text-white/90 font-medium">
                 {item.name}
@@ -179,7 +180,7 @@ export default function ServicePage({
 
         {/* ── HERO */}
         <section
-          className="relative bg-navy pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden"
+          className="relative bg-navy-deep pt-28 pb-24 lg:pt-36 lg:pb-32 overflow-hidden"
           aria-label={`${serviceName} hero`}
         >
           {/* A real <img> (not a CSS background) so the browser finds it in the HTML immediately and the alt text is indexed */}
@@ -188,70 +189,79 @@ export default function ServicePage({
             alt={heroImage.alt}
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 w-full h-full object-cover opacity-40"
+            className="absolute inset-0 w-full h-full object-cover opacity-45"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy/60 to-navy" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/85 to-navy-deep/40" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-navy-deep/50" aria-hidden="true" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Breadcrumbs items={breadcrumbs} />
 
             <div className="animate-fade-up max-w-3xl">
-              <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
-                Same-Day Service · Kirkland & Eastside WA
+              <p className="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-inset ring-white/15 backdrop-blur-md px-3.5 py-1.5 text-[13px] font-medium text-white/90 mb-6">
+                <Zap size={14} className="text-gold" aria-hidden="true" />
+                Same-Day Service · Kirkland &amp; Eastside WA
               </p>
 
-              <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-white font-playfair leading-tight mb-5">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.05] tracking-[-0.035em] mb-6">
                 {pageH1 ?? serviceName}
               </h1>
 
-              <p className="text-xl text-white/70 mb-8 leading-relaxed">
+              <p className="text-lg sm:text-xl text-white/75 mb-8 leading-relaxed">
                 {serviceTagline}
               </p>
 
-              {/* ⭐ FEATURED SNIPPET BLOCK */}
+              {/* FEATURED SNIPPET BLOCK */}
               <div
-                className="bg-white/10 border border-white/20 rounded-2xl px-6 py-5 mb-8 backdrop-blur-sm"
+                className="card-glass px-6 py-5 mb-8"
                 role="note"
                 aria-label="Quick answer"
               >
-                <p className="text-gold text-xs font-bold uppercase tracking-wide mb-2">
+                <p className="text-gold text-xs font-semibold uppercase tracking-[0.18em] mb-2">
                   Quick Answer
                 </p>
-                <p className="text-white leading-relaxed text-base">
+                <p className="text-white/90 leading-relaxed text-base">
                   {directAnswer}
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   href="tel:+14254486443"
-                  className="bg-gold hover:bg-gold-dark text-navy font-bold px-7 py-4 rounded-xl text-lg transition-colors shadow-lg"
+                  className="btn btn-gold btn-lg"
                   aria-label={`Call Zeus Garage Doors for ${serviceName}`}
                 >
-                  📞 Call for Same-Day Service
+                  <Phone size={18} aria-hidden="true" /> Call for Same-Day Service
                 </a>
                 <Link
                   to="/contact#estimate"
-                  className="border-2 border-gold text-gold hover:bg-gold hover:text-navy font-bold px-7 py-4 rounded-xl text-lg transition-all"
+                  className="btn btn-glass btn-lg"
                 >
-                  Get Free Estimate
+                  Get Free Estimate <ArrowRight size={18} aria-hidden="true" />
                 </Link>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ── TRUST SIGNALS BAR */}
-        <div className="bg-gold py-4">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-navy text-sm font-medium">
-              <span>⚡ Same-Day Available</span>
-              <span><strong>🔧 Licensed · Bonded · Insured</strong></span>
-              <span>🛡️ 5-Year Warranty on Parts & Labor</span>
-              <span>💰 Upfront Pricing</span>
-              <span>📍 Local Kirkland Business</span>
-            </div>
-          </div>
+        {/* ── TRUST SIGNALS BAR — floats over the bottom edge of the hero */}
+        <div className="relative z-10 -mt-12 px-4 sm:px-6 lg:px-8">
+          <ul className="card max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-5 gap-x-4 gap-y-4 px-5 py-5 lg:px-8 lg:py-6 text-sm font-medium text-navy">
+            {[
+              { icon: Zap, text: "Same-Day Available" },
+              { icon: Wrench, text: "Licensed · Bonded · Insured", strong: true },
+              { icon: ShieldCheck, text: "5-Year Warranty on Parts & Labor" },
+              { icon: BadgeDollarSign, text: "Upfront Pricing" },
+              { icon: MapPin, text: "Local Kirkland Business" },
+            ].map(({ icon: Icon, text, strong }, i) => (
+              <li key={text} className={`flex items-center gap-2.5 ${i === 4 ? "col-span-2 lg:col-span-1" : ""}`}>
+                <span className="icon-tile h-9 w-9 rounded-lg" aria-hidden="true">
+                  <Icon size={17} />
+                </span>
+                {strong ? <strong className="font-semibold">{text}</strong> : <span>{text}</span>}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* ── WHAT WE DO + WARNING SIGNS */}
@@ -265,40 +275,38 @@ export default function ServicePage({
               <FadeIn>
                 <h2
                   id="service-details-heading"
-                  className="text-3xl lg:text-4xl font-bold text-navy font-playfair mb-6"
+                  className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-8"
                 >
                   {whatWeDoHeading ?? `What's Included in Our ${serviceName}`}
                 </h2>
-                <ul className="space-y-3" role="list">
+                <ul className="space-y-4" role="list">
                   {whatWeDoItems.map((item, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <span className="mt-1 shrink-0 w-5 h-5 rounded-full bg-forest flex items-center justify-center" aria-hidden="true">
-                        <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
+                    <li key={i} className="flex items-start gap-3.5">
+                      <span className="mt-0.5 shrink-0 w-6 h-6 rounded-full bg-navy flex items-center justify-center" aria-hidden="true">
+                        <Check size={13} strokeWidth={3} className="text-gold" />
                       </span>
-                      <span className="text-charcoal leading-relaxed">{item}</span>
+                      <span className="text-slate-700 leading-relaxed">{item}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-8 pt-6 border-t border-slate-200">
-                  <p className="text-slate-500 text-xs font-medium uppercase tracking-wide mb-3">
+                <div className="mt-10 pt-8 border-t border-slate-200">
+                  <p className="text-slate-500 text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                     Related Components & Standards
                   </p>
                   <div className="flex flex-wrap gap-2 mb-4">
                     {relatedEntities.map((entity) => (
                       <span
                         key={entity}
-                        className="bg-white border border-slate-200 text-slate-500 text-xs px-3 py-1 rounded-full"
+                        className="bg-white ring-1 ring-inset ring-slate-200 text-slate-600 text-xs font-medium px-3 py-1.5 rounded-full"
                       >
                         {entity}
                       </span>
                     ))}
                   </div>
-                  <p className="text-slate-400 text-xs">
+                  <p className="text-slate-500 text-xs leading-relaxed">
                     Industry standards set by{" "}
-                    <a href="https://www.dasma.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-600">
+                    <a href="https://www.dasma.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-navy">
                       DASMA
                     </a>{" "}
                     (Door &amp; Access Systems Manufacturers Association). Zeus Garage Doors is a licensed and insured Washington State contractor.
@@ -307,32 +315,40 @@ export default function ServicePage({
               </FadeIn>
 
               <FadeIn delay={0.1}>
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
-                  <h2 className="text-2xl font-bold text-navy font-playfair mb-2">
-                    {warningSignsHeading ?? "Signs You Need This Service"}
-                  </h2>
+                <div className="card p-7 lg:p-9">
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 ring-1 ring-inset ring-red-100" aria-hidden="true">
+                      <TriangleAlert size={20} />
+                    </span>
+                    <h2 className="text-2xl font-bold text-navy leading-tight">
+                      {warningSignsHeading ?? "Signs You Need This Service"}
+                    </h2>
+                  </div>
                   <p className="text-slate-500 text-sm mb-6">
                     If you're experiencing any of these in Seattle, Kirkland, Bellevue, or the Eastside area — call us today.
                   </p>
-                  <ul className="space-y-3" role="list">
+                  <ul className="space-y-3.5" role="list">
                     {warningSignsItems.map((sign, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <span className="mt-0.5 shrink-0 text-red-500 text-lg" aria-hidden="true">⚠</span>
-                        <span className="text-charcoal leading-relaxed">{sign}</span>
+                        <span className="mt-2 shrink-0 w-1.5 h-1.5 rounded-full bg-red-500" aria-hidden="true" />
+                        <span className="text-slate-700 leading-relaxed">{sign}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="mt-6 bg-offwhite rounded-xl p-5">
-                    <p className="text-xs text-slate-500 uppercase tracking-wide font-semibold mb-1">
-                      Pricing
-                    </p>
-                    <p className="text-lg font-bold text-navy font-playfair">
-                      Custom On-Site Quotes
-                    </p>
-                    <p className="text-slate-500 text-xs mt-1">
-                      Exact quote provided after free in-person assessment
-                    </p>
+                  <div className="mt-8 rounded-2xl bg-navy-mesh p-5 flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-xs text-gold uppercase tracking-[0.18em] font-semibold mb-1">
+                        Pricing
+                      </p>
+                      <p className="text-lg font-bold text-white">
+                        Custom On-Site Quotes
+                      </p>
+                      <p className="text-white/60 text-xs mt-1">
+                        Exact quote provided after free in-person assessment
+                      </p>
+                    </div>
+                    <BadgeCheck size={32} className="shrink-0 text-gold" aria-hidden="true" />
                   </div>
                 </div>
               </FadeIn>
@@ -342,33 +358,34 @@ export default function ServicePage({
 
         {/* ── WHY ZEUS */}
         <section
-          className="py-16 lg:py-20 bg-white"
+          className="py-16 lg:py-24 bg-white"
           aria-labelledby="why-zeus-heading"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn className="text-center mb-12">
+              <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">Why Zeus</p>
               <h2
                 id="why-zeus-heading"
-                className="text-3xl lg:text-4xl font-bold text-navy font-playfair"
+                className="text-3xl lg:text-4xl font-bold text-navy leading-tight"
               >
                 {whyZeusHeading ?? "Why Kirkland Homeowners Choose Zeus"}
               </h2>
-              <p className="text-charcoal/60 mt-4 text-lg max-w-xl mx-auto">
+              <p className="text-slate-600 mt-4 text-lg max-w-xl mx-auto">
                 Local owner. Same-day service. We come to you, explain everything clearly, and stand behind our price.
               </p>
             </FadeIn>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {whyZeusPoints.map((point, i) => (
                 <FadeIn key={i} delay={i * 0.07}>
-                  <div className="bg-offwhite rounded-2xl p-7 h-full hover:shadow-lg transition-shadow">
-                    <span className="text-3xl mb-4 block" aria-hidden="true">
-                      {point.icon}
+                  <div className="card card-hover p-7 h-full">
+                    <span className="icon-tile h-12 w-12 mb-5">
+                      <FeatureIcon emoji={point.icon} size={22} />
                     </span>
-                    <h3 className="text-navy font-bold text-lg mb-2 font-playfair">
+                    <h3 className="text-navy font-bold text-lg mb-2">
                       {point.heading}
                     </h3>
-                    <p className="text-charcoal/70 leading-relaxed">
+                    <p className="text-slate-600 leading-relaxed">
                       {point.body}
                     </p>
                   </div>
@@ -380,16 +397,16 @@ export default function ServicePage({
 
         {/* ── ADDITIONAL CONTENT BLOCKS (word count depth + topical authority) */}
         {contentBlocks && contentBlocks.length > 0 && (
-          <section className="py-16 lg:py-20 bg-offwhite" aria-label="Additional service information">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <section className="py-16 lg:py-24 bg-offwhite" aria-label="Additional service information">
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
               {contentBlocks.map((block, i) => (
                 <FadeIn key={i}>
-                  <h2 className="text-2xl lg:text-3xl font-bold text-navy font-playfair mb-4">
+                  <h2 className="text-2xl lg:text-3xl font-bold text-navy leading-tight mb-4">
                     {block.heading}
                   </h2>
                   {/* body is static page copy that may contain inline <a> links — it must render as HTML, not text */}
                   <p
-                    className="text-charcoal leading-relaxed text-base lg:text-lg whitespace-pre-line [&_a]:text-forest [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-forest-dark"
+                    className="text-slate-700 leading-[1.8] text-base lg:text-[17px] whitespace-pre-line [&_a]:font-semibold [&_a]:text-navy [&_a]:underline [&_a]:decoration-gold [&_a]:decoration-2 [&_a]:underline-offset-4 [&_a:hover]:text-gold-ink"
                     dangerouslySetInnerHTML={{ __html: block.body }}
                   />
                 </FadeIn>
@@ -400,23 +417,25 @@ export default function ServicePage({
 
         {/* ── CITIES WE SERVE */}
         <section
-          className="py-12 bg-navy"
+          className="py-16 lg:py-20 bg-navy-mesh"
           aria-labelledby="cities-heading"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3 text-center">Service Area</p>
             <h2
               id="cities-heading"
-              className="text-white font-bold text-xl font-playfair mb-6 text-center"
+              className="text-white font-bold text-2xl lg:text-3xl mb-8 text-center"
             >
               {serviceName} — Serving the Entire Eastside
             </h2>
-            <div className="flex flex-wrap justify-center gap-3">
+            <div className="flex flex-wrap justify-center gap-2.5">
               {CITIES.map((city) => (
                 <Link
                   key={city.href}
                   to={city.href}
-                  className="bg-white/10 hover:bg-gold hover:text-navy border border-white/20 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-all"
+                  className="inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-gold hover:text-navy-deep ring-1 ring-inset ring-white/15 hover:ring-gold text-white/90 px-4 py-2.5 rounded-full text-sm font-medium transition-colors"
                 >
+                  <MapPin size={14} className="opacity-60" aria-hidden="true" />
                   {serviceName} — {city.name}, WA
                 </Link>
               ))}
@@ -434,17 +453,20 @@ export default function ServicePage({
 
         {/* ── RELATED LINKS */}
         {((relatedArticles && relatedArticles.length > 0) || (relatedServices && relatedServices.length > 0)) && (
-          <section className="py-12 bg-offwhite" aria-label="Related reading and services">
+          <section className="py-16 bg-offwhite" aria-label="Related reading and services">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid md:grid-cols-2 gap-8">
+              <div className="grid md:grid-cols-2 gap-5">
                 {relatedArticles && relatedArticles.length > 0 && (
-                  <div>
-                    <h2 className="text-lg font-bold text-navy font-playfair mb-4">Related Articles</h2>
-                    <ul className="space-y-2">
+                  <div className="card p-7">
+                    <h2 className="flex items-center gap-2.5 text-lg font-bold text-navy mb-4">
+                      <BookOpen size={20} className="text-gold-ink" aria-hidden="true" /> Related Articles
+                    </h2>
+                    <ul className="divide-y divide-slate-100">
                       {relatedArticles.map((a) => (
                         <li key={a.href}>
-                          <Link to={a.href} className="text-gold hover:underline font-medium text-sm">
-                            → {a.title}
+                          <Link to={a.href} className="group flex items-center justify-between gap-3 py-3 text-[15px] font-medium text-slate-700 hover:text-navy">
+                            {a.title}
+                            <ArrowRight size={16} className="shrink-0 text-gold-ink transition-transform group-hover:translate-x-1" aria-hidden="true" />
                           </Link>
                         </li>
                       ))}
@@ -452,13 +474,16 @@ export default function ServicePage({
                   </div>
                 )}
                 {relatedServices && relatedServices.length > 0 && (
-                  <div>
-                    <h2 className="text-lg font-bold text-navy font-playfair mb-4">Related Services</h2>
-                    <ul className="space-y-2">
+                  <div className="card p-7">
+                    <h2 className="flex items-center gap-2.5 text-lg font-bold text-navy mb-4">
+                      <Wrench size={20} className="text-gold-ink" aria-hidden="true" /> Related Services
+                    </h2>
+                    <ul className="divide-y divide-slate-100">
                       {relatedServices.map((s) => (
                         <li key={s.href}>
-                          <Link to={s.href} className="text-gold hover:underline font-medium text-sm">
-                            → {s.label}
+                          <Link to={s.href} className="group flex items-center justify-between gap-3 py-3 text-[15px] font-medium text-slate-700 hover:text-navy">
+                            {s.label}
+                            <ArrowRight size={16} className="shrink-0 text-gold-ink transition-transform group-hover:translate-x-1" aria-hidden="true" />
                           </Link>
                         </li>
                       ))}
@@ -472,33 +497,33 @@ export default function ServicePage({
 
         {/* ── FINAL CTA */}
         <section
-          className="bg-gold py-16 lg:py-20"
+          className="py-16 lg:py-24 bg-offwhite"
           aria-labelledby="service-cta-heading"
         >
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <FadeIn>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <FadeIn className="relative overflow-hidden rounded-[2rem] bg-navy-mesh px-6 py-12 sm:px-12 lg:py-16 text-center">
               <h2
                 id="service-cta-heading"
-                className="text-3xl lg:text-4xl font-bold text-navy font-playfair mb-4"
+                className="text-3xl lg:text-5xl font-bold text-white leading-[1.1] mb-5"
               >
                 Need {serviceName} Today?
               </h2>
-              <p className="text-navy text-lg mb-8">
+              <p className="text-white/70 text-lg mb-9 max-w-3xl mx-auto">
                 Searching for garage door repair near me? Zeus Garage Doors serves Seattle, Kirkland, Bellevue, Redmond, Mercer Island, Renton, Issaquah, Shoreline, Bothell, Kenmore, Woodinville, Lynnwood, Mill Creek, and Mountlake Terrace. Same-day service available — we come to you with flat-rate pricing.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a
                   href="tel:+14254486443"
-                  className="bg-navy text-white hover:bg-navy/90 font-bold px-8 py-4 rounded-xl text-lg transition-colors shadow-lg"
+                  className="btn btn-gold btn-lg"
                   aria-label={`Call Zeus Garage Doors for ${serviceName}`}
                 >
-                  📞 425-448-6443
+                  <Phone size={18} aria-hidden="true" /> 425-448-6443
                 </a>
                 <Link
                   to="/contact#estimate"
-                  className="border-2 border-navy text-navy hover:bg-navy/10 font-bold px-8 py-4 rounded-xl text-lg transition-colors"
+                  className="btn btn-glass btn-lg"
                 >
-                  Request Estimate
+                  Request Estimate <ArrowRight size={18} aria-hidden="true" />
                 </Link>
               </div>
             </FadeIn>

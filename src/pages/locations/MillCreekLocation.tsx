@@ -7,7 +7,9 @@
 
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Clock, Shield, Wrench, MapPin, AlertTriangle, CheckCircle, Zap, Home, Trees } from "lucide-react";
+import {
+  Clock, Shield, Wrench, MapPin, AlertTriangle, CheckCircle, Zap, Home, Trees, Phone, MessageSquare, Check, Tag, Gift, Medal, ChevronRight, ArrowRight,
+} from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import FAQAccordion from "@/components/FAQAccordion";
 import QuoteForm from "@/components/QuoteForm";
@@ -171,18 +173,18 @@ export default function MillCreekLocation() {
       <main id="main-content">
         {/* ── HERO ────────────────────────────────────────────────────────── */}
         <section
-          className="relative bg-navy pt-32 pb-20 lg:pt-40 lg:pb-28"
+          className="relative bg-navy-mesh pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden"
           aria-label="Garage door repair in Mill Creek hero"
         >
           <div
-            className="absolute inset-0 bg-gradient-to-br from-navy via-navy to-navy/90"
+            className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-deep/60"
             aria-hidden="true"
           />
           <div
-            className="absolute inset-0 opacity-[0.04]"
+            className="absolute inset-0 opacity-[0.07] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]"
             style={{
               backgroundImage:
-                "linear-gradient(hsl(43 90% 50%) 1px, transparent 1px), linear-gradient(90deg, hsl(43 90% 50%) 1px, transparent 1px)",
+                "linear-gradient(#C9A84C 1px, transparent 1px), linear-gradient(90deg, #C9A84C 1px, transparent 1px)",
               backgroundSize: "48px 48px",
             }}
             aria-hidden="true"
@@ -193,7 +195,7 @@ export default function MillCreekLocation() {
               <ol className="flex flex-wrap items-center gap-2 text-sm text-white/50">
                 {BREADCRUMBS.map((crumb, i) => (
                   <li key={crumb.url} className="flex items-center gap-2">
-                    {i > 0 && <span aria-hidden="true">›</span>}
+                    {i > 0 && <ChevronRight size={14} className="text-white/30" aria-hidden="true" />}
                     {i === BREADCRUMBS.length - 1 ? (
                       <span className="text-white/90">{crumb.name}</span>
                     ) : (
@@ -208,34 +210,34 @@ export default function MillCreekLocation() {
 
             <div className="grid lg:grid-cols-2 gap-12 items-start">
               <div className="animate-fade-up">
-                <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                   Mill Creek Country Club · Town Center · Silver Firs · North Creek
                 </p>
-                <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-white font-playfair leading-tight mb-5">
+                <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold text-white leading-[1.05] tracking-[-0.035em] mb-6">
                   Garage Door Repair in Mill Creek, WA
                 </h1>
 
                 <div
-                  className="bg-white/10 border border-white/20 rounded-2xl px-6 py-5 mb-7 backdrop-blur-sm"
+                  className="card-glass px-6 py-5 mb-7"
                   role="note"
                   aria-label="Quick answer"
                 >
-                  <p className="text-gold text-xs font-bold uppercase tracking-wide mb-2">
+                  <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-2">
                     Quick Answer
                   </p>
-                  <p className="text-white leading-relaxed text-base">
+                  <p className="text-white/90 leading-relaxed text-base">
                     {DIRECT_ANSWER}
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 mb-7">
-                  <div className="inline-flex items-center gap-2 bg-gold/15 border border-gold/40 rounded-full px-4 py-2">
+                  <div className="inline-flex items-center gap-2 bg-gold/15 border border-gold/40 rounded-xl px-3.5 py-2">
                     <MapPin size={14} className="text-gold flex-shrink-0" />
                     <span className="text-gold text-xs font-bold uppercase tracking-wide">
                       Kirkland-Based · Direct Route via I-405 &amp; SR 527
                     </span>
                   </div>
-                  <Link to="/emergency-garage-door-repair" className="inline-flex items-center gap-2 bg-red-500/15 border border-red-400/30 rounded-full px-4 py-2 hover:bg-red-500/25 transition-colors">
+                  <Link to="/emergency-garage-door-repair" className="inline-flex items-center gap-2 bg-red-500/15 border border-red-400/30 rounded-xl px-3.5 py-2 hover:bg-red-500/25 transition-colors">
                     <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse flex-shrink-0" aria-hidden="true" />
                     <span className="text-red-300 text-xs font-bold uppercase tracking-wide">
                       Night Emergency Service — Sun–Thur
@@ -246,14 +248,14 @@ export default function MillCreekLocation() {
                 <div className="flex flex-wrap gap-4">
                   <a
                     href="tel:+14254486443"
-                    className="bg-gold hover:bg-gold-dark text-navy font-bold px-7 py-4 rounded-xl text-lg transition-colors shadow-lg"
+                    className="btn btn-gold btn-lg"
                     aria-label="Call Zeus Garage Doors in Mill Creek"
                   >
-                    📞 Call for Same-Day Service
+                    <Phone size={18} aria-hidden="true" /> Call for Same-Day Service
                   </a>
                   <Link
                     to="/contact#estimate"
-                    className="border-2 border-gold text-gold hover:bg-gold hover:text-navy font-bold px-7 py-4 rounded-xl text-lg transition-all"
+                    className="btn btn-glass btn-lg"
                   >
                     Free Estimate
                   </Link>
@@ -261,13 +263,13 @@ export default function MillCreekLocation() {
               </div>
 
               <div
-                className="animate-fade-up bg-white rounded-2xl shadow-2xl p-7"
+                className="animate-fade-up bg-white rounded-3xl shadow-[0_40px_100px_-40px_rgba(0,0,0,0.7)] p-6 sm:p-8"
                 style={{ animationDelay: "0.15s" }}
               >
-                <p className="text-gold text-xs font-bold uppercase tracking-widest mb-1">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-1">
                   Free Estimate — No Obligation
                 </p>
-                <h2 className="font-playfair text-xl font-bold text-navy mb-1">
+                <h2 className="font-display text-xl font-bold text-navy mb-1">
                   Get Your Mill Creek Quote
                 </h2>
                 <p className="text-charcoal/60 text-sm mb-5">
@@ -287,7 +289,7 @@ export default function MillCreekLocation() {
               <FadeIn className="lg:col-span-2 space-y-5">
                 <h2
                   id="intro-millcreek"
-                  className="text-3xl lg:text-4xl font-bold text-navy font-playfair"
+                  className="text-3xl lg:text-4xl font-bold text-navy"
                 >
                   Same-Day Garage Door Repair, Straight Up SR 527 From Kirkland
                 </h2>
@@ -301,7 +303,7 @@ export default function MillCreekLocation() {
                 </p>
 
                 <p className="text-charcoal leading-relaxed">
-                  Our Mill Creek work covers <a href="/services/spring-replacement" className="text-forest underline underline-offset-2 hover:text-forest-dark transition-colors">spring replacement</a>, <a href="/services/opener-repair" className="text-forest underline underline-offset-2 hover:text-forest-dark transition-colors">opener repair and quiet upgrades</a>, <a href="/services/cable-replacement" className="text-forest underline underline-offset-2 hover:text-forest-dark transition-colors">cable replacement</a>, <a href="/services/off-track-repair" className="text-forest underline underline-offset-2 hover:text-forest-dark transition-colors">off-track door repair</a>, <a href="/services/panel-replacement" className="text-forest underline underline-offset-2 hover:text-forest-dark transition-colors">panel replacement</a>, <a href="/services/garage-door-tune-up" className="text-forest underline underline-offset-2 hover:text-forest-dark transition-colors">annual tune-ups</a>, and <a href="/services/new-installation" className="text-forest underline underline-offset-2 hover:text-forest-dark transition-colors">new door installation</a>. We serve Mill Creek alongside nearby <a href="/locations/bothell-wa" className="text-forest underline underline-offset-2 hover:text-forest-dark transition-colors">Bothell</a> and <a href="/locations/lynnwood-wa" className="text-forest underline underline-offset-2 hover:text-forest-dark transition-colors">Lynnwood</a>, so the same crew covers the whole SR 527 corridor.
+                  Our Mill Creek work covers <a href="/services/spring-replacement" className="text-gold-ink underline underline-offset-2 hover:text-navy transition-colors">spring replacement</a>, <a href="/services/opener-repair" className="text-gold-ink underline underline-offset-2 hover:text-navy transition-colors">opener repair and quiet upgrades</a>, <a href="/services/cable-replacement" className="text-gold-ink underline underline-offset-2 hover:text-navy transition-colors">cable replacement</a>, <a href="/services/off-track-repair" className="text-gold-ink underline underline-offset-2 hover:text-navy transition-colors">off-track door repair</a>, <a href="/services/panel-replacement" className="text-gold-ink underline underline-offset-2 hover:text-navy transition-colors">panel replacement</a>, <a href="/services/garage-door-tune-up" className="text-gold-ink underline underline-offset-2 hover:text-navy transition-colors">annual tune-ups</a>, and <a href="/services/new-installation" className="text-gold-ink underline underline-offset-2 hover:text-navy transition-colors">new door installation</a>. We serve Mill Creek alongside nearby <a href="/locations/bothell-wa" className="text-gold-ink underline underline-offset-2 hover:text-navy transition-colors">Bothell</a> and <a href="/locations/lynnwood-wa" className="text-gold-ink underline underline-offset-2 hover:text-navy transition-colors">Lynnwood</a>, so the same crew covers the whole SR 527 corridor.
                 </p>
 
                 <p className="text-charcoal leading-relaxed">
@@ -310,7 +312,7 @@ export default function MillCreekLocation() {
 
                 {/* Local Environment Box */}
                 <div className="bg-white rounded-2xl border border-slate-200 p-6 mt-4">
-                  <h3 className="text-navy font-bold text-xl font-playfair mb-3">
+                  <h3 className="text-navy font-bold text-xl mb-3">
                     Shade, Fir Needles, and Snohomish County Rain
                   </h3>
                   <div className="space-y-3 text-charcoal/80 leading-relaxed">
@@ -329,11 +331,11 @@ export default function MillCreekLocation() {
 
               {/* Sidebar */}
               <FadeIn delay={0.1} className="space-y-5">
-                <div className="bg-navy rounded-2xl p-6 text-white">
-                  <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+                <div className="bg-navy-mesh rounded-2xl p-6 text-white">
+                  <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                     Zeus Garage Doors
                   </p>
-                  <h3 className="font-bold text-lg font-playfair mb-1">
+                  <h3 className="font-bold text-lg mb-1">
                     Serving Mill Creek &amp; the SR 527 Corridor
                   </h3>
                   <p className="text-white/60 text-sm mb-4">
@@ -341,19 +343,19 @@ export default function MillCreekLocation() {
                   </p>
                   <a
                     href="tel:+14254486443"
-                    className="block w-full text-center bg-gold hover:bg-gold-dark text-navy font-bold py-3 rounded-xl transition-colors mb-3"
+                    className="btn btn-gold w-full mb-3"
                   >
-                    📞 425-448-6443
+                    <Phone size={17} aria-hidden="true" /> 425-448-6443
                   </a>
                   <a
                     href="sms:+14254486443"
-                    className="block w-full text-center bg-gold text-navy hover:bg-gold-dark font-bold py-3 rounded-xl transition-colors"
+                    className="btn btn-glass w-full"
                   >
-                    💬 Text Us
+                    <MessageSquare size={17} aria-hidden="true" /> Text Us
                   </a>
                 </div>
 
-                <div className="bg-white rounded-2xl border border-slate-200 p-6">
+                <div className="card p-6">
                   <h3 className="text-navy font-bold text-base mb-4">
                     Why Mill Creek Homeowners Choose Zeus
                   </h3>
@@ -369,11 +371,11 @@ export default function MillCreekLocation() {
                       "Satisfaction guaranteed — we make it right",
                       "5-year warranty on all parts & labor",
                       "No upselling, no manufactured urgency",
-                      "🎁 10% off for first-time customers",
-                      "🎖️ 12.5% off — veterans & seniors",
+                      "10% off for first-time customers",
+                      "12.5% off — veterans & seniors",
                     ].map((s) => (
                       <li key={s} className="flex items-start gap-2 text-sm text-charcoal">
-                        <span className="text-forest mt-0.5" aria-hidden="true">✓</span>
+                        <Check size={16} strokeWidth={3} className="text-gold-ink mt-0.5 shrink-0" aria-hidden="true" />
                         {s}
                       </li>
                     ))}
@@ -382,7 +384,7 @@ export default function MillCreekLocation() {
 
                 <div className="bg-gold/10 border border-gold/30 rounded-2xl p-5">
                   <div className="flex items-center gap-2 mb-2">
-                    <Clock size={16} className="text-gold flex-shrink-0" />
+                    <Clock size={16} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
                     <p className="text-navy font-bold text-sm">Business Hours</p>
                   </div>
                   <ul className="text-charcoal/70 text-sm space-y-1">
@@ -396,26 +398,26 @@ export default function MillCreekLocation() {
                 </div>
 
                 {/* Special Offers */}
-                <div className="bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-300/60 rounded-2xl p-5">
+                <div className="bg-gradient-to-br from-gold/10 to-gold/5 border border-gold/40 rounded-2xl p-5">
                   <p className="text-navy font-bold text-sm mb-3 flex items-center gap-2">
-                    <span aria-hidden="true">🏷️</span> Special Offers
+                    <Tag size={16} className="text-gold-ink" aria-hidden="true" /> Special Offers
                   </p>
                   <div className="space-y-3">
                     <div className="flex items-start gap-2.5">
-                      <span className="text-xl leading-none flex-shrink-0" aria-hidden="true">🎁</span>
+                      <Gift size={20} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
                       <p className="text-charcoal text-sm leading-snug">
                         <strong className="text-navy text-base">10% Off</strong>{" "}
                         for first-time customers
                       </p>
                     </div>
                     <div className="flex items-start gap-2.5">
-                      <span className="text-xl leading-none flex-shrink-0" aria-hidden="true">🎖️</span>
+                      <Medal size={20} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
                       <p className="text-charcoal text-sm leading-snug">
                         <strong className="text-navy text-base">12.5% Off</strong>{" "}
                         for veterans &amp; seniors
                       </p>
                     </div>
-                    <p className="text-charcoal/60 text-xs leading-relaxed pt-2 border-t border-amber-200/60">
+                    <p className="text-charcoal/60 text-xs leading-relaxed pt-2 border-t border-gold/30">
                       Zeus honors those who served. Mention discount at booking.
                     </p>
                   </div>
@@ -431,7 +433,7 @@ export default function MillCreekLocation() {
             <FadeIn className="text-center mb-12">
               <h2
                 id="services-millcreek"
-                className="text-3xl lg:text-4xl font-bold text-navy font-playfair"
+                className="text-3xl lg:text-4xl font-bold text-navy"
               >
                 Garage Door Services in Mill Creek, WA
               </h2>
@@ -445,21 +447,19 @@ export default function MillCreekLocation() {
                 <FadeIn key={service.href + service.name} delay={i * 0.06}>
                   <Link
                     to={service.href}
-                    className="group block bg-offwhite rounded-2xl p-7 border border-transparent hover:border-forest hover:shadow-lg transition-all h-full"
+                    className="card card-hover group block p-7 h-full"
                     aria-label={`${service.name} in Mill Creek, WA`}
                   >
-                    <service.icon
-                      size={22}
-                      className="text-forest mb-3"
-                      aria-hidden="true"
-                    />
-                    <h3 className="text-navy font-bold text-lg font-playfair mb-2 group-hover:text-forest transition-colors">
+                    <span className="icon-tile mb-5" aria-hidden="true">
+                      <service.icon size={22} />
+                    </span>
+                    <h3 className="text-navy font-bold text-lg mb-2 group-hover:text-gold-ink transition-colors">
                       {service.name}
                     </h3>
                     <p className="text-charcoal/70 text-sm leading-relaxed mb-4">
                       {service.desc}
                     </p>
-                    <span className="text-forest text-sm font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                    <span className="text-gold-ink text-sm font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
                       Learn More →
                     </span>
                   </Link>
@@ -475,12 +475,12 @@ export default function MillCreekLocation() {
             <div className="grid lg:grid-cols-2 gap-12 items-center">
 
               <FadeIn>
-                <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                   Built for a Planned Community
                 </p>
                 <h2
                   id="hoa-millcreek"
-                  className="text-3xl lg:text-4xl font-bold text-navy font-playfair mb-5"
+                  className="text-3xl lg:text-4xl font-bold text-navy mb-5"
                 >
                   Repairs That Need No Approval — Replacements That Earn It
                 </h2>
@@ -503,7 +503,7 @@ export default function MillCreekLocation() {
                       <li key={item} className="flex items-start gap-3">
                         <CheckCircle
                           size={18}
-                          className="text-forest flex-shrink-0 mt-0.5"
+                          className="text-gold-ink flex-shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span className="text-sm">{item}</span>
@@ -514,11 +514,11 @@ export default function MillCreekLocation() {
               </FadeIn>
 
               <FadeIn delay={0.1}>
-                <div className="bg-navy rounded-2xl p-8 text-white">
-                  <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+                <div className="bg-navy-mesh rounded-3xl p-8 text-white">
+                  <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                     Mill Creek Coverage
                   </p>
-                  <h3 className="font-playfair font-bold text-2xl mb-5">
+                  <h3 className="font-display font-bold text-2xl mb-5">
                     Kirkland → Mill Creek<br />
                     <span className="text-gold">via I-405 N &amp; SR 527</span>
                   </h3>
@@ -534,9 +534,9 @@ export default function MillCreekLocation() {
                     ].map((stat) => (
                       <div
                         key={stat.label}
-                        className="bg-white/10 rounded-xl p-4 text-center"
+                        className="bg-white/[0.06] ring-1 ring-inset ring-white/10 rounded-xl p-4 text-center"
                       >
-                        <p className="text-gold font-bold text-xl font-playfair">
+                        <p className="text-gold font-bold text-xl">
                           {stat.value}
                         </p>
                         <p className="text-white/60 text-xs mt-1">{stat.label}</p>
@@ -554,46 +554,46 @@ export default function MillCreekLocation() {
         <section className="py-16 lg:py-20 bg-white" aria-labelledby="pro-tips-millcreek">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn>
-              <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">Expert Advice</p>
-              <h2 id="pro-tips-millcreek" className="text-3xl lg:text-4xl font-bold text-navy font-playfair mb-10">
+              <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">Expert Advice</p>
+              <h2 id="pro-tips-millcreek" className="text-3xl lg:text-4xl font-bold text-navy mb-10">
                 Pro Tips for Mill Creek Homeowners
               </h2>
               <div className="space-y-6">
-                <div className="bg-gold/8 border-l-4 border-gold rounded-r-2xl p-6">
+                <div className="bg-gold/[0.08] border-l-4 border-gold rounded-r-2xl p-6">
                   <div className="flex items-center gap-2 mb-3">
-                    <AlertTriangle size={18} className="text-gold flex-shrink-0" />
-                    <h3 className="text-navy font-bold text-lg font-playfair">
+                    <AlertTriangle size={18} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
+                    <h3 className="text-navy font-bold text-lg">
                       Why Your Garage Door Reverses Before It Closes
                     </h3>
                   </div>
                   <p className="text-charcoal leading-relaxed">
                     If the door starts down, stops, and goes back up — often with the opener light flashing — the photo-eye sensors are almost always the cause. Under Mill Creek's evergreens, needles and debris collect in front of the lenses, and a sensor that gets bumped by a broom or a bike ends up pointing off target. Clear anything in the door's path, wipe both lenses with a dry cloth, and check that each sensor's indicator light is solid, not blinking. If one is blinking, loosen its bracket and aim it at the other until the light holds steady. Still reversing? Call us — the wiring or the opener's travel settings need a look.
                   </p>
-                  <a href="tel:+14254486443" className="inline-flex items-center gap-2 mt-4 text-forest font-semibold text-sm hover:underline">
-                    📞 Call 425-448-6443 for same-day sensor repair in Mill Creek →
+                  <a href="tel:+14254486443" className="inline-flex items-center gap-2 mt-4 text-gold-ink font-semibold text-sm hover:underline">
+                    <Phone size={16} aria-hidden="true" /> Call 425-448-6443 for same-day sensor repair in Mill Creek <ArrowRight size={15} aria-hidden="true" />
                   </a>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-6">
-                  <div className="bg-offwhite rounded-2xl p-6 border border-slate-200">
-                    <h3 className="text-navy font-bold font-playfair mb-2">Sweep the Tracks Each Fall</h3>
+                  <div className="card p-6">
+                    <h3 className="text-navy font-bold mb-2">Sweep the Tracks Each Fall</h3>
                     <p className="text-charcoal/80 text-sm leading-relaxed">
                       After the needles drop, sweep out the bottom of both vertical tracks and the floor along the door line. Rollers that grind over packed debris wear out early, and a door that can't sit flat on the slab won't seal.
                     </p>
                   </div>
-                  <div className="bg-offwhite rounded-2xl p-6 border border-slate-200">
-                    <h3 className="text-navy font-bold font-playfair mb-2">Check a Wood Door's Bottom Edge</h3>
+                  <div className="card p-6">
+                    <h3 className="text-navy font-bold mb-2">Check a Wood Door's Bottom Edge</h3>
                     <p className="text-charcoal/80 text-sm leading-relaxed">
                       Press a thumbnail into the bottom rail of a wood or hardboard door. If it's soft, swollen, or flaking, the section is taking on water and getting heavier, which overloads the springs. Catching it early can mean replacing one section, not the whole door.
                     </p>
                   </div>
-                  <div className="bg-offwhite rounded-2xl p-6 border border-slate-200">
-                    <h3 className="text-navy font-bold font-playfair mb-2">Planning a Replacement? Read the Guidelines First</h3>
+                  <div className="card p-6">
+                    <h3 className="text-navy font-bold mb-2">Planning a Replacement? Read the Guidelines First</h3>
                     <p className="text-charcoal/80 text-sm leading-relaxed">
                       Before you choose a style or color, look up your association's architectural guidelines and application process. We provide the spec sheets and color information, and we don't order a door until you have the approval you need.
                     </p>
                   </div>
-                  <div className="bg-offwhite rounded-2xl p-6 border border-slate-200">
-                    <h3 className="text-navy font-bold font-playfair mb-2">Quiet the Door Before You Replace the Opener</h3>
+                  <div className="card p-6">
+                    <h3 className="text-navy font-bold mb-2">Quiet the Door Before You Replace the Opener</h3>
                     <p className="text-charcoal/80 text-sm leading-relaxed">
                       If the door is loud, start with the simple fixes: nylon rollers, tightened hinges, and fresh lubricant. If the bonus room still shakes after that, a belt-drive or wall-mount opener takes care of the rest.
                     </p>
@@ -610,7 +610,7 @@ export default function MillCreekLocation() {
             <FadeIn className="mb-10">
               <h2
                 id="neighborhoods-millcreek"
-                className="text-3xl lg:text-4xl font-bold text-navy font-playfair mb-4"
+                className="text-3xl lg:text-4xl font-bold text-navy mb-4"
               >
                 Garage Door Repair in Every Mill Creek Neighborhood
               </h2>
@@ -622,7 +622,7 @@ export default function MillCreekLocation() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {NEIGHBORHOODS.map((hood, i) => (
                 <FadeIn key={hood.name} delay={i * 0.05}>
-                  <div className="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow h-full">
+                  <div className="card card-hover p-5 h-full">
                     <h3 className="text-navy font-bold text-base mb-2">
                       Garage Door Repair — {hood.name}
                     </h3>
@@ -637,14 +637,14 @@ export default function MillCreekLocation() {
         </section>
 
         {/* ── ABOUT / TRUST ───────────────────────────────────────────────── */}
-        <section className="py-12 bg-navy" aria-label="About Zeus serving Mill Creek">
+        <section className="py-16 lg:py-20 bg-navy-mesh" aria-label="About Zeus serving Mill Creek">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto text-center">
               <FadeIn>
-                <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                   Who We Are
                 </p>
-                <h2 className="text-2xl lg:text-3xl font-bold text-white font-playfair mb-4">
+                <h2 className="text-2xl lg:text-3xl font-bold text-white mb-4">
                   Kirkland-Based. Mill Creek-Ready.
                 </h2>
                 <p className="text-white/70 leading-relaxed text-base mb-4">
@@ -675,18 +675,18 @@ export default function MillCreekLocation() {
             <div className="grid lg:grid-cols-2 gap-12 items-center">
 
               <FadeIn>
-                <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                   Ready to Get Started?
                 </p>
                 <h2
                   id="bottom-quote-millcreek"
-                  className="text-3xl lg:text-4xl font-bold text-navy font-playfair mb-4"
+                  className="text-3xl lg:text-4xl font-bold text-navy mb-4"
                 >
                   Request Your Free Mill Creek Estimate
                 </h2>
                 <p className="text-charcoal/70 text-lg mb-6">
                   Fill out the form and our team will call you back promptly during business hours (Sun–Fri). For urgent service, call directly at{" "}
-                  <a href="tel:+14254486443" className="text-forest font-semibold hover:underline">
+                  <a href="tel:+14254486443" className="text-gold-ink font-semibold hover:underline">
                     425-448-6443
                   </a>.
                 </p>
@@ -699,7 +699,7 @@ export default function MillCreekLocation() {
                     "5-year warranty on parts & labor",
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-3 text-charcoal text-sm">
-                      <CheckCircle size={16} className="text-forest flex-shrink-0" aria-hidden="true" />
+                      <CheckCircle size={16} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
                       {item}
                     </li>
                   ))}
@@ -707,7 +707,7 @@ export default function MillCreekLocation() {
               </FadeIn>
 
               <FadeIn delay={0.1}>
-                <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-8">
+                <div className="card p-6 sm:p-8">
                   <QuoteForm />
                 </div>
               </FadeIn>
@@ -718,30 +718,30 @@ export default function MillCreekLocation() {
 
         {/* ── FINAL CTA ───────────────────────────────────────────────────── */}
         <section
-          className="bg-gold py-16 lg:py-20"
+          className="bg-offwhite py-16 lg:py-24"
           aria-labelledby="cta-millcreek"
         >
-          <div className="max-w-3xl mx-auto px-4 text-center">
-            <FadeIn>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <FadeIn className="rounded-[2rem] bg-navy-mesh px-6 py-12 sm:px-12 lg:py-16 text-center">
               <h2
                 id="cta-millcreek"
-                className="text-3xl lg:text-4xl font-bold text-navy font-playfair mb-4"
+                className="text-3xl lg:text-5xl font-bold text-white leading-[1.1] mb-5"
               >
                 Need Garage Door Repair in Mill Creek?
               </h2>
-              <p className="text-navy text-lg mb-8">
+              <p className="text-white/70 text-lg mb-9 max-w-3xl mx-auto">
                 Zeus Garage Doors reaches Mill Creek straight up I-405 and SR 527 from Kirkland. Repairs the same day, door replacements chosen to fit your association's guidelines, and a 5-year warranty on parts and labor.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a
                   href="tel:+14254486443"
-                  className="bg-navy text-white hover:bg-navy/90 font-bold px-8 py-4 rounded-xl text-lg transition-colors shadow-lg"
+                  className="btn btn-gold btn-lg"
                 >
-                  📞 425-448-6443
+                  <Phone size={17} aria-hidden="true" /> 425-448-6443
                 </a>
                 <Link
                   to="/contact#estimate"
-                  className="border-2 border-navy text-navy hover:bg-navy/10 font-bold px-8 py-4 rounded-xl text-lg transition-colors"
+                  className="btn btn-glass btn-lg"
                 >
                   Request Estimate
                 </Link>

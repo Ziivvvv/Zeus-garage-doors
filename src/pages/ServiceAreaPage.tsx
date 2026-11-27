@@ -6,6 +6,9 @@
  */
 
 import { Link } from "react-router-dom";
+import { ArrowRight, Check, MapPin, Phone, Plus, Siren } from "lucide-react";
+import PageHero from "@/components/PageHero";
+import CtaBand from "@/components/CtaBand";
 import { motion } from "framer-motion";
 import SEOHead from "@/components/SEOHead";
 
@@ -159,67 +162,53 @@ export default function ServiceAreaPage() {
       <main id="main-content">
 
         {/* ── HERO */}
-        <section className="bg-navy pt-32 pb-16 lg:pt-40 lg:pb-20">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            {/* Breadcrumbs */}
-            <nav aria-label="Breadcrumb" className="mb-6">
-              <ol className="flex flex-wrap items-center gap-2 text-sm text-white/50">
-                <li className="flex items-center gap-2">
-                  <Link to="/" className="hover:text-white transition-colors">Home</Link>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span aria-hidden="true">›</span>
-                  <span className="text-white/90">Service Area</span>
-                </li>
-              </ol>
-            </nav>
-
-            <div className="animate-fade-up">
-              <h1 className="text-3xl lg:text-5xl font-bold text-white font-playfair leading-tight mb-4">
-                Garage Door Repair Service Area — Eastside WA &amp; South Snohomish County
-              </h1>
-              <p className="text-white/70 text-xl leading-relaxed">
-                Zeus Garage Doors operates out of Kirkland and serves {CITY_COUNT} cities within a 50-mile radius. Same-day availability, flat-rate pricing, no travel surcharges.
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          breadcrumbs={[
+            { name: "Home", url: "/" },
+            { name: "Service Area", url: "/service-area" },
+          ]}
+          eyebrow={`${CITY_COUNT} Cities · One Local Team`}
+          title={<>Garage Door Repair Service Area — Eastside WA &amp; South Snohomish County</>}
+          lead={`Zeus Garage Doors operates out of Kirkland and serves ${CITY_COUNT} cities within a 50-mile radius. Same-day availability, flat-rate pricing, no travel surcharges.`}
+        />
 
         {/* ── CITY CARDS */}
         <section className="py-16 lg:py-20 bg-offwhite">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn>
-              <h2 className="text-2xl lg:text-3xl font-bold text-navy font-playfair mb-3">
+              <h2 className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-4">
                 Cities We Serve
               </h2>
-              <p className="text-charcoal text-lg mb-10 max-w-2xl">
+              <p className="text-slate-600 text-lg mb-10 max-w-2xl">
                 Click any city below for local service details, common repairs, and the neighborhoods we cover.
               </p>
             </FadeIn>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {CITIES.map((city, i) => (
                 <FadeIn key={city.slug} delay={i * 0.05}>
-                  <div className="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-all flex flex-col h-full">
-                    <div className="flex items-start justify-between mb-3">
-                      <h3 className="text-navy font-bold text-lg font-playfair leading-snug">
-                        {city.name}
-                      </h3>
+                  <div className="card card-hover p-6 flex flex-col h-full">
+                    <div className="flex items-start justify-between gap-3 mb-4">
+                      <span className="icon-tile h-10 w-10" aria-hidden="true">
+                        <MapPin size={18} />
+                      </span>
                       {city.badge && (
-                        <span className="bg-gold/20 text-gold text-xs font-bold px-2 py-1 rounded-full uppercase tracking-wide whitespace-nowrap ml-2">
+                        <span className="bg-gold/15 text-gold-ink text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider whitespace-nowrap">
                           {city.badge}
                         </span>
                       )}
                     </div>
-                    <p className="text-charcoal text-sm leading-relaxed flex-1 mb-5">
+                    <h3 className="text-navy font-bold text-xl leading-snug mb-2">
+                      {city.name}
+                    </h3>
+                    <p className="text-slate-600 text-[15px] leading-relaxed flex-1 mb-6">
                       {city.description}
                     </p>
                     <Link
                       to={`/locations/${city.slug}`}
-                      className="inline-flex items-center justify-center bg-navy text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-navy/90 transition-colors"
+                      className="btn btn-navy btn-sm self-start"
                     >
-                      View {city.name.split(",")[0]} Page →
+                      View {city.name.split(",")[0]} Page <ArrowRight size={15} aria-hidden="true" />
                     </Link>
                   </div>
                 </FadeIn>
@@ -232,13 +221,13 @@ export default function ServiceAreaPage() {
         <section className="py-16 bg-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn>
-              <h2 className="text-2xl lg:text-3xl font-bold text-navy font-playfair mb-6">
+              <h2 className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-8">
                 Our Coverage Area
               </h2>
             </FadeIn>
             <div className="grid md:grid-cols-2 gap-8 items-start">
               <FadeIn delay={0.05}>
-                <div className="space-y-4 text-charcoal leading-relaxed">
+                <div className="space-y-4 text-slate-700 leading-relaxed">
                   <p>
                     Zeus Garage Doors operates within a <strong className="text-navy">50-mile radius of our Kirkland home base</strong>. This covers the Eastside — Bellevue, Redmond, Mercer Island, Issaquah, Woodinville, Bothell, and Kenmore — reaches south to Renton and north into South Snohomish County communities like Lynnwood, Mill Creek, and Mountlake Terrace, and extends west across Lake Washington to Seattle and Shoreline.
                   </p>
@@ -247,7 +236,7 @@ export default function ServiceAreaPage() {
                   </p>
                   <p>
                     If you're in a city not on this list, call us at{" "}
-                    <a href="tel:+14254486443" className="text-forest font-semibold hover:underline">
+                    <a href="tel:+14254486443" className="font-semibold text-navy underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-ink">
                       425-448-6443
                     </a>{" "}
                     — if you're within range, we'll make it work.
@@ -255,9 +244,9 @@ export default function ServiceAreaPage() {
                 </div>
               </FadeIn>
               <FadeIn delay={0.1}>
-                <div className="bg-offwhite rounded-2xl p-6 border border-slate-200">
-                  <h3 className="text-navy font-bold font-playfair text-xl mb-4">Coverage at a Glance</h3>
-                  <ul className="space-y-2.5">
+                <div className="card p-7">
+                  <h3 className="text-navy font-bold text-xl mb-5">Coverage at a Glance</h3>
+                  <ul className="space-y-3.5">
                     {[
                       { label: "Service Radius", value: "50 miles from Kirkland" },
                       { label: "Counties Covered", value: "King County, South Snohomish County" },
@@ -266,8 +255,10 @@ export default function ServiceAreaPage() {
                       { label: "Travel Surcharge", value: "None — flat-rate pricing" },
                     ].map((item) => (
                       <li key={item.label} className="flex items-start gap-3">
-                        <span className="text-gold font-bold text-lg leading-tight">✓</span>
-                        <span className="text-charcoal text-sm">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy" aria-hidden="true">
+                          <Check size={12} strokeWidth={3} className="text-gold" />
+                        </span>
+                        <span className="text-slate-700 text-[15px]">
                           <strong className="text-navy">{item.label}:</strong> {item.value}
                         </span>
                       </li>
@@ -280,14 +271,14 @@ export default function ServiceAreaPage() {
         </section>
 
         {/* ── EMERGENCY DISPATCH CALLOUT */}
-        <section className="py-16 bg-navy">
+        <section className="py-16 lg:py-24 bg-navy-mesh">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <FadeIn>
-              <div className="bg-white/10 rounded-2xl p-8 lg:p-10 border border-white/20">
-                <span className="bg-gold/20 text-gold text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
-                  Emergency Dispatch
+              <div className="card-glass p-8 lg:p-12">
+                <span className="inline-flex items-center gap-1.5 bg-red-500/15 ring-1 ring-inset ring-red-400/30 text-red-300 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">
+                  <Siren size={14} aria-hidden="true" /> Emergency Dispatch
                 </span>
-                <h2 className="text-2xl lg:text-3xl font-bold text-white font-playfair mt-4 mb-4">
+                <h2 className="text-3xl lg:text-4xl font-bold text-white leading-tight mt-5 mb-4">
                   Night Emergency Service — Sunday Through Thursday
                 </h2>
                 <p className="text-white/80 text-lg leading-relaxed mb-2">
@@ -298,9 +289,9 @@ export default function ServiceAreaPage() {
                 </p>
                 <a
                   href="tel:+14254486443"
-                  className="inline-flex items-center justify-center bg-gold text-navy font-bold px-8 py-4 rounded-xl text-lg hover:bg-gold/90 transition-colors"
+                  className="btn btn-gold btn-lg"
                 >
-                  Call Now: 425-448-6443
+                  <Phone size={18} aria-hidden="true" /> Call Now: 425-448-6443
                 </a>
               </div>
             </FadeIn>
@@ -311,19 +302,22 @@ export default function ServiceAreaPage() {
         <section className="py-16 bg-offwhite">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn>
-              <h2 className="text-2xl lg:text-3xl font-bold text-navy font-playfair mb-8">
+              <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">Got Questions?</p>
+              <h2 className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-8">
                 Frequently Asked Questions
               </h2>
             </FadeIn>
-            <div className="space-y-4">
+            <div className="space-y-3">
               {FAQS.map((faq, i) => (
                 <FadeIn key={i} delay={i * 0.05}>
-                  <details className="bg-white rounded-2xl border border-slate-200 group">
-                    <summary className="flex items-center justify-between px-6 py-5 cursor-pointer list-none font-semibold text-navy text-base">
+                  <details className="group rounded-2xl border border-slate-200/80 bg-white open:border-gold/40 open:shadow-[0_12px_32px_-18px_rgba(13,22,34,0.25)] transition-colors">
+                    <summary className="flex items-center justify-between gap-4 px-5 sm:px-6 py-5 cursor-pointer list-none font-semibold text-navy text-base lg:text-lg [&::-webkit-details-marker]:hidden">
                       {faq.question}
-                      <span className="text-gold font-bold text-xl ml-4 group-open:rotate-45 transition-transform">+</span>
+                      <span className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center bg-slate-100 text-navy transition-all duration-300 group-open:rotate-45 group-open:bg-gold group-open:text-navy-deep" aria-hidden="true">
+                        <Plus size={16} strokeWidth={2.5} />
+                      </span>
                     </summary>
-                    <div className="px-6 pb-5 text-charcoal leading-relaxed text-sm">
+                    <div className="px-5 sm:px-6 pb-6 text-slate-600 leading-relaxed">
                       {faq.answer}
                     </div>
                   </details>
@@ -334,32 +328,12 @@ export default function ServiceAreaPage() {
         </section>
 
         {/* ── BOTTOM CTA */}
-        <section className="py-16 bg-white border-t border-slate-200">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <FadeIn>
-              <h2 className="text-2xl lg:text-3xl font-bold text-navy font-playfair mb-4">
-                Ready to Book a Repair?
-              </h2>
-              <p className="text-charcoal text-lg mb-8">
-                Call us or request a quote online. Same-day service available across all {CITY_COUNT} cities.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href="tel:+14254486443"
-                  className="inline-flex items-center justify-center bg-navy text-white font-bold px-8 py-4 rounded-xl text-lg hover:bg-navy/90 transition-colors"
-                >
-                  Call 425-448-6443
-                </a>
-                <Link
-                  to="/quote"
-                  className="inline-flex items-center justify-center border-2 border-navy text-navy font-bold px-8 py-4 rounded-xl text-lg hover:bg-navy hover:text-white transition-colors"
-                >
-                  Get a Free Quote
-                </Link>
-              </div>
-            </FadeIn>
-          </div>
-        </section>
+        <CtaBand
+          id="service-area-cta"
+          title="Ready to Book a Repair?"
+          body={`Call us or request a quote online. Same-day service available across all ${CITY_COUNT} cities.`}
+          surface="white"
+        />
 
       </main>
     </>

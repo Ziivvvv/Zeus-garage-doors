@@ -28,6 +28,7 @@ src/
     blog/        # 18 blog posts (Blog index lives in pages/BlogIndex.tsx)
   hooks/         # use-mobile, use-toast
   lib/           # cn() utility, lazyPage(), SEO collector context for the prerender
+  data/          # trust.ts — owner details, real Google reviews (empty until real ones exist)
 public/          # Static assets, fonts/, sitemap.xml, robots.txt, llms.txt, _headers, _redirects
 scripts/         # generate-sitemap.cjs — run via `npm run build`
 ```
@@ -53,8 +54,19 @@ npm run test       # Vitest
 - Internal links must point at real routes and canonical URLs end with a trailing slash. The hubs are `/services` (all services, `pages/ServicesPage.tsx`) and `/service-area` (all cities); there is no `/locations` index page
 - Brand colors: Navy `#1B2A3B`, Gold `#C9A84C` — use Tailwind aliases `navy-*` / `gold-*`
 
+## Design system (keep every page on it)
+- One font: Plus Jakarta Sans (self-hosted). `font-display` and `font-sans` are the same font — no serif headings
+- Colours: `navy`, `navy-deep` (#0D1622, dark sections), `gold`. Small gold text on a light background must be `text-gold-ink` (#8A6D29) — plain gold is unreadable there; plain gold only on dark backgrounds
+- Shared classes in `src/index.css`: buttons `.btn` + `.btn-gold` / `.btn-navy` / `.btn-glass` (on dark) / `.btn-outline` (on light), sizes `.btn-lg` / `.btn-sm`; surfaces `.card` (+ `.card-hover`), `.card-glass` (on dark), `.bg-navy-mesh` (dark section background); icons in `.icon-tile` / `.icon-tile-dark`; `.eyebrow` for the small label above a heading (picks gold or gold-ink from the section background)
+- Inner pages start with `PageHero` and end with `CtaBand`. New pages use both
+- Icons are lucide-react line icons — no emojis in the UI. Service-page data marks `whyZeusPoints[].icon` with an emoji; `FeatureIcon` turns it into the matching lucide icon (add new emojis to its map)
+- Owner details and reviews live in `src/data/trust.ts`; their sections stay hidden until real data is added. Never add placeholder or invented reviews, names or photos
+- FAQ answers stay in the HTML: accordions collapse them with CSS (closed answers are `inert`), they don't remove them — search engines and AI assistants read them
+- Phones: the bottom bar has Call / Text / Quote; the floating "Free Quote" button is desktop-only. Form inputs use 16px text (smaller makes iPhones zoom in)
+- Article tables scroll inside their own box on phones (`prose-table:block overflow-x-auto` in `BlogPost`) — no page may scroll sideways at 360px
+
 ## Performance rules (each one fixed a real problem — don't undo them)
-- The prerender and the browser's first render must produce identical HTML, or React throws the prerendered page away and re-renders it (slow, flickers, and once caused a crash on the homepage). Keep browser-only code (`window`, `localStorage`, timers) inside effects, never in render. Format dates with `timeZone: "UTC"` (a local-timezone format showed every blog date one day early to US visitors)
+- The prerender and the browser's first render must produce identical HTML, or React throws the prerendered page away and re-renders it (slow, flickers, and once caused a crash on the homepage). Keep browser-only code (`window`, `localStorage`, timers) inside effects, never in render. Format dates with `timeZone: "UTC"` (a local-timezone format showed every blog date one day early to US visitors). Never read the clock in render — the footer © year is `__BUILD_YEAR__`, fixed at build time in `vite.config.ts`
 - `vite-prerender-plugin` bundles `src/prerender.tsx` and everything it imports statically into the chunk every visitor downloads. Never import pages or server-only modules there statically — pages come through `routes.ts`, and `react-dom/server` is a dynamic import inside `prerender()`
 - Above-the-fold entrance animations use the CSS classes `animate-fade-up` / `animate-fade-in` (stagger with an inline `animationDelay`), not framer-motion `initial` — framer-motion server-renders `opacity: 0`, which hides the prerendered content until all JS has loaded. `whileInView` for content further down the page is fine
 - Never hide `#root` (or the page) until JS loads — the prerendered HTML is the first paint

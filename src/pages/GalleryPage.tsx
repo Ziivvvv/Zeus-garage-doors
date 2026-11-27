@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import SEOHead from "@/components/SEOHead";
+import PageHero from "@/components/PageHero";
+import CtaBand from "@/components/CtaBand";
+import { ArrowRight } from "lucide-react";
 
 const BASE = "/images/services/real-photos/";
 
@@ -86,44 +89,42 @@ export default function GalleryPage() {
         ogImage="https://zeusgaragedoorswa.com/og-hero.webp"
       />
 
-      <main className="bg-white">
+      <main id="main-content" className="bg-white">
         {/* Hero */}
-        <section className="bg-navy py-16 px-4 text-center">
-          <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">
-            Our Work
-          </h1>
-          <p className="text-gray-300 max-w-2xl mx-auto text-lg">
-            Real garage door projects we've completed across Kirkland, Bellevue, Redmond, and the greater Eastside.
-          </p>
-        </section>
+        <PageHero
+          align="center"
+          eyebrow="Gallery"
+          title="Our Work"
+          lead="Real garage door projects we've completed across Kirkland, Bellevue, Redmond, and the greater Eastside."
+        />
 
         {/* Categories */}
-        <div className="max-w-7xl mx-auto px-4 py-12 space-y-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 space-y-16 lg:space-y-20">
           {CATEGORIES.map((cat) => (
             <section key={cat.title}>
-              <div className="flex flex-wrap items-baseline gap-4 mb-6">
-                <h2 className="text-2xl font-bold text-navy">{cat.title}</h2>
+              <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+                <h2 className="text-2xl lg:text-3xl font-bold text-navy leading-tight">{cat.title}</h2>
                 {cat.link && (
                   <Link
                     to={cat.link}
-                    className="text-sm text-gold hover:underline font-medium"
+                    className="group inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-gold-ink"
                   >
-                    {cat.linkLabel} →
+                    {cat.linkLabel} <ArrowRight size={15} className="text-gold-ink transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
                 )}
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 {cat.photos.map((photo) => (
                   <div
                     key={photo.src}
-                    className="overflow-hidden rounded-lg shadow-md bg-gray-100 aspect-[4/3]"
+                    className="group overflow-hidden rounded-2xl bg-slate-100 aspect-[4/5]"
                   >
                     <img
                       src={`${BASE}${photo.src}`}
                       alt={photo.alt}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
                 ))}
@@ -133,20 +134,11 @@ export default function GalleryPage() {
         </div>
 
         {/* CTA */}
-        <section className="bg-gray-50 py-12 px-4 text-center">
-          <h2 className="text-2xl font-bold text-navy mb-3">
-            Ready for a New Garage Door?
-          </h2>
-          <p className="text-gray-600 mb-6 max-w-lg mx-auto">
-            We serve Kirkland, Bellevue, Redmond, and surrounding Eastside communities. Same-day service available.
-          </p>
-          <Link
-            to="/quote"
-            className="inline-block bg-gold text-white font-bold px-8 py-3 rounded-lg hover:bg-gold/90 transition-colors"
-          >
-            Get a Free Quote
-          </Link>
-        </section>
+        <CtaBand
+          id="gallery-cta"
+          title="Ready for a New Garage Door?"
+          body="We serve Kirkland, Bellevue, Redmond, and surrounding Eastside communities. Same-day service available."
+        />
       </main>
     </>
   );

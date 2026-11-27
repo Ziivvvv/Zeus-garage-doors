@@ -71,7 +71,7 @@ const CONTENT = `
 
 <h3>Full 21-Point Inspection</h3>
 <p>
-  Zeus Garage Doors provides a comprehensive 21-point <a href="/services/safety-inspection">garage door safety inspection</a> that covers every component with a pass/monitor/replace rating and written report. This is the most efficient single annual service for Eastside homeowners — one visit addresses everything on this list and produces documentation of the door's condition.
+  Zeus Garage Doors provides a comprehensive 26-point <a href="/services/safety-inspection">garage door safety inspection</a> that covers every component with a pass/monitor/replace rating and written report. This is the most efficient single annual service for Eastside homeowners — one visit addresses everything on this list and produces documentation of the door's condition.
 </p>
 
 <h2>Pacific Northwest-Specific Maintenance Priorities</h2>

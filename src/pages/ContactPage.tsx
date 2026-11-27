@@ -4,9 +4,10 @@
  */
 
 import SEOHead from "../components/SEOHead";
+import PageHero from "../components/PageHero";
 import QuoteForm from "../components/QuoteForm";
 import { motion } from "framer-motion";
-import { MapPin, Clock, Phone, CheckCircle, Wrench, Zap, ArrowRight } from "lucide-react";
+import { MapPin, Clock, Phone, Wrench } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const CONTACT_INFO = [
@@ -33,11 +34,10 @@ const CONTACT_INFO = [
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 16, filter: "blur(4px)" },
+  hidden: { opacity: 0, y: 16 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: { delay: i * 0.08, duration: 0.6, ease: EASE_OUT },
   }),
 };
@@ -56,35 +56,22 @@ export default function ContactPage() {
         ]}
       />
 
+      <main id="main-content">
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
-      <section className="relative bg-background pt-28 pb-16 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_20%,hsl(var(--gold)/0.06),transparent_60%)]" />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <p
-            className="animate-fade-in text-primary text-sm font-semibold tracking-widest uppercase mb-4"
-          >
-            Contact Us
-          </p>
-          <h1
-            className="animate-fade-up font-display text-4xl sm:text-5xl font-bold text-foreground leading-[1.05] text-wrap-balance mb-4"
-            style={{ animationDuration: "0.7s" }}
-          >
-            Let's Get Your Door Fixed
-          </h1>
-          <p
-            className="animate-fade-up text-muted-foreground text-lg max-w-2xl"
-            style={{ animationDelay: "0.15s" }}
-          >
-            Call us for immediate service or fill out the form below for a free
-            estimate. We respond to all inquiries within one business hour.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Contact", url: "/contact" },
+        ]}
+        eyebrow="Contact Us"
+        title="Let's Get Your Door Fixed"
+        lead="Call us for immediate service or fill out the form below for a free estimate. We respond to all inquiries within one business hour."
+      />
 
       {/* ── MAIN CONTENT ──────────────────────────────────────────────────── */}
-      <section className="bg-background pb-16">
+      <section className="bg-offwhite py-16 lg:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-5 gap-12">
+          <div className="grid lg:grid-cols-5 gap-10 lg:gap-12">
 
             {/* ── FORM (3 cols) */}
             <motion.div
@@ -97,12 +84,12 @@ export default function ContactPage() {
                 variants={fadeUp}
                 custom={0}
                 id="estimate"
-                className="bg-secondary rounded-2xl border border-border p-8"
+                className="card p-6 sm:p-8 scroll-mt-32"
               >
-                <h2 className="font-display text-2xl font-bold text-foreground mb-2">
+                <h2 className="text-2xl font-bold text-navy mb-2">
                   Request a Free Estimate
                 </h2>
-                <p className="text-muted-foreground text-sm mb-6">
+                <p className="text-slate-500 text-sm mb-6">
                   We'll call you back promptly during business hours (Sunday–Friday).
                 </p>
                 <QuoteForm />
@@ -123,22 +110,22 @@ export default function ContactPage() {
                   custom={i}
                   className="flex gap-4 items-start"
                 >
-                  <div className="w-11 h-11 rounded-lg bg-secondary border border-border flex items-center justify-center shrink-0">
-                    <item.icon className="w-5 h-5 text-primary" strokeWidth={1.5} />
-                  </div>
+                  <span className="icon-tile" aria-hidden="true">
+                    <item.icon size={20} />
+                  </span>
                   <div>
-                    <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider mb-1">
+                    <p className="text-slate-500 text-xs font-semibold uppercase tracking-[0.14em] mb-1">
                       {item.label}
                     </p>
                     {item.href ? (
                       <a
                         href={item.href}
-                        className="text-foreground font-medium hover:text-primary transition-colors"
+                        className="text-navy text-lg font-bold hover:text-gold-ink transition-colors"
                       >
                         {item.value}
                       </a>
                     ) : (
-                      <p className="text-foreground font-medium">{item.value}</p>
+                      <p className="text-navy font-medium leading-relaxed">{item.value}</p>
                     )}
                   </div>
                 </motion.div>
@@ -147,12 +134,12 @@ export default function ContactPage() {
               <motion.div
                 variants={fadeUp}
                 custom={3}
-                className="bg-[hsl(var(--navy))] rounded-2xl p-6 mt-8"
+                className="bg-navy-mesh rounded-3xl p-7 mt-8"
               >
-                <p className="text-[hsl(var(--primary))] text-xs font-semibold uppercase tracking-widest mb-2">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-2">
                   Emergency Service
                 </p>
-                <h3 className="text-white font-display font-bold text-lg mb-3">
+                <h3 className="text-white font-bold text-xl mb-3">
                   Need Help Fast? Call Now
                 </h3>
                 <p className="text-white/70 text-sm mb-5 leading-relaxed">
@@ -161,13 +148,9 @@ export default function ContactPage() {
                 </p>
                 <a
                   href="tel:+14254486443"
-                  className="inline-flex items-center gap-2 font-bold px-6 py-3 rounded-xl text-white transition-all active:scale-[0.97]"
-                  style={{
-                    background: "linear-gradient(135deg, hsl(43 90% 50%), hsl(36 95% 44%))",
-                    boxShadow: "0 4px 20px hsl(43 90% 48% / 0.4)",
-                  }}
+                  className="btn btn-gold"
                 >
-                  <Phone className="w-4 h-4" />
+                  <Phone size={17} aria-hidden="true" />
                   425-448-6443
                 </a>
               </motion.div>
@@ -177,14 +160,14 @@ export default function ContactPage() {
         </div>
       </section>
       {/* ── SERVICES OVERVIEW ──────────────────────────────────────────────── */}
-      <section className="bg-slate-50 py-16 border-t border-slate-100">
+      <section className="bg-white py-16 lg:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <p className="text-primary text-xs font-semibold uppercase tracking-widest mb-2">What We Fix</p>
-            <h2 className="font-display text-3xl font-bold text-foreground mb-3">
+            <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">What We Fix</p>
+            <h2 className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-4">
               Garage Door Repair Services in Kirkland & Seattle
             </h2>
-            <p className="text-muted-foreground max-w-2xl">
+            <p className="text-slate-600 text-lg max-w-2xl">
               Zeus Garage Doors handles every type of residential garage door repair near me across King and Snohomish Counties. Whether your spring snapped overnight, a cable frayed, or your opener stopped responding, our certified technicians carry the parts to fix most issues in a single same-day visit.
             </p>
           </div>
@@ -197,14 +180,12 @@ export default function ContactPage() {
               { title: "Panel Replacement", href: "/services/panel-replacement", desc: "Dented or cracked section? We source matching panels for Amarr, Clopay, Wayne Dalton, and more." },
               { title: "New Door Installation", href: "/services/new-installation", desc: "Premium steel, wood, and glass door installations with same-day measurement and scheduling available." },
             ].map(({ title, href, desc }) => (
-              <Link key={href} to={href} className="group block bg-white rounded-xl border border-slate-200 hover:border-primary/40 hover:shadow-md transition-all p-5">
-                <div className="flex items-start gap-3">
-                  <Wrench className="w-5 h-5 text-primary mt-0.5 shrink-0" strokeWidth={1.5} />
-                  <div>
-                    <p className="font-semibold text-foreground group-hover:text-primary transition-colors mb-1">{title}</p>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{desc}</p>
-                  </div>
-                </div>
+              <Link key={href} to={href} className="card card-hover group block p-6">
+                <span className="icon-tile mb-4" aria-hidden="true">
+                  <Wrench size={20} />
+                </span>
+                <p className="font-bold text-navy text-lg group-hover:text-gold-ink transition-colors mb-1.5">{title}</p>
+                <p className="text-slate-600 text-[15px] leading-relaxed">{desc}</p>
               </Link>
             ))}
           </div>
@@ -212,45 +193,45 @@ export default function ContactPage() {
       </section>
 
       {/* ── HOW IT WORKS ────────────────────────────────────────────────────── */}
-      <section className="bg-white py-16 border-t border-slate-100">
+      <section className="bg-offwhite py-16 lg:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <p className="text-primary text-xs font-semibold uppercase tracking-widest mb-2">The Process</p>
-            <h2 className="font-display text-3xl font-bold text-foreground mb-3">
+            <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">The Process</p>
+            <h2 className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-4">
               What Happens After You Contact Us
             </h2>
-            <p className="text-muted-foreground max-w-2xl">
+            <p className="text-slate-600 text-lg max-w-2xl">
               We keep the process simple and transparent. Here is exactly what to expect from the moment you reach out to the time your garage door is fully repaired and tested.
             </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { step: "01", heading: "You Call or Submit the Form", body: "Call 425-448-6443 or fill out the contact form. Our dispatch team is available Sunday through Friday. We confirm your address and describe the problem over the phone — no commitment yet." },
               { step: "02", heading: "Same-Day Dispatch", body: "We schedule a certified technician for the earliest available same-day window. You'll receive a courtesy call when the technician is 30 minutes out." },
               { step: "03", heading: "On-Site Inspection & Quote", body: "The technician inspects the door, weighs the springs, and checks cables and hardware. You receive a firm, flat-rate price before any work starts — no surprise fees." },
               { step: "04", heading: "Repair & Safety Test", body: "Most repairs are completed in one visit. We test the door through multiple open/close cycles and adjust the opener force settings before leaving your property." },
             ].map(({ step, heading, body }) => (
-              <div key={step} className="flex flex-col gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center shrink-0">
-                  <span className="text-primary font-bold text-sm">{step}</span>
-                </div>
-                <h3 className="font-semibold text-foreground text-base">{heading}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{body}</p>
-              </div>
+              <li key={step} className="card p-6 flex flex-col gap-3">
+                <span className="w-10 h-10 rounded-full bg-navy text-gold font-bold text-sm flex items-center justify-center shrink-0" aria-hidden="true">
+                  {step}
+                </span>
+                <h3 className="font-bold text-navy text-lg leading-snug">{heading}</h3>
+                <p className="text-slate-600 text-[15px] leading-relaxed">{body}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
       {/* ── SERVICE AREAS ───────────────────────────────────────────────────── */}
-      <section className="bg-slate-50 py-14 border-t border-slate-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="text-primary text-xs font-semibold uppercase tracking-widest mb-2">Service Coverage</p>
-            <h2 className="font-display text-2xl font-bold text-foreground mb-4">
+      <section className="bg-white py-16 lg:py-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+          <div>
+            <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">Service Coverage</p>
+            <h2 className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-4">
               Garage Door Repair Near Me — Our Service Area
             </h2>
-            <p className="text-muted-foreground mb-6">
+            <p className="text-slate-600 text-lg mb-6">
               Zeus Garage Doors is based in Kirkland, WA. We provide same-day garage door repair across King County and South Snohomish County, with technicians dispatched directly from our Kirkland base for fast response times across the entire Eastside.
             </p>
             <div className="flex flex-wrap gap-2 mb-6">
@@ -270,28 +251,23 @@ export default function ContactPage() {
                 { name: "Mill Creek, WA", href: "/locations/mill-creek-wa" },
                 { name: "Mountlake Terrace, WA", href: "/locations/mountlake-terrace-wa" },
               ].map(({ name, href }) => (
-                <Link key={href} to={href} className="inline-flex items-center gap-1.5 text-sm font-medium text-primary bg-primary/8 hover:bg-primary/15 rounded-full px-3 py-1 transition-colors">
-                  <MapPin className="w-3 h-3" />
+                <Link key={href} to={href} className="inline-flex items-center gap-1.5 text-sm font-medium text-navy bg-offwhite ring-1 ring-inset ring-slate-200 hover:ring-gold rounded-full px-3.5 py-1.5 transition">
+                  <MapPin size={13} className="text-gold-ink" aria-hidden="true" />
                   {name}
                 </Link>
               ))}
             </div>
-            <p className="text-muted-foreground text-sm">
-              Not sure if we serve your neighborhood? Call <a href="tel:+14254486443" className="text-primary font-medium hover:underline">425-448-6443</a> — if you're in King or Snohomish County, we almost certainly do.
+            <p className="text-slate-600 text-sm">
+              Not sure if we serve your neighborhood? Call <a href="tel:+14254486443" className="font-semibold text-navy underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-ink">425-448-6443</a> — if you're in King or Snohomish County, we almost certainly do.
             </p>
           </div>
-        </div>
-      </section>
 
-      {/* ── MAP ─────────────────────────────────────────────────────────────── */}
-      <section className="bg-slate-50 py-10 border-t border-slate-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-primary text-xs font-semibold uppercase tracking-widest mb-4">Service Area</p>
-          <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+          {/* Map */}
+          <div className="card overflow-hidden p-0">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d42978.58688!2d-122.20150!3d47.71289!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1"
               width="100%"
-              height="360"
+              height="420"
               style={{ border: 0, display: "block" }}
               allowFullScreen
               loading="lazy"
@@ -302,14 +278,15 @@ export default function ContactPage() {
         </div>
       </section>
 
+
       {/* ── FAQ ─────────────────────────────────────────────────────────────── */}
-      <section className="bg-white py-16 border-t border-slate-100">
+      <section className="bg-offwhite py-16 lg:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-primary text-xs font-semibold uppercase tracking-widest mb-2">Questions</p>
-          <h2 className="font-display text-3xl font-bold text-foreground mb-8">
+          <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">Questions</p>
+          <h2 className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-8">
             Contact & Booking FAQ
           </h2>
-          <div className="space-y-6">
+          <div className="grid gap-4">
             {[
               {
                 q: "How quickly can you get to me for emergency garage door repair?",
@@ -328,19 +305,15 @@ export default function ContactPage() {
                 a: "Yes. Zeus Garage Doors technicians are licensed for Washington State and covered by liability insurance on every job. We are a locally owned and operated business based in Kirkland, WA — not a national franchise. Every repair carries a professional service warranty on parts."
               },
             ].map(({ q, a }, i) => (
-              <div key={i} className="border-b border-slate-100 pb-6 last:border-0">
-                <div className="flex gap-3">
-                  <CheckCircle className="w-5 h-5 text-primary shrink-0 mt-0.5" strokeWidth={1.5} />
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-2">{q}</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{a}</p>
-                  </div>
-                </div>
+              <div key={i} className="card p-6">
+                <h3 className="font-bold text-navy text-lg leading-snug mb-2">{q}</h3>
+                <p className="text-slate-600 leading-relaxed">{a}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
+      </main>
     </>
   );
 }

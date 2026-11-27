@@ -10,7 +10,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Clock, Calendar, User, ArrowRight, Phone, Play, Pause, Square } from "lucide-react";
+import { Clock, Calendar, User, ArrowRight, Phone, Play, Pause, Square, ChevronRight, Zap } from "lucide-react";
 import SEOHead, { FAQItem } from "./SEOHead";
 import FAQAccordion from "./FAQAccordion";
 
@@ -123,10 +123,10 @@ function ArticlePlayer({ content, directAnswer, title }: { content: string; dire
   if (!supported) return null;
 
   return (
-    <div className="flex items-center gap-3 bg-navy/[0.04] border border-navy/10 rounded-xl px-4 py-3 mb-6">
+    <div className="flex items-center gap-3 rounded-2xl bg-white ring-1 ring-inset ring-slate-200 px-4 py-3 mb-6">
       <button
         onClick={handlePlay}
-        className="flex items-center gap-2 bg-navy hover:bg-navy/85 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors shrink-0"
+        className="btn btn-navy btn-sm shrink-0"
         aria-label={playing ? "Pause" : paused ? "Resume" : "Listen to article"}
       >
         {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
@@ -171,7 +171,7 @@ function ReadingProgress() {
       aria-hidden="true"
     >
       <div
-        className="h-full bg-gradient-to-r from-gold to-amber-400 transition-[width] duration-75"
+        className="h-full bg-gradient-to-r from-gold to-gold-light transition-[width] duration-75"
         style={{ width: `${progress}%` }}
       />
     </div>
@@ -261,35 +261,29 @@ export default function BlogPost({
 
         {/* ── HERO */}
         <section
-          className="relative bg-navy pt-32 pb-20 lg:pt-40 lg:pb-24 overflow-hidden"
+          className="relative bg-navy-mesh pt-28 pb-16 lg:pt-36 lg:pb-20 overflow-hidden"
         >
-          {/* Subtle grid texture */}
+          {/* Faint gold grid, fading out from the top right */}
           <div
-            className="absolute inset-0 opacity-[0.04]"
+            className="absolute inset-0 opacity-[0.07] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]"
             aria-hidden="true"
             style={{
-              backgroundImage: `linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-                                linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)`,
-              backgroundSize: "40px 40px",
+              backgroundImage:
+                "linear-gradient(#C9A84C 1px, transparent 1px), linear-gradient(90deg, #C9A84C 1px, transparent 1px)",
+              backgroundSize: "48px 48px",
             }}
-          />
-          {/* Gold glow top-right */}
-          <div
-            className="absolute -top-32 -right-32 w-96 h-96 rounded-full opacity-10 pointer-events-none"
-            aria-hidden="true"
-            style={{ background: "radial-gradient(circle, #C9A84C 0%, transparent 70%)" }}
           />
 
           <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
             {/* Breadcrumb */}
             <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex flex-wrap items-center gap-2 text-sm text-white/40">
+              <ol className="flex flex-wrap items-center gap-2 text-sm text-white/55">
                 {breadcrumbs.map((crumb, i) => (
                   <li key={crumb.url} className="flex items-center gap-2">
-                    {i > 0 && <span aria-hidden="true" className="text-white/20">›</span>}
+                    {i > 0 && <ChevronRight size={14} className="text-white/30" aria-hidden="true" />}
                     {i === breadcrumbs.length - 1 ? (
-                      <span className="text-white/70">{crumb.name}</span>
+                      <span className="text-white/85 font-medium">{crumb.name}</span>
                     ) : (
                       <Link to={crumb.url} className="hover:text-white transition-colors">
                         {crumb.name}
@@ -310,7 +304,7 @@ export default function BlogPost({
                   {tags.map((tag) => (
                     <span
                       key={tag}
-                      className="bg-gold/15 border border-gold/30 text-gold text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-widest"
+                      className="bg-gold/15 ring-1 ring-inset ring-gold/30 text-gold-light text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider"
                     >
                       {tag}
                     </span>
@@ -318,21 +312,18 @@ export default function BlogPost({
                 </div>
               )}
 
-              {/* Gold accent bar */}
-              <div className="w-12 h-1 bg-gold rounded-full mb-5" aria-hidden="true" />
-
-              <h1 className="text-3xl lg:text-[2.75rem] xl:text-5xl font-bold text-white font-playfair leading-[1.1] mb-5 tracking-tight">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-white leading-[1.08] tracking-[-0.035em] mb-5">
                 {title}
               </h1>
 
               {subtitle && (
-                <p className="text-white/65 text-xl leading-relaxed mb-6 max-w-2xl">
+                <p className="text-white/75 text-lg sm:text-xl leading-relaxed mb-6 max-w-2xl">
                   {subtitle}
                 </p>
               )}
 
               {/* Meta row */}
-              <div className="flex flex-wrap items-center gap-5 text-white/45 text-sm mt-6 pt-6 border-t border-white/10">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-white/60 text-sm mt-6 pt-6 border-t border-white/10">
                 <span className="flex items-center gap-1.5">
                   <Calendar size={13} aria-hidden="true" />
                   <time dateTime={datePublished}>{formatDate(datePublished)}</time>
@@ -358,16 +349,16 @@ export default function BlogPost({
         </section>
 
         {/* ── ARTICLE BODY */}
-        <section className="py-12 lg:py-16 bg-[#F8F7F4]">
+        <section className="py-12 lg:py-16 bg-offwhite">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-[1fr_340px] gap-10 xl:gap-14 items-start">
 
               <article className="min-w-0">
 
-                {/* ⭐ DIRECT ANSWER — featured snippet target */}
+                {/* DIRECT ANSWER — featured snippet target */}
                 <FadeIn>
                   <div
-                    className="relative bg-white rounded-2xl border-l-4 border-gold shadow-sm px-6 py-5 mb-8"
+                    className="card relative border-l-4 border-l-gold px-6 py-5 mb-6"
                     role="note"
                     aria-label="Key takeaway"
                   >
@@ -375,11 +366,11 @@ export default function BlogPost({
                       <svg width="14" height="14" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                         <polygon points="18,2 10,17 15,17 13,30 22,14 17,14" fill="#C9A84C" />
                       </svg>
-                      <p className="text-gold text-[11px] font-bold uppercase tracking-widest">
+                      <p className="text-gold-ink text-[11px] font-bold uppercase tracking-[0.18em]">
                         Quick Answer
                       </p>
                     </div>
-                    <p className="text-slate-700 leading-relaxed text-[15px]">
+                    <p className="text-slate-700 leading-relaxed text-base">
                       {directAnswer}
                     </p>
                   </div>
@@ -392,17 +383,18 @@ export default function BlogPost({
                 <FadeIn delay={0.05}>
                   <div
                     className="
+                      card px-5 py-8 sm:px-10 sm:py-10
                       prose prose-lg prose-slate max-w-none
-                      prose-headings:font-playfair prose-headings:text-navy prose-headings:tracking-tight
+                      prose-headings:text-navy prose-headings:tracking-tight
                       prose-h2:text-2xl prose-h2:lg:text-[1.75rem] prose-h2:mt-12 prose-h2:mb-4 prose-h2:pb-3 prose-h2:border-b prose-h2:border-slate-100
                       prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
                       prose-p:text-[#3D3D3D] prose-p:leading-[1.85] prose-p:text-[17px]
-                      prose-a:text-forest prose-a:font-semibold prose-a:no-underline hover:prose-a:underline
+                      prose-a:text-navy prose-a:font-semibold prose-a:decoration-gold prose-a:decoration-2 prose-a:underline-offset-4 hover:prose-a:text-gold-ink
                       prose-strong:text-navy
                       prose-ul:text-[#3D3D3D] prose-li:leading-relaxed prose-li:my-1
                       prose-ol:text-[#3D3D3D]
-                      prose-blockquote:border-l-4 prose-blockquote:border-gold prose-blockquote:bg-amber-50/50 prose-blockquote:not-italic prose-blockquote:rounded-r-lg prose-blockquote:py-1
-                      prose-table:text-sm prose-thead:bg-navy prose-th:text-white prose-th:font-semibold prose-th:px-4 prose-th:py-2
+                      prose-blockquote:border-l-4 prose-blockquote:border-gold prose-blockquote:bg-gold/[0.06] prose-blockquote:not-italic prose-blockquote:rounded-r-xl prose-blockquote:py-1
+                      prose-table:text-sm prose-table:block prose-table:overflow-x-auto prose-table:max-w-full prose-thead:bg-navy prose-th:text-white prose-th:font-semibold prose-th:px-4 prose-th:py-2
                       prose-td:px-4 prose-td:py-2 prose-td:border prose-td:border-slate-200
                       prose-tr:even:bg-slate-50
                     "
@@ -417,7 +409,7 @@ export default function BlogPost({
                     {tags.map((tag) => (
                       <span
                         key={tag}
-                        className="bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs px-3 py-1.5 rounded-full transition-colors cursor-default"
+                        className="bg-white ring-1 ring-inset ring-slate-200 text-slate-600 text-xs font-medium px-3 py-1.5 rounded-full"
                       >
                         {tag}
                       </span>
@@ -427,52 +419,43 @@ export default function BlogPost({
               </article>
 
               {/* ── SIDEBAR */}
-              <aside className="space-y-5 lg:sticky lg:top-24">
+              <aside className="space-y-5 lg:sticky lg:top-36">
 
                 {/* CTA card */}
-                <div
-                  className="relative rounded-2xl overflow-hidden"
-                  style={{ background: "linear-gradient(145deg, #1B2A3B 0%, #0f1e2d 100%)" }}
-                >
-                  {/* Subtle gold glow */}
-                  <div
-                    className="absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-20 pointer-events-none"
-                    aria-hidden="true"
-                    style={{ background: "radial-gradient(circle, #C9A84C, transparent 70%)" }}
-                  />
+                <div className="relative rounded-3xl overflow-hidden bg-navy-mesh">
                   <div className="relative p-6">
-                    {/* Live indicator */}
+                    {/* Static label — a pulsing "available now" light would be wrong when we're closed */}
                     <div className="flex items-center gap-2 mb-4">
-                      <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" aria-hidden="true" />
-                      <span className="text-green-400 text-[11px] font-bold uppercase tracking-widest">
-                        Available Now
+                      <Zap size={14} className="text-gold" aria-hidden="true" />
+                      <span className="text-gold text-[11px] font-bold uppercase tracking-[0.18em]">
+                        Same-Day Service
                       </span>
                     </div>
-                    <h3 className="font-playfair font-bold text-xl text-white mb-1 leading-snug">
+                    <h3 className="font-bold text-xl text-white mb-1 leading-snug">
                       Need Garage Door Repair?
                     </h3>
-                    <p className="text-white/55 text-sm mb-5 leading-relaxed">
+                    <p className="text-white/65 text-sm mb-5 leading-relaxed">
                       Same-day service · Kirkland, Bellevue & Eastside WA
                     </p>
                     <a
                       href="tel:+14254486443"
-                      className="flex items-center justify-center gap-2 w-full bg-gold hover:bg-amber-400 text-navy font-bold py-3 rounded-xl text-sm transition-colors mb-3 shadow-lg"
+                      className="btn btn-gold w-full mb-3"
                     >
-                      <Phone size={15} aria-hidden="true" />
+                      <Phone size={16} aria-hidden="true" />
                       425-448-6443
                     </a>
                     <Link
                       to="/contact#estimate"
-                      className="flex items-center justify-center gap-1.5 w-full border border-white/20 text-white/80 hover:text-white hover:border-white/40 font-semibold py-3 rounded-xl text-sm transition-colors"
+                      className="btn btn-glass w-full"
                     >
-                      Free Estimate <ArrowRight size={13} aria-hidden="true" />
+                      Free Estimate <ArrowRight size={15} aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
 
                 {/* Author card */}
-                <div className="bg-white rounded-2xl border border-slate-200 p-5">
-                  <h3 className="text-navy font-bold text-sm mb-3 uppercase tracking-wide">
+                <div className="card p-5">
+                  <h3 className="text-slate-500 font-semibold text-xs mb-3 uppercase tracking-[0.14em]">
                     About the Author
                   </h3>
                   <div className="flex items-start gap-3">
@@ -494,11 +477,11 @@ export default function BlogPost({
                 </div>
 
                 {/* Services list */}
-                <div className="bg-white rounded-2xl border border-slate-200 p-5">
-                  <h3 className="text-navy font-bold text-sm uppercase tracking-wide mb-4">
+                <div className="card p-5">
+                  <h3 className="text-slate-500 font-semibold text-xs uppercase tracking-[0.14em] mb-3">
                     Our Services
                   </h3>
-                  <ul className="space-y-1.5 text-sm">
+                  <ul className="divide-y divide-slate-100 text-[15px]">
                     {[
                       { name: "Spring Replacement", href: "/services/spring-replacement" },
                       { name: "Opener Repair & Install", href: "/services/opener-repair" },
@@ -510,10 +493,10 @@ export default function BlogPost({
                       <li key={s.href}>
                         <Link
                           to={s.href}
-                          className="flex items-center gap-1.5 text-forest hover:text-navy transition-colors font-medium py-0.5 group"
+                          className="flex items-center justify-between gap-2 text-navy hover:text-gold-ink transition-colors font-medium py-2.5 group"
                         >
-                          <ArrowRight size={12} className="opacity-50 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
                           {s.name}
+                          <ArrowRight size={15} className="text-gold-ink transition-transform group-hover:translate-x-1" aria-hidden="true" />
                         </Link>
                       </li>
                     ))}
@@ -536,40 +519,37 @@ export default function BlogPost({
 
         {/* ── RELATED POSTS */}
         {relatedPosts && relatedPosts.length > 0 && (
-          <section className="py-16 bg-white border-t border-slate-100" aria-labelledby="related-posts-heading">
+          <section className="py-16 lg:py-20 bg-offwhite" aria-labelledby="related-posts-heading">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-8 h-[3px] bg-gold rounded-full" aria-hidden="true" />
-                <h2
-                  id="related-posts-heading"
-                  className="text-2xl lg:text-3xl font-bold text-navy font-playfair"
-                >
-                  Related Articles
-                </h2>
-              </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">Keep Reading</p>
+              <h2
+                id="related-posts-heading"
+                className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-8"
+              >
+                Related Articles
+              </h2>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {relatedPosts.map((post, i) => (
                   <FadeIn key={post.href} delay={i * 0.07}>
                     <Link
                       to={post.href}
-                      className="group block bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-gold/40 hover:shadow-lg transition-all duration-300 h-full"
+                      className="card card-hover group block overflow-hidden h-full"
                     >
-                      <div className="h-1 bg-gradient-to-r from-gold to-amber-400" aria-hidden="true" />
                       <div className="p-6 flex flex-col h-full">
                         <time
                           dateTime={post.datePublished}
-                          className="text-slate-400 text-xs mb-3 block"
+                          className="text-slate-500 text-xs font-medium mb-3 block"
                         >
                           {formatDate(post.datePublished)}
                         </time>
-                        <h3 className="text-navy font-bold text-base font-playfair mb-3 group-hover:text-forest transition-colors leading-snug flex-1">
+                        <h3 className="text-navy font-bold text-lg mb-3 group-hover:text-gold-ink transition-colors leading-snug flex-1">
                           {post.title}
                         </h3>
-                        <p className="text-slate-500 text-sm leading-relaxed mb-4">
+                        <p className="text-slate-600 text-[15px] leading-relaxed mb-5">
                           {post.excerpt}
                         </p>
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-forest group-hover:gap-2 transition-all">
-                          Read article <ArrowRight size={12} aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy">
+                          Read article <ArrowRight size={15} className="text-gold-ink transition-transform group-hover:translate-x-1" aria-hidden="true" />
                         </span>
                       </div>
                     </Link>

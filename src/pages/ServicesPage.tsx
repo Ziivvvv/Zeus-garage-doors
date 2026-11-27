@@ -6,6 +6,9 @@
  */
 
 import { Link } from "react-router-dom";
+import { ArrowRight, Check } from "lucide-react";
+import PageHero from "@/components/PageHero";
+import CtaBand from "@/components/CtaBand";
 import { motion } from "framer-motion";
 import SEOHead from "@/components/SEOHead";
 import FAQAccordion from "@/components/FAQAccordion";
@@ -223,49 +226,13 @@ export default function ServicesPage() {
       <main id="main-content">
 
         {/* ── HERO */}
-        <section className="bg-navy pt-32 pb-16 lg:pt-40 lg:pb-20">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" className="mb-6">
-              <ol className="flex flex-wrap items-center gap-2 text-sm text-white/50">
-                <li className="flex items-center gap-2">
-                  <Link to="/" className="hover:text-white transition-colors">Home</Link>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span aria-hidden="true">›</span>
-                  <span className="text-white/90">Services</span>
-                </li>
-              </ol>
-            </nav>
-
-            <div className="animate-fade-up">
-              <h1 className="text-3xl lg:text-5xl font-bold text-white font-playfair leading-tight mb-6">
-                Garage Door Services in Kirkland &amp; the Eastside
-              </h1>
-              <div
-                className="bg-white/10 border border-white/20 rounded-2xl px-6 py-5 mb-8"
-                role="note"
-                aria-label="Quick answer"
-              >
-                <p className="text-gold text-xs font-bold uppercase tracking-wide mb-2">Quick Answer</p>
-                <p className="text-white leading-relaxed text-base">{DIRECT_ANSWER}</p>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <a
-                  href="tel:+14254486443"
-                  className="inline-flex items-center justify-center bg-gold hover:bg-gold-dark text-navy font-bold px-7 py-4 rounded-xl text-lg transition-colors shadow-lg"
-                >
-                  📞 Call 425-448-6443
-                </a>
-                <Link
-                  to="/quote"
-                  className="inline-flex items-center justify-center border-2 border-gold text-gold hover:bg-gold hover:text-navy font-bold px-7 py-4 rounded-xl text-lg transition-all"
-                >
-                  Get a Free Quote
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          breadcrumbs={BREADCRUMBS}
+          eyebrow="Every Repair · Every Install · Same-Day"
+          title={<>Garage Door Services in Kirkland &amp; the Eastside</>}
+          quickAnswer={DIRECT_ANSWER}
+          defaultActions
+        />
 
         {/* ── SERVICE GROUPS */}
         {GROUPS.map((group, gi) => (
@@ -278,29 +245,29 @@ export default function ServicesPage() {
               <FadeIn>
                 <h2
                   id={`services-group-${gi}`}
-                  className="text-2xl lg:text-3xl font-bold text-navy font-playfair mb-3"
+                  className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-4"
                 >
                   {group.title}
                 </h2>
-                <p className="text-charcoal text-lg mb-10 max-w-2xl">{group.intro}</p>
+                <p className="text-slate-600 text-lg mb-10 max-w-2xl">{group.intro}</p>
               </FadeIn>
 
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {group.services.map((service, i) => (
                   <FadeIn key={service.href} delay={i * 0.04}>
                     <Link
                       to={service.href}
-                      className={`group flex flex-col h-full rounded-2xl border border-slate-200 p-6 hover:border-forest hover:shadow-lg transition-all ${
-                        gi % 2 === 0 ? "bg-white" : "bg-offwhite"
-                      }`}
+                      className="card card-hover group flex flex-col h-full p-6"
                     >
-                      <h3 className="text-navy font-bold text-lg font-playfair leading-snug mb-2 group-hover:text-forest transition-colors">
+                      <h3 className="text-navy font-bold text-lg leading-snug mb-2 group-hover:text-gold-ink transition-colors">
                         {service.name}
                       </h3>
-                      <p className="text-charcoal/80 text-sm leading-relaxed flex-1 mb-4">
+                      <p className="text-slate-600 text-[15px] leading-relaxed flex-1 mb-5">
                         {service.desc}
                       </p>
-                      <span className="text-forest text-sm font-semibold">Learn more →</span>
+                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy">
+                        Learn more <ArrowRight size={15} className="text-gold-ink transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                      </span>
                     </Link>
                   </FadeIn>
                 ))}
@@ -313,56 +280,61 @@ export default function ServicesPage() {
         <section className="py-16 lg:py-20 bg-white" aria-labelledby="symptom-guide">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn>
-              <h2 id="symptom-guide" className="text-2xl lg:text-3xl font-bold text-navy font-playfair mb-3">
+              <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">Symptom Guide</p>
+              <h2 id="symptom-guide" className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-4">
                 Not Sure What's Wrong? Match the Symptom to the Service
               </h2>
-              <p className="text-charcoal text-lg mb-8">
+              <p className="text-slate-600 text-lg mb-8">
                 Most garage door problems show up in one of a few ways. Find what your door is doing, and the link takes you to the repair that fixes it.
               </p>
             </FadeIn>
             <FadeIn delay={0.05}>
-              <ul className="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden">
+              <ul className="card divide-y divide-slate-100 overflow-hidden">
                 {SYMPTOMS.map((row) => (
-                  <li key={row.href} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-6 px-5 py-4 bg-offwhite">
-                    <span className="text-charcoal text-sm sm:text-base">{row.symptom}</span>
-                    <Link to={row.href} className="text-forest font-semibold text-sm sm:text-base whitespace-nowrap hover:underline">
-                      {row.service} →
+                  <li key={row.href} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-6 px-5 sm:px-6 py-4 hover:bg-slate-50/70 transition-colors">
+                    <span className="text-slate-700 text-[15px] sm:text-base">{row.symptom}</span>
+                    <Link to={row.href} className="group inline-flex items-center gap-1.5 text-navy font-semibold text-sm sm:text-base whitespace-nowrap hover:text-gold-ink">
+                      {row.service} <ArrowRight size={15} className="text-gold-ink transition-transform group-hover:translate-x-1" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
               </ul>
-              <p className="text-charcoal/70 text-sm mt-5">
+              <p className="text-slate-600 text-sm mt-5">
                 If the door is stuck open, a spring has snapped, or a cable has let go, don't run the opener. Call{" "}
-                <a href="tel:+14254486443" className="text-forest font-semibold hover:underline">425-448-6443</a>{" "}
-                or see <Link to="/emergency-garage-door-repair" className="text-forest font-semibold hover:underline">emergency garage door repair</Link>.
+                <a href="tel:+14254486443" className="text-gold-ink font-semibold hover:underline">425-448-6443</a>{" "}
+                or see <Link to="/emergency-garage-door-repair" className="text-gold-ink font-semibold hover:underline">emergency garage door repair</Link>.
               </p>
             </FadeIn>
           </div>
         </section>
 
         {/* ── HOW WE WORK */}
-        <section className="py-16 bg-navy">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-16 lg:py-24 bg-navy-mesh">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn>
-              <h2 className="text-2xl lg:text-3xl font-bold text-white font-playfair mb-8 text-center">
+              <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3 text-center">How We Work</p>
+              <h2 className="text-3xl lg:text-4xl font-bold text-white leading-tight mb-10 text-center">
                 The Same Standard on Every Service
               </h2>
-              <div className="grid sm:grid-cols-2 gap-5">
+              <div className="grid sm:grid-cols-2 gap-4">
                 {[
                   { label: "Same-day service", body: "Sunday through Friday, with night emergency dispatch Sunday through Thursday." },
                   { label: "Price before work", body: "A flat-rate price confirmed on-site after we inspect the door. No phone quotes, no surprise fees." },
                   { label: "5-year warranty", body: "Parts and labor are covered for five years on every repair and installation." },
                   { label: "Licensed and insured", body: "A Washington state contractor, with a Zeus technician on every job." },
                 ].map((item) => (
-                  <div key={item.label} className="bg-white/10 border border-white/15 rounded-2xl p-5">
-                    <p className="text-gold font-bold font-playfair text-lg mb-1">{item.label}</p>
-                    <p className="text-white/75 text-sm leading-relaxed">{item.body}</p>
+                  <div key={item.label} className="card-glass p-6">
+                    <p className="flex items-center gap-2.5 text-white font-bold text-lg mb-2">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gold/15 ring-1 ring-inset ring-gold/40" aria-hidden="true"><Check size={13} strokeWidth={3} className="text-gold" /></span>
+                      {item.label}
+                    </p>
+                    <p className="text-white/70 text-[15px] leading-relaxed">{item.body}</p>
                   </div>
                 ))}
               </div>
-              <p className="text-white/70 text-center mt-8">
+              <p className="text-white/70 text-center mt-10">
                 Every service is available in every city we cover.{" "}
-                <Link to="/service-area" className="text-gold font-semibold hover:underline">See our service area →</Link>
+                <Link to="/service-area" className="inline-flex items-center gap-1 text-gold-light font-semibold hover:text-white">See our service area <ArrowRight size={15} aria-hidden="true" /></Link>
               </p>
             </FadeIn>
           </div>
@@ -377,32 +349,11 @@ export default function ServicesPage() {
         />
 
         {/* ── BOTTOM CTA */}
-        <section className="py-16 bg-white border-t border-slate-200">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <FadeIn>
-              <h2 className="text-2xl lg:text-3xl font-bold text-navy font-playfair mb-4">
-                Ready to Get Your Garage Door Fixed?
-              </h2>
-              <p className="text-charcoal text-lg mb-8">
-                Call us or request a quote online. We'll come out, look at the door, and give you a price before any work starts.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href="tel:+14254486443"
-                  className="inline-flex items-center justify-center bg-navy text-white font-bold px-8 py-4 rounded-xl text-lg hover:bg-navy/90 transition-colors"
-                >
-                  Call 425-448-6443
-                </a>
-                <Link
-                  to="/quote"
-                  className="inline-flex items-center justify-center border-2 border-navy text-navy font-bold px-8 py-4 rounded-xl text-lg hover:bg-navy hover:text-white transition-colors"
-                >
-                  Get a Free Quote
-                </Link>
-              </div>
-            </FadeIn>
-          </div>
-        </section>
+        <CtaBand
+          id="services-cta"
+          title="Ready to Get Your Garage Door Fixed?"
+          body="Call us or request a quote online. We'll come out, look at the door, and give you a price before any work starts."
+        />
 
       </main>
     </>

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Wrench, Cable, AlertTriangle, Zap, ShieldCheck, Home, ArrowRight } from "lucide-react";
+import { Wrench, Cable, AlertTriangle, Zap, ShieldCheck, Home, ArrowRight, ArrowUpRight } from "lucide-react";
 
 const services = [
   {
@@ -47,26 +47,33 @@ const container = {
 };
 
 const item = {
-  hidden: { opacity: 0, y: 24, filter: "blur(4px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const } },
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const } },
 };
+
+const STATS = [
+  { value: "Same-Day", label: "Parts & Labor", sub: "Fully stocked truck every call" },
+  { value: "100%", label: "Satisfaction Guarantee", sub: "We'll make it right, every time" },
+  { value: "Same Day", label: "Emergency Response", sub: "Sunday – Friday availability" },
+  { value: "14 Cities", label: "Service Area", sub: "Kirkland, Bellevue, Seattle & more" },
+];
 
 export default function ServicesGrid() {
   return (
-    <section className="py-24 bg-white">
-      <div className="container mx-auto px-4 lg:px-8">
+    <section className="py-20 lg:py-28 bg-offwhite" aria-labelledby="services-heading">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="max-w-3xl mb-12 lg:mb-14"
         >
-          <p className="text-blue-900 font-semibold text-sm uppercase tracking-widest mb-3">Our Services</p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900" style={{ textWrap: "balance" }}>
+          <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">Our Services</p>
+          <h2 id="services-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-[1.1]">
             Garage Door Services for Every Need
           </h2>
-          <p className="mt-4 text-slate-600 max-w-2xl mx-auto">
+          <p className="mt-5 text-slate-600 text-lg">
             Broken spring at midnight Sunday through Thursday? Door off-track? Opener grinding? Zeus Garage Doors dispatches a certified technician to your Eastside home the same day — with night emergency service available Sun–Thur.
           </p>
         </motion.div>
@@ -75,63 +82,58 @@ export default function ServicesGrid() {
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           {services.map((s) => (
             <motion.div key={s.title} variants={item}>
               <Link
                 to={s.path}
-                className="group flex flex-col p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-900/25 hover:shadow-card-hover transition-all duration-300 h-full"
+                className="card card-hover group flex flex-col p-7 h-full"
               >
-                <div className="w-12 h-12 rounded-full bg-blue-900 flex items-center justify-center mb-5 shadow-md group-hover:bg-blue-800 transition-colors">
-                  <s.icon size={20} className="text-white" />
+                <div className="flex items-start justify-between mb-6">
+                  <span className="icon-tile h-12 w-12 transition-colors duration-300 group-hover:bg-gold group-hover:text-navy-deep group-hover:ring-gold" aria-hidden="true">
+                    <s.icon size={22} />
+                  </span>
+                  <ArrowUpRight size={20} className="text-slate-300 transition-all duration-300 group-hover:text-gold-ink group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                 </div>
-                <h3 className="font-display text-lg font-semibold text-slate-900 mb-2">{s.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed flex-1">{s.desc}</p>
-                <div className="mt-4 flex items-center gap-1 text-sm font-semibold text-amber-600 group-hover:gap-2 transition-all">
-                  Learn More <ArrowRight size={14} />
-                </div>
+                <h3 className="text-xl font-bold text-navy mb-3 leading-snug">{s.title}</h3>
+                <p className="text-[15px] text-slate-600 leading-relaxed flex-1">{s.desc}</p>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-navy">
+                  Learn more <ArrowRight size={15} className="text-gold-ink transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                </span>
               </Link>
             </motion.div>
           ))}
         </motion.div>
 
         <div className="mt-10 text-center">
-          <Link
-            to="/services"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-blue-900 hover:text-amber-600 transition-colors"
-          >
-            View all garage door services <ArrowRight size={14} />
+          <Link to="/services" className="btn btn-outline">
+            View all garage door services <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
 
         {/* ── Trust Stats Strip */}
-        <motion.div
+        <motion.ul
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4"
+          className="mt-16 grid grid-cols-2 lg:grid-cols-4 overflow-hidden rounded-3xl bg-navy-mesh ring-1 ring-navy/10"
         >
-          {[
-            { value: "Same-Day", label: "Parts & Labor",              sub: "Fully stocked truck every call" },
-            { value: "100%",     label: "Satisfaction Guarantee",   sub: "We'll make it right, every time" },
-            { value: "Same Day", label: "Emergency Response",       sub: "Sunday – Friday availability" },
-            { value: "14 Cities", label: "Service Area",            sub: "Kirkland, Bellevue, Seattle & more" },
-          ].map((stat) => (
-            <div
+          {STATS.map((stat, i) => (
+            <li
               key={stat.label}
-              className="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center"
+              className={`p-6 lg:p-8 text-center border-white/[0.08] ${i % 2 === 0 ? "border-r" : ""} ${i < 2 ? "border-b lg:border-b-0" : ""} ${i === 1 ? "lg:border-r" : ""}`}
             >
-              <p className="font-display text-3xl font-bold text-blue-900 leading-none mb-1">
+              <p className="text-2xl lg:text-3xl font-extrabold text-gold leading-none tracking-tight">
                 {stat.value}
               </p>
-              <p className="text-sm font-semibold text-slate-900 mt-1">{stat.label}</p>
-              <p className="text-xs text-slate-500 mt-0.5">{stat.sub}</p>
-            </div>
+              <p className="text-[15px] font-semibold text-white mt-3">{stat.label}</p>
+              <p className="text-[13px] text-white/60 mt-1">{stat.sub}</p>
+            </li>
           ))}
-        </motion.div>
+        </motion.ul>
 
       </div>
     </section>

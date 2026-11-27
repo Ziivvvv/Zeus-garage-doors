@@ -4,6 +4,11 @@ import path from "path";
 import { vitePrerenderPlugin } from "vite-prerender-plugin";
 
 export default defineConfig({
+  // The © year is fixed when the site is built, so the prerendered HTML and the browser render agree
+  // (reading the clock in render made them differ on New Year's Day until the next deploy).
+  define: {
+    __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
+  },
   server: {
     host: "::",
     port: 8080,

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarDays } from "lucide-react";
 import blog1 from "@/assets/blog-1.webp";
 import blog2 from "@/assets/blog-2-liftmaster.webp";
 import blog3 from "@/assets/blog-3.webp";
@@ -35,27 +35,27 @@ const container = {
 };
 
 const item = {
-  hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const } },
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const } },
 };
 
 export default function BlogPreview() {
   return (
-    <section className="py-24 bg-background">
-      <div className="container mx-auto px-4 lg:px-8">
+    <section className="py-20 lg:py-28 bg-white" aria-labelledby="blog-preview-heading">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="flex items-end justify-between mb-14"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12"
         >
           <div>
-            <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Resources</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground">Recent Articles</h2>
+            <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">Resources</p>
+            <h2 id="blog-preview-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-[1.1]">Recent Articles</h2>
           </div>
-          <Link to="/blog" className="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
-            View All <ArrowRight size={16} />
+          <Link to="/blog" className="btn btn-outline self-start sm:self-auto">
+            View all articles <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </motion.div>
 
@@ -64,20 +64,22 @@ export default function BlogPreview() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6"
         >
           {posts.map((p) => (
             <motion.div key={p.slug} variants={item}>
-              <Link to={`/blog/${p.slug}`} className="group block rounded-xl overflow-hidden bg-card border border-border hover:border-primary/30 transition-all duration-300">
-                <div className="aspect-[16/10] overflow-hidden">
-                  <img src={p.image} alt={p.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <Link to={`/blog/${p.slug}`} className="card card-hover group flex flex-col h-full overflow-hidden">
+                <div className="aspect-[16/10] overflow-hidden bg-slate-100">
+                  <img src={p.image} alt={p.title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 </div>
-                <div className="p-6">
-                  <p className="text-xs text-muted-foreground mb-2">{p.date}</p>
-                  <h3 className="font-display text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">{p.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">{p.excerpt}</p>
-                  <span className="inline-flex items-center gap-1 mt-4 text-sm font-semibold text-primary">
-                    Read More <ArrowRight size={14} />
+                <div className="p-6 flex flex-col flex-1">
+                  <p className="flex items-center gap-1.5 text-xs font-medium text-slate-500 mb-3">
+                    <CalendarDays size={14} aria-hidden="true" /> {p.date}
+                  </p>
+                  <h3 className="text-lg font-bold text-navy leading-snug mb-2 group-hover:text-gold-ink transition-colors">{p.title}</h3>
+                  <p className="text-[15px] text-slate-600 leading-relaxed line-clamp-3 flex-1">{p.excerpt}</p>
+                  <span className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-navy">
+                    Read article <ArrowRight size={15} className="text-gold-ink transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                   </span>
                 </div>
               </Link>

@@ -7,7 +7,9 @@
 
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Clock, Shield, Wrench, MapPin, AlertTriangle, CheckCircle, Zap, Home, Cpu } from "lucide-react";
+import {
+  Clock, Shield, Wrench, MapPin, AlertTriangle, CheckCircle, Zap, Home, Cpu, Phone, MessageSquare, Check, Tag, Gift, Medal, ChevronRight, ArrowRight,
+} from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import FAQAccordion from "@/components/FAQAccordion";
 import QuoteForm from "@/components/QuoteForm";
@@ -172,18 +174,18 @@ export default function BellevueLocation() {
 
         {/* ── HERO ────────────────────────────────────────────────────────── */}
         <section
-          className="relative bg-navy pt-32 pb-20 lg:pt-40 lg:pb-28"
+          className="relative bg-navy-mesh pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden"
           aria-label="Garage door repair in Bellevue hero"
         >
           <div
-            className="absolute inset-0 bg-gradient-to-br from-navy via-navy to-navy/90"
+            className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-deep/60"
             aria-hidden="true"
           />
           <div
-            className="absolute inset-0 opacity-[0.04]"
+            className="absolute inset-0 opacity-[0.07] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]"
             style={{
               backgroundImage:
-                "linear-gradient(hsl(43 90% 50%) 1px, transparent 1px), linear-gradient(90deg, hsl(43 90% 50%) 1px, transparent 1px)",
+                "linear-gradient(#C9A84C 1px, transparent 1px), linear-gradient(90deg, #C9A84C 1px, transparent 1px)",
               backgroundSize: "48px 48px",
             }}
             aria-hidden="true"
@@ -195,7 +197,7 @@ export default function BellevueLocation() {
               <ol className="flex flex-wrap items-center gap-2 text-sm text-white/50">
                 {BREADCRUMBS.map((crumb, i) => (
                   <li key={crumb.url} className="flex items-center gap-2">
-                    {i > 0 && <span aria-hidden="true">›</span>}
+                    {i > 0 && <ChevronRight size={14} className="text-white/30" aria-hidden="true" />}
                     {i === BREADCRUMBS.length - 1 ? (
                       <span className="text-white/90">{crumb.name}</span>
                     ) : (
@@ -211,34 +213,34 @@ export default function BellevueLocation() {
             <div className="grid lg:grid-cols-2 gap-12 items-start">
               {/* Left — headline + direct answer */}
               <div className="animate-fade-up">
-                <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                   Modern Doors · Smart Technology · Bellevue, WA
                 </p>
-                <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-white font-playfair leading-tight mb-5">
+                <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold text-white leading-[1.05] tracking-[-0.035em] mb-6">
                   Garage Door Repair in Bellevue, WA
                 </h1>
 
                 <div
-                  className="bg-white/10 border border-white/20 rounded-2xl px-6 py-5 mb-7 backdrop-blur-sm"
+                  className="card-glass px-6 py-5 mb-7"
                   role="note"
                   aria-label="Quick answer"
                 >
-                  <p className="text-gold text-xs font-bold uppercase tracking-wide mb-2">
+                  <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-2">
                     Quick Answer
                   </p>
-                  <p className="text-white leading-relaxed text-base">
+                  <p className="text-white/90 leading-relaxed text-base">
                     {DIRECT_ANSWER}
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 mb-7">
-                  <div className="inline-flex items-center gap-2 bg-gold/15 border border-gold/40 rounded-full px-4 py-2">
+                  <div className="inline-flex items-center gap-2 bg-gold/15 border border-gold/40 rounded-xl px-3.5 py-2">
                     <MapPin size={14} className="text-gold flex-shrink-0" />
                     <span className="text-gold text-xs font-bold uppercase tracking-wide">
                       Kirkland-Based · Bellevue's Modern Door Specialist
                     </span>
                   </div>
-                  <Link to="/emergency-garage-door-repair" className="inline-flex items-center gap-2 bg-red-500/15 border border-red-400/30 rounded-full px-4 py-2 hover:bg-red-500/25 transition-colors">
+                  <Link to="/emergency-garage-door-repair" className="inline-flex items-center gap-2 bg-red-500/15 border border-red-400/30 rounded-xl px-3.5 py-2 hover:bg-red-500/25 transition-colors">
                     <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse flex-shrink-0" aria-hidden="true" />
                     <span className="text-red-300 text-xs font-bold uppercase tracking-wide">
                       Night Emergency Service — Sun–Thur
@@ -249,14 +251,14 @@ export default function BellevueLocation() {
                 <div className="flex flex-wrap gap-4">
                   <a
                     href="tel:+14254486443"
-                    className="bg-gold hover:bg-gold-dark text-navy font-bold px-7 py-4 rounded-xl text-lg transition-colors shadow-lg"
+                    className="btn btn-gold btn-lg"
                     aria-label="Call Zeus Garage Doors in Bellevue"
                   >
-                    📞 Call for Same-Day Service
+                    <Phone size={18} aria-hidden="true" /> Call for Same-Day Service
                   </a>
                   <Link
                     to="/contact#estimate"
-                    className="border-2 border-gold text-gold hover:bg-gold hover:text-navy font-bold px-7 py-4 rounded-xl text-lg transition-all"
+                    className="btn btn-glass btn-lg"
                   >
                     Free Estimate
                   </Link>
@@ -265,13 +267,13 @@ export default function BellevueLocation() {
 
               {/* Right — QuoteForm (Placement #1) */}
               <div
-                className="animate-fade-up bg-white rounded-2xl shadow-2xl p-7"
+                className="animate-fade-up bg-white rounded-3xl shadow-[0_40px_100px_-40px_rgba(0,0,0,0.7)] p-6 sm:p-8"
                 style={{ animationDelay: "0.15s" }}
               >
-                <p className="text-gold text-xs font-bold uppercase tracking-widest mb-1">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-1">
                   Free Estimate — No Obligation
                 </p>
-                <h2 className="font-playfair text-xl font-bold text-navy mb-1">
+                <h2 className="font-display text-xl font-bold text-navy mb-1">
                   Get Your Bellevue Quote
                 </h2>
                 <p className="text-charcoal/60 text-sm mb-5">
@@ -291,7 +293,7 @@ export default function BellevueLocation() {
               <FadeIn className="lg:col-span-2 space-y-5">
                 <h2
                   id="intro-bellevue"
-                  className="text-3xl lg:text-4xl font-bold text-navy font-playfair"
+                  className="text-3xl lg:text-4xl font-bold text-navy"
                 >
                   Garage Door Experts Built for Bellevue's Modern Standard
                 </h2>
@@ -305,7 +307,7 @@ export default function BellevueLocation() {
                 </p>
 
                 <p className="text-charcoal leading-relaxed">
-                  We cover the full scope of residential garage door service in Bellevue: <a href="/services/panel-replacement" className="text-forest underline underline-offset-2 hover:text-forest-dark transition-colors">glass and aluminum door repair</a>, <a href="/services/spring-replacement" className="text-forest underline underline-offset-2 hover:text-forest-dark transition-colors">torsion spring replacement</a>, <a href="/services/opener-repair" className="text-forest underline underline-offset-2 hover:text-forest-dark transition-colors">smart opener installation and commissioning</a>, <a href="/services/cable-replacement" className="text-forest underline underline-offset-2 hover:text-forest-dark transition-colors">lift cable replacement</a>, <a href="/services/off-track-repair" className="text-forest underline underline-offset-2 hover:text-forest-dark transition-colors">off-track door repair</a>, weatherstrip replacement, sensor alignment, and complete new door installations. Every service is available same-day. All pricing is confirmed on-site after a full assessment — never over the phone.
+                  We cover the full scope of residential garage door service in Bellevue: <a href="/services/panel-replacement" className="text-gold-ink underline underline-offset-2 hover:text-navy transition-colors">glass and aluminum door repair</a>, <a href="/services/spring-replacement" className="text-gold-ink underline underline-offset-2 hover:text-navy transition-colors">torsion spring replacement</a>, <a href="/services/opener-repair" className="text-gold-ink underline underline-offset-2 hover:text-navy transition-colors">smart opener installation and commissioning</a>, <a href="/services/cable-replacement" className="text-gold-ink underline underline-offset-2 hover:text-navy transition-colors">lift cable replacement</a>, <a href="/services/off-track-repair" className="text-gold-ink underline underline-offset-2 hover:text-navy transition-colors">off-track door repair</a>, weatherstrip replacement, sensor alignment, and complete new door installations. Every service is available same-day. All pricing is confirmed on-site after a full assessment — never over the phone.
                 </p>
 
                 <p className="text-charcoal leading-relaxed">
@@ -314,7 +316,7 @@ export default function BellevueLocation() {
 
                 {/* Local Environment Box */}
                 <div className="bg-white rounded-2xl border border-slate-200 p-6 mt-4">
-                  <h3 className="text-navy font-bold text-xl font-playfair mb-3">
+                  <h3 className="text-navy font-bold text-xl mb-3">
                     How Bellevue's Environment Affects Your Garage Door
                   </h3>
                   <div className="space-y-3 text-charcoal/80 leading-relaxed">
@@ -333,11 +335,11 @@ export default function BellevueLocation() {
 
               {/* Sidebar */}
               <FadeIn delay={0.1} className="space-y-5">
-                <div className="bg-navy rounded-2xl p-6 text-white">
-                  <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+                <div className="bg-navy-mesh rounded-2xl p-6 text-white">
+                  <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                     Zeus Garage Doors
                   </p>
-                  <h3 className="font-bold text-lg font-playfair mb-1">
+                  <h3 className="font-bold text-lg mb-1">
                     Serving Bellevue & All Eastside WA
                   </h3>
                   <p className="text-white/60 text-sm mb-4">
@@ -345,19 +347,19 @@ export default function BellevueLocation() {
                   </p>
                   <a
                     href="tel:+14254486443"
-                    className="block w-full text-center bg-gold hover:bg-gold-dark text-navy font-bold py-3 rounded-xl transition-colors mb-3"
+                    className="btn btn-gold w-full mb-3"
                   >
-                    📞 425-448-6443
+                    <Phone size={17} aria-hidden="true" /> 425-448-6443
                   </a>
                   <a
                     href="sms:+14254486443"
-                    className="block w-full text-center bg-gold text-navy hover:bg-gold-dark font-bold py-3 rounded-xl transition-colors"
+                    className="btn btn-glass w-full"
                   >
-                    💬 Text Us
+                    <MessageSquare size={17} aria-hidden="true" /> Text Us
                   </a>
                 </div>
 
-                <div className="bg-white rounded-2xl border border-slate-200 p-6">
+                <div className="card p-6">
                   <h3 className="text-navy font-bold text-base mb-4">
                     Why Bellevue Homeowners Trust Zeus
                   </h3>
@@ -372,11 +374,11 @@ export default function BellevueLocation() {
                       "Parts stocked for same-day service",
                       "Satisfaction guaranteed — we make it right",
                       "No upselling, no manufactured urgency",
-                      "🎁 10% off for first-time customers",
-                      "🎖️ 12.5% off — veterans & seniors",
+                      "10% off for first-time customers",
+                      "12.5% off — veterans & seniors",
                     ].map((s) => (
                       <li key={s} className="flex items-start gap-2 text-sm text-charcoal">
-                        <span className="text-forest mt-0.5" aria-hidden="true">✓</span>
+                        <Check size={16} strokeWidth={3} className="text-gold-ink mt-0.5 shrink-0" aria-hidden="true" />
                         {s}
                       </li>
                     ))}
@@ -385,7 +387,7 @@ export default function BellevueLocation() {
 
                 <div className="bg-gold/10 border border-gold/30 rounded-2xl p-5">
                   <div className="flex items-center gap-2 mb-2">
-                    <Clock size={16} className="text-gold flex-shrink-0" />
+                    <Clock size={16} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
                     <p className="text-navy font-bold text-sm">Business Hours</p>
                   </div>
                   <ul className="text-charcoal/70 text-sm space-y-1">
@@ -399,26 +401,26 @@ export default function BellevueLocation() {
                 </div>
 
                 {/* Special Offers */}
-                <div className="bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-300/60 rounded-2xl p-5">
+                <div className="bg-gradient-to-br from-gold/10 to-gold/5 border border-gold/40 rounded-2xl p-5">
                   <p className="text-navy font-bold text-sm mb-3 flex items-center gap-2">
-                    <span aria-hidden="true">🏷️</span> Special Offers
+                    <Tag size={16} className="text-gold-ink" aria-hidden="true" /> Special Offers
                   </p>
                   <div className="space-y-3">
                     <div className="flex items-start gap-2.5">
-                      <span className="text-xl leading-none flex-shrink-0" aria-hidden="true">🎁</span>
+                      <Gift size={20} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
                       <p className="text-charcoal text-sm leading-snug">
                         <strong className="text-navy text-base">10% Off</strong>{" "}
                         for first-time customers
                       </p>
                     </div>
                     <div className="flex items-start gap-2.5">
-                      <span className="text-xl leading-none flex-shrink-0" aria-hidden="true">🎖️</span>
+                      <Medal size={20} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
                       <p className="text-charcoal text-sm leading-snug">
                         <strong className="text-navy text-base">12.5% Off</strong>{" "}
                         for veterans &amp; seniors
                       </p>
                     </div>
-                    <p className="text-charcoal/60 text-xs leading-relaxed pt-2 border-t border-amber-200/60">
+                    <p className="text-charcoal/60 text-xs leading-relaxed pt-2 border-t border-gold/30">
                       Zeus honors those who served. Mention discount at booking.
                     </p>
                   </div>
@@ -434,7 +436,7 @@ export default function BellevueLocation() {
             <FadeIn className="text-center mb-12">
               <h2
                 id="services-bellevue"
-                className="text-3xl lg:text-4xl font-bold text-navy font-playfair"
+                className="text-3xl lg:text-4xl font-bold text-navy"
               >
                 Garage Door Services in Bellevue, WA
               </h2>
@@ -448,21 +450,19 @@ export default function BellevueLocation() {
                 <FadeIn key={service.href + service.name} delay={i * 0.06}>
                   <Link
                     to={service.href}
-                    className="group block bg-offwhite rounded-2xl p-7 border border-transparent hover:border-forest hover:shadow-lg transition-all h-full"
+                    className="card card-hover group block p-7 h-full"
                     aria-label={`${service.name} in Bellevue, WA`}
                   >
-                    <service.icon
-                      size={22}
-                      className="text-forest mb-3"
-                      aria-hidden="true"
-                    />
-                    <h3 className="text-navy font-bold text-lg font-playfair mb-2 group-hover:text-forest transition-colors">
+                    <span className="icon-tile mb-5" aria-hidden="true">
+                      <service.icon size={22} />
+                    </span>
+                    <h3 className="text-navy font-bold text-lg mb-2 group-hover:text-gold-ink transition-colors">
                       {service.name}
                     </h3>
                     <p className="text-charcoal/70 text-sm leading-relaxed mb-4">
                       {service.desc}
                     </p>
-                    <span className="text-forest text-sm font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                    <span className="text-gold-ink text-sm font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
                       Learn More →
                     </span>
                   </Link>
@@ -478,12 +478,12 @@ export default function BellevueLocation() {
             <div className="grid lg:grid-cols-2 gap-12 items-center">
 
               <FadeIn>
-                <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                   Built for Bellevue's Standard
                 </p>
                 <h2
                   id="tech-bellevue"
-                  className="text-3xl lg:text-4xl font-bold text-navy font-playfair mb-5"
+                  className="text-3xl lg:text-4xl font-bold text-navy mb-5"
                 >
                   The Bellevue Homeowner's Expectation Has Changed
                 </h2>
@@ -508,7 +508,7 @@ export default function BellevueLocation() {
                       <li key={item} className="flex items-start gap-3">
                         <CheckCircle
                           size={18}
-                          className="text-forest flex-shrink-0 mt-0.5"
+                          className="text-gold-ink flex-shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span className="text-sm">{item}</span>
@@ -519,11 +519,11 @@ export default function BellevueLocation() {
               </FadeIn>
 
               <FadeIn delay={0.1}>
-                <div className="bg-navy rounded-2xl p-8 text-white">
-                  <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+                <div className="bg-navy-mesh rounded-3xl p-8 text-white">
+                  <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                     Bellevue Coverage
                   </p>
-                  <h3 className="font-playfair font-bold text-2xl mb-5">
+                  <h3 className="font-display font-bold text-2xl mb-5">
                     Kirkland → Bellevue<br />
                     <span className="text-gold">Direct via I-405</span>
                   </h3>
@@ -539,9 +539,9 @@ export default function BellevueLocation() {
                     ].map((stat) => (
                       <div
                         key={stat.label}
-                        className="bg-white/10 rounded-xl p-4 text-center"
+                        className="bg-white/[0.06] ring-1 ring-inset ring-white/10 rounded-xl p-4 text-center"
                       >
-                        <p className="text-gold font-bold text-xl font-playfair">
+                        <p className="text-gold font-bold text-xl">
                           {stat.value}
                         </p>
                         <p className="text-white/60 text-xs mt-1">{stat.label}</p>
@@ -559,12 +559,12 @@ export default function BellevueLocation() {
         <section className="py-16 lg:py-20 bg-white" aria-labelledby="pro-tips-bellevue">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn>
-              <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+              <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                 Expert Advice
               </p>
               <h2
                 id="pro-tips-bellevue"
-                className="text-3xl lg:text-4xl font-bold text-navy font-playfair mb-10"
+                className="text-3xl lg:text-4xl font-bold text-navy mb-10"
               >
                 Pro Tips for Bellevue Homeowners
               </h2>
@@ -572,10 +572,10 @@ export default function BellevueLocation() {
               <div className="space-y-6">
 
                 {/* Featured Snippet Block — "glass garage door repair Bellevue" target */}
-                <div className="bg-gold/8 border-l-4 border-gold rounded-r-2xl p-6">
+                <div className="bg-gold/[0.08] border-l-4 border-gold rounded-r-2xl p-6">
                   <div className="flex items-center gap-2 mb-3">
-                    <Cpu size={18} className="text-gold flex-shrink-0" />
-                    <h3 className="text-navy font-bold text-lg font-playfair">
+                    <Cpu size={18} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
+                    <h3 className="text-navy font-bold text-lg">
                       How to Identify Seal Failure on a Glass Garage Door
                     </h3>
                   </div>
@@ -584,15 +584,15 @@ export default function BellevueLocation() {
                   </p>
                   <a
                     href="tel:+14254486443"
-                    className="inline-flex items-center gap-2 mt-4 text-forest font-semibold text-sm hover:underline"
+                    className="inline-flex items-center gap-2 mt-4 text-gold-ink font-semibold text-sm hover:underline"
                   >
-                    📞 Call 425-448-6443 for glass door service →
+                    <Phone size={16} aria-hidden="true" /> Call 425-448-6443 for glass door service <ArrowRight size={15} aria-hidden="true" />
                   </a>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-6">
-                  <div className="bg-offwhite rounded-2xl p-6 border border-slate-200">
-                    <h3 className="text-navy font-bold font-playfair mb-2">
+                  <div className="card p-6">
+                    <h3 className="text-navy font-bold mb-2">
                       Annual Seal Inspection for Glass Doors
                     </h3>
                     <p className="text-charcoal/80 text-sm leading-relaxed">
@@ -600,8 +600,8 @@ export default function BellevueLocation() {
                     </p>
                   </div>
 
-                  <div className="bg-offwhite rounded-2xl p-6 border border-slate-200">
-                    <h3 className="text-navy font-bold font-playfair mb-2">
+                  <div className="card p-6">
+                    <h3 className="text-navy font-bold mb-2">
                       Somerset Balance Test on Hillside Driveways
                     </h3>
                     <p className="text-charcoal/80 text-sm leading-relaxed">
@@ -609,8 +609,8 @@ export default function BellevueLocation() {
                     </p>
                   </div>
 
-                  <div className="bg-offwhite rounded-2xl p-6 border border-slate-200">
-                    <h3 className="text-navy font-bold font-playfair mb-2">
+                  <div className="card p-6">
+                    <h3 className="text-navy font-bold mb-2">
                       myQ Smart Diagnostics Before You Call
                     </h3>
                     <p className="text-charcoal/80 text-sm leading-relaxed">
@@ -618,8 +618,8 @@ export default function BellevueLocation() {
                     </p>
                   </div>
 
-                  <div className="bg-offwhite rounded-2xl p-6 border border-slate-200">
-                    <h3 className="text-navy font-bold font-playfair mb-2">
+                  <div className="card p-6">
+                    <h3 className="text-navy font-bold mb-2">
                       Lubrication Cycle for Bellevue's Damp Corridor
                     </h3>
                     <p className="text-charcoal/80 text-sm leading-relaxed">
@@ -638,7 +638,7 @@ export default function BellevueLocation() {
             <FadeIn className="mb-10">
               <h2
                 id="neighborhoods-bellevue"
-                className="text-3xl lg:text-4xl font-bold text-navy font-playfair mb-4"
+                className="text-3xl lg:text-4xl font-bold text-navy mb-4"
               >
                 Garage Door Repair in Every Bellevue Neighborhood
               </h2>
@@ -651,12 +651,9 @@ export default function BellevueLocation() {
               {NEIGHBORHOODS.map((hood, i) => (
                 <FadeIn key={hood.name} delay={i * 0.05}>
                   <div
-                    className="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow"
-                    itemScope
-                    itemType="https://schema.org/Place"
+                    className="card card-hover p-5"
                   >
                     <h3
-                      itemProp="name"
                       className="text-navy font-bold text-base mb-2"
                     >
                       Garage Door Repair — {hood.name}, Bellevue
@@ -672,14 +669,14 @@ export default function BellevueLocation() {
         </section>
 
         {/* ── ABOUT / TRUST ───────────────────────────────────────────────── */}
-        <section className="py-12 bg-navy" aria-label="About Zeus serving Bellevue">
+        <section className="py-16 lg:py-20 bg-navy-mesh" aria-label="About Zeus serving Bellevue">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto text-center">
               <FadeIn>
-                <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                   Who We Are
                 </p>
-                <h2 className="text-2xl lg:text-3xl font-bold text-white font-playfair mb-4">
+                <h2 className="text-2xl lg:text-3xl font-bold text-white mb-4">
                   Kirkland-Based. Bellevue-Ready.
                 </h2>
                 <p className="text-white/70 leading-relaxed text-base mb-4">
@@ -710,18 +707,18 @@ export default function BellevueLocation() {
             <div className="grid lg:grid-cols-2 gap-12 items-center">
 
               <FadeIn>
-                <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
                   Ready to Get Started?
                 </p>
                 <h2
                   id="bottom-quote-bellevue"
-                  className="text-3xl lg:text-4xl font-bold text-navy font-playfair mb-4"
+                  className="text-3xl lg:text-4xl font-bold text-navy mb-4"
                 >
                   Request Your Free Bellevue Estimate
                 </h2>
                 <p className="text-charcoal/70 text-lg mb-6">
                   Fill out the form and our dispatch team will call you back promptly during business hours. For urgent service, call us directly at{" "}
-                  <a href="tel:+14254486443" className="text-forest font-semibold hover:underline">
+                  <a href="tel:+14254486443" className="text-gold-ink font-semibold hover:underline">
                     425-448-6443
                   </a>.
                 </p>
@@ -734,7 +731,7 @@ export default function BellevueLocation() {
                     "Same-day availability, Sunday–Friday",
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-3 text-charcoal text-sm">
-                      <CheckCircle size={16} className="text-forest flex-shrink-0" aria-hidden="true" />
+                      <CheckCircle size={16} className="text-gold-ink flex-shrink-0" aria-hidden="true" />
                       {item}
                     </li>
                   ))}
@@ -742,7 +739,7 @@ export default function BellevueLocation() {
               </FadeIn>
 
               <FadeIn delay={0.1}>
-                <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-8">
+                <div className="card p-6 sm:p-8">
                   <QuoteForm />
                 </div>
               </FadeIn>
@@ -753,30 +750,30 @@ export default function BellevueLocation() {
 
         {/* ── FINAL CTA ───────────────────────────────────────────────────── */}
         <section
-          className="bg-gold py-16 lg:py-20"
+          className="bg-offwhite py-16 lg:py-24"
           aria-labelledby="cta-bellevue"
         >
-          <div className="max-w-3xl mx-auto px-4 text-center">
-            <FadeIn>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <FadeIn className="rounded-[2rem] bg-navy-mesh px-6 py-12 sm:px-12 lg:py-16 text-center">
               <h2
                 id="cta-bellevue"
-                className="text-3xl lg:text-4xl font-bold text-navy font-playfair mb-4"
+                className="text-3xl lg:text-5xl font-bold text-white leading-[1.1] mb-5"
               >
                 Need Garage Door Repair in Bellevue?
               </h2>
-              <p className="text-navy text-lg mb-8">
+              <p className="text-white/70 text-lg mb-9 max-w-3xl mx-auto">
                 Zeus Garage Doors is your Eastside specialist — Kirkland-based, Bellevue-ready. Modern glass doors, smart opener tech, and same-day professional service for every neighborhood.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a
                   href="tel:+14254486443"
-                  className="bg-navy text-white hover:bg-navy/90 font-bold px-8 py-4 rounded-xl text-lg transition-colors shadow-lg"
+                  className="btn btn-gold btn-lg"
                 >
-                  📞 425-448-6443
+                  <Phone size={17} aria-hidden="true" /> 425-448-6443
                 </a>
                 <Link
                   to="/contact#estimate"
-                  className="border-2 border-navy text-navy hover:bg-navy/10 font-bold px-8 py-4 rounded-xl text-lg transition-colors"
+                  className="btn btn-glass btn-lg"
                 >
                   Request Estimate
                 </Link>

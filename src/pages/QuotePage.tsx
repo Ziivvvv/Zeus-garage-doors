@@ -1,7 +1,8 @@
 import SEOHead from "@/components/SEOHead";
 import MultiStepQuoteForm from "@/components/MultiStepQuoteForm";
 import { Link } from "react-router-dom";
-import { ShieldCheck, Wrench, MapPin, Clock, DollarSign, CheckCircle } from "lucide-react";
+import { ArrowRight, Check, ShieldCheck, Wrench, MapPin, Clock, DollarSign } from "lucide-react";
+import PageHero from "@/components/PageHero";
 
 export default function QuotePage() {
   return (
@@ -17,50 +18,42 @@ export default function QuotePage() {
         ]}
       />
 
+      <main id="main-content">
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
-      <section className="relative bg-[hsl(var(--navy))] pt-28 pb-16 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,hsl(43_90%_48%/0.12),transparent_65%)]" />
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center relative">
-          <p
-            className="animate-fade-in text-[hsl(var(--primary))] text-sm font-semibold tracking-widest uppercase mb-4"
-          >
-            Free Estimate — No Obligation
-          </p>
-          <h1
-            className="animate-fade-up font-display text-4xl sm:text-5xl font-bold text-white leading-[1.08] mb-4"
-            style={{ animationDuration: "0.65s" }}
-          >
-            Get Your Free Quote Today
-          </h1>
-          <p
-            className="animate-fade-up text-white/70 text-lg"
-            style={{ animationDelay: "0.15s" }}
-          >
-            Fill out the form below and our dispatch team will call you back
-            promptly during business hours (Sunday–Friday).
-          </p>
-        </div>
-      </section>
+      <PageHero
+        align="center"
+        overlap
+        eyebrow="Free Estimate — No Obligation"
+        title="Get Your Free Quote Today"
+        lead="Fill out the form below and our dispatch team will call you back promptly during business hours (Sunday–Friday)."
+      />
 
       {/* ── FORM CARD ─────────────────────────────────────────────────────── */}
-      <section className="bg-background py-16">
-        <div className="max-w-xl mx-auto px-4 sm:px-6">
+      <section className="relative z-10 -mt-28 lg:-mt-32 pb-16 lg:pb-20 px-4 sm:px-6">
+        <div className="max-w-xl mx-auto">
           <div
-            className="animate-fade-up bg-card border border-border rounded-2xl shadow-xl p-8"
+            className="animate-fade-up card rounded-3xl p-6 sm:p-8 shadow-[0_40px_100px_-40px_rgba(13,22,34,0.55)]"
             style={{ animationDelay: "0.2s" }}
           >
             <MultiStepQuoteForm />
           </div>
+          <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-slate-600">
+            {["Free on-site assessment", "Flat-rate price before work", "5-year parts & labor warranty"].map((t) => (
+              <li key={t} className="flex items-center gap-1.5">
+                <Check size={15} strokeWidth={3} className="text-gold-ink" aria-hidden="true" /> {t}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* ── WHY GET A QUOTE ───────────────────────────────────────────────── */}
-      <section className="bg-slate-50 py-16 border-t border-slate-100">
+      <section className="bg-offwhite py-16 lg:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div>
-              <p className="text-amber-600 text-xs font-semibold uppercase tracking-widest mb-2">Transparent Pricing</p>
-              <h2 className="font-display text-3xl font-bold text-slate-900 mb-4">
+              <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">Transparent Pricing</p>
+              <h2 className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-5">
                 Why We Quote On-Site — Not Over the Phone
               </h2>
               <p className="text-slate-600 mb-4 leading-relaxed">
@@ -80,13 +73,13 @@ export default function QuotePage() {
                 { icon: Wrench, heading: "Parts-on-Truck Guarantee", body: "We stock torsion and extension springs, cables, rollers, and common opener parts on every truck so most repairs are completed the same day." },
                 { icon: Clock, heading: "Same-Day Availability", body: "Garage door repair near me requests received before noon on business days are typically scheduled for the same afternoon across the Eastside." },
               ].map(({ icon: Icon, heading, body }) => (
-                <div key={heading} className="flex gap-4 bg-white rounded-xl border border-slate-200 p-5">
-                  <div className="w-10 h-10 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5 text-amber-600" strokeWidth={1.5} />
-                  </div>
+                <div key={heading} className="card flex gap-4 p-5">
+                  <span className="icon-tile" aria-hidden="true">
+                    <Icon size={20} />
+                  </span>
                   <div>
-                    <p className="font-semibold text-slate-900 mb-1">{heading}</p>
-                    <p className="text-slate-500 text-sm leading-relaxed">{body}</p>
+                    <p className="font-bold text-navy mb-1">{heading}</p>
+                    <p className="text-slate-600 text-[15px] leading-relaxed">{body}</p>
                   </div>
                 </div>
               ))}
@@ -96,14 +89,14 @@ export default function QuotePage() {
       </section>
 
       {/* ── SERVICES WE QUOTE ─────────────────────────────────────────────── */}
-      <section className="bg-white py-16 border-t border-slate-100">
+      <section className="bg-white py-16 lg:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <p className="text-amber-600 text-xs font-semibold uppercase tracking-widest mb-2">Services</p>
-            <h2 className="font-display text-3xl font-bold text-slate-900 mb-3">
+          <div className="mb-10">
+            <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">Services</p>
+            <h2 className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-4">
               Garage Door Services We Quote — Seattle to the Eastside
             </h2>
-            <p className="text-slate-500 max-w-2xl">
+            <p className="text-slate-600 text-lg max-w-2xl">
               Zeus Garage Doors provides free, no-obligation estimates for all residential garage door repair and installation services. Submit the form above and we'll call you back to schedule a same-day assessment.
             </p>
           </div>
@@ -116,10 +109,12 @@ export default function QuotePage() {
               { title: "Panel Replacement", href: "/services/panel-replacement", desc: "We source matching replacement panels for all major brands including Amarr, Clopay, and Wayne Dalton." },
               { title: "New Door Installation", href: "/services/new-installation", desc: "A full new door install includes free design consultation, old door removal, track installation, and opener integration." },
             ].map(({ title, href, desc }) => (
-              <Link key={href} to={href} className="group block bg-slate-50 hover:bg-white rounded-xl border border-slate-200 hover:border-amber-300 hover:shadow-md transition-all p-5">
-                <p className="font-semibold text-slate-900 group-hover:text-amber-700 transition-colors mb-2">{title}</p>
-                <p className="text-slate-500 text-sm leading-relaxed mb-3">{desc}</p>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600">Learn more →</span>
+              <Link key={href} to={href} className="card card-hover group flex flex-col p-6">
+                <p className="font-bold text-navy text-lg group-hover:text-gold-ink transition-colors mb-2">{title}</p>
+                <p className="text-slate-600 text-[15px] leading-relaxed mb-5 flex-1">{desc}</p>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy">
+                  Learn more <ArrowRight size={15} className="text-gold-ink transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
               </Link>
             ))}
           </div>
@@ -127,14 +122,14 @@ export default function QuotePage() {
       </section>
 
       {/* ── SERVICE AREA ──────────────────────────────────────────────────── */}
-      <section className="bg-slate-50 py-14 border-t border-slate-100">
+      <section className="bg-navy-mesh py-16 lg:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-amber-600 text-xs font-semibold uppercase tracking-widest mb-2">Coverage</p>
-            <h2 className="font-display text-2xl font-bold text-slate-900 mb-4">
+            <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">Coverage</p>
+            <h2 className="text-3xl lg:text-4xl font-bold text-white leading-tight mb-5">
               Free Quotes Across King & Snohomish Counties
             </h2>
-            <p className="text-slate-600 mb-5">
+            <p className="text-white/70 text-lg mb-7">
               We provide free, same-day garage door repair quotes across the entire Seattle metro and Eastside. Our Kirkland-based technicians dispatch to Seattle, Bellevue, Redmond, Mercer Island, Renton, Issaquah, Shoreline, Bothell, Kenmore, Woodinville, Lynnwood, Mill Creek, and Mountlake Terrace. If you are searching for garage door repair near me in King or Snohomish County, we almost certainly serve your neighborhood.
             </p>
             <div className="flex flex-wrap gap-2">
@@ -154,8 +149,8 @@ export default function QuotePage() {
                 { name: "Mill Creek", href: "/locations/mill-creek-wa" },
                 { name: "Mountlake Terrace", href: "/locations/mountlake-terrace-wa" },
               ].map(({ name, href }) => (
-                <Link key={href} to={href} className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-full px-3 py-1 transition-colors border border-amber-100">
-                  <MapPin className="w-3 h-3" />
+                <Link key={href} to={href} className="inline-flex items-center gap-1.5 text-sm font-medium text-white/90 bg-white/[0.06] ring-1 ring-inset ring-white/15 hover:bg-gold hover:text-navy-deep hover:ring-gold rounded-full px-3.5 py-2 transition-colors">
+                  <MapPin size={13} aria-hidden="true" />
                   {name}
                 </Link>
               ))}
@@ -165,30 +160,26 @@ export default function QuotePage() {
       </section>
 
       {/* ── QUOTE FAQ ─────────────────────────────────────────────────────── */}
-      <section className="bg-white py-16 border-t border-slate-100">
+      <section className="bg-offwhite py-16 lg:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-amber-600 text-xs font-semibold uppercase tracking-widest mb-2">Questions</p>
-          <h2 className="font-display text-3xl font-bold text-slate-900 mb-8">Quote & Pricing FAQ</h2>
-          <div className="space-y-6">
+          <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">Questions</p>
+          <h2 className="text-3xl lg:text-4xl font-bold text-navy leading-tight mb-8">Quote & Pricing FAQ</h2>
+          <div className="grid gap-4">
             {[
               { q: "How long does it take to get a quote?", a: "After you submit the form, our dispatch team will call you back during business hours — typically within one hour. We'll ask a few quick questions about the issue and schedule your on-site assessment at the earliest available time, often the same day." },
               { q: "Is the on-site assessment free?", a: "Yes. Zeus Garage Doors provides free on-site inspections and written flat-rate quotes. There is absolutely no charge if you choose not to proceed with the repair after receiving your quote." },
               { q: "Do you offer discounts?", a: "Yes. We offer 10% off for first-time customers (mention at time of booking) and 12.5% off for veterans and seniors. Discounts apply to the labor portion of the repair and cannot be combined." },
               { q: "What payment methods do you accept?", a: "We accept all major credit and debit cards, cash, and check. Payment is collected at the time of service after the repair is complete and you're satisfied with the work." },
             ].map(({ q, a }, i) => (
-              <div key={i} className="border-b border-slate-100 pb-6 last:border-0">
-                <div className="flex gap-3">
-                  <CheckCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" strokeWidth={1.5} />
-                  <div>
-                    <h3 className="font-semibold text-slate-900 mb-2">{q}</h3>
-                    <p className="text-slate-500 text-sm leading-relaxed">{a}</p>
-                  </div>
-                </div>
+              <div key={i} className="card p-6">
+                <h3 className="font-bold text-navy text-lg leading-snug mb-2">{q}</h3>
+                <p className="text-slate-600 leading-relaxed">{a}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
+      </main>
     </>
   );
 }

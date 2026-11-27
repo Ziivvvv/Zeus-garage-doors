@@ -7,7 +7,7 @@
  */
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Phone, Plus } from "lucide-react";
 
 // ─────────────────────────────────────────────
 // TYPES
@@ -66,62 +66,58 @@ interface FAQItemComponentProps {
   item: FAQItem;
   isOpen: boolean;
   onToggle: () => void;
-  index: number;
+  /** Unique per accordion + item, so two accordions on one page never share ids */
+  baseId: string;
 }
 
-function FAQItemComponent({ item, isOpen, onToggle, index }: FAQItemComponentProps) {
-  const answerId = `faq-answer-${index}`;
-  const questionId = `faq-question-${index}`;
+function FAQItemComponent({ item, isOpen, onToggle, baseId }: FAQItemComponentProps) {
+  const answerId = `${baseId}-answer`;
+  const questionId = `${baseId}-question`;
 
   return (
     <div
-      className={`border-b border-slate-200 last:border-b-0 transition-colors ${
-        isOpen ? "bg-offwhite" : "bg-white hover:bg-slate-50"
+      className={`rounded-2xl border transition-colors ${
+        isOpen ? "border-gold/40 bg-white shadow-[0_12px_32px_-18px_rgba(13,22,34,0.25)]" : "border-slate-200/80 bg-white hover:border-slate-300"
       }`}
     >
-      <button
-        id={questionId}
-        aria-expanded={isOpen}
-        aria-controls={answerId}
-        onClick={onToggle}
-        className="w-full text-left flex items-center justify-between gap-4 px-6 py-5 group"
-      >
-        <h3
-          className="text-navy font-semibold text-base lg:text-lg leading-snug group-hover:text-forest transition-colors"
+      {/* Heading wraps the button (not the other way round) — the accessible accordion pattern */}
+      <h3 className="text-navy font-semibold text-base lg:text-lg leading-snug">
+        <button
+          id={questionId}
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={answerId}
+          onClick={onToggle}
+          className="w-full text-left flex items-center justify-between gap-4 px-5 sm:px-6 py-5 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
-          {item.question}
-        </h3>
-        <motion.div
-          animate={{ rotate: isOpen ? 45 : 0 }}
-          transition={{ duration: 0.2 }}
-          className="shrink-0 w-7 h-7 rounded-full border-2 border-gold flex items-center justify-center"
-          aria-hidden="true"
-        >
-          <svg className="w-3.5 h-3.5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-          </svg>
-        </motion.div>
-      </button>
-
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            id={answerId}
-            role="region"
-            aria-labelledby={questionId}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            style={{ overflow: "hidden" }}
+          <span>{item.question}</span>
+          <span
+            className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
+              isOpen ? "bg-gold text-navy-deep rotate-45" : "bg-slate-100 text-navy"
+            }`}
+            aria-hidden="true"
           >
-            <div
-              className="px-6 pb-6 text-charcoal leading-relaxed text-base"
-              dangerouslySetInnerHTML={{ __html: item.answer }}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <Plus size={16} strokeWidth={2.5} />
+          </span>
+        </button>
+      </h3>
+
+      {/* Every answer is in the HTML (closed ones are collapsed, not removed) so search engines and
+          AI assistants can read all of them; `inert` keeps closed answers out of the tab order */}
+      <div
+        id={answerId}
+        role="region"
+        aria-labelledby={questionId}
+        className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+        {...(isOpen ? {} : { inert: "" })}
+      >
+        <div className="overflow-hidden">
+          <div
+            className="px-5 sm:px-6 pb-6 text-slate-600 leading-relaxed text-base [&_a]:font-semibold [&_a]:text-navy [&_a]:underline [&_a]:decoration-gold [&_a]:decoration-2 [&_a]:underline-offset-4 [&_strong]:text-navy"
+            dangerouslySetInnerHTML={{ __html: item.answer }}
+          />
+        </div>
+      </div>
     </div>
   );
 }
@@ -156,54 +152,49 @@ export default function FAQAccordion({
   return (
     <section
       id={id}
-      className="py-16 lg:py-24 bg-white"
-      aria-labelledby="faq-heading"
+      className="py-20 lg:py-28 bg-white"
+      aria-labelledby={`${id}-heading`}
     >
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
+          <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-3">
             Got Questions?
           </p>
           <h2
-            id="faq-heading"
-            className="text-3xl lg:text-4xl font-bold text-navy font-playfair mb-4"
+            id={`${id}-heading`}
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-[1.1] mb-4"
           >
             {title}
           </h2>
           {subtitle && (
-            <p className="text-charcoal/70 text-lg max-w-xl mx-auto">
+            <p className="text-slate-600 text-lg max-w-xl mx-auto">
               {subtitle}
             </p>
           )}
         </div>
 
-        <div
-          className="rounded-2xl border border-slate-200 overflow-hidden shadow-sm"
-          role="list"
-        >
+        <div className="space-y-3">
           {items.map((item, index) => (
             <FAQItemComponent
               key={index}
               item={item}
               isOpen={openIndex === index}
               onToggle={() => toggle(index)}
-              index={index}
+              baseId={`${id}-${index}`}
             />
           ))}
         </div>
 
-        <div className="mt-10 text-center">
-          <p className="text-charcoal/60 text-base mb-4">
+        <div className="mt-12 text-center">
+          <p className="text-slate-600 mb-4">
             Don't see your question? We're happy to help.
           </p>
           <a
             href="tel:+14254486443"
-            className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-navy font-bold px-6 py-3 rounded-xl transition-colors"
+            className="btn btn-navy"
             aria-label="Call Zeus Garage Doors to ask a question"
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-            </svg>
+            <Phone size={17} className="text-gold" aria-hidden="true" />
             Call Us: 425-448-6443
           </a>
         </div>

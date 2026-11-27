@@ -128,11 +128,12 @@ export default function QuoteForm({ onSuccess }: QuoteFormProps) {
 
   // ── Style helper ───────────────────────────────────────────────────────────
 
+  // 16px text: anything smaller makes iPhones zoom into the page when a field is tapped
   const inputCls = (error?: string) =>
-    `w-full px-4 py-3 rounded-lg bg-[hsl(var(--secondary))] border text-[hsl(var(--foreground))] placeholder:text-[hsl(var(--muted-foreground))] text-sm focus:outline-none focus:ring-2 transition disabled:opacity-60 ${
+    `w-full px-4 py-3 rounded-xl bg-white border text-navy placeholder:text-slate-400 text-[16px] leading-6 focus:outline-none focus:ring-4 transition disabled:opacity-60 ${
       error
-        ? "border-red-400 focus:ring-red-300"
-        : "border-[hsl(var(--border))] focus:ring-[hsl(var(--primary))]/50"
+        ? "border-red-400 focus:border-red-400 focus:ring-red-100"
+        : "border-slate-200 hover:border-slate-300 focus:border-gold focus:ring-gold/15"
     }`;
 
   // ── Success state ──────────────────────────────────────────────────────────
@@ -149,10 +150,10 @@ export default function QuoteForm({ onSuccess }: QuoteFormProps) {
           <CheckCircle size={40} className="text-emerald-500" />
         </div>
         <div>
-          <h3 className="font-display text-2xl font-bold text-[hsl(var(--navy))] mb-2">
+          <h3 className="text-2xl font-bold text-navy mb-2">
             Success!
           </h3>
-          <p className="text-[hsl(var(--foreground))] font-medium">
+          <p className="text-slate-700 font-medium">
             Our dispatch team will call you shortly.
           </p>
           {cityName && (
@@ -181,10 +182,11 @@ export default function QuoteForm({ onSuccess }: QuoteFormProps) {
             onChange={field("name")}
             disabled={isSubmitting}
             placeholder="Full Name *"
+            aria-label="Full name (required)"
             autoComplete="name"
             className={inputCls(errors.name)}
           />
-          {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name}</p>}
+          {errors.name && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.name}</p>}
         </div>
 
         {/* Phone Number — most critical dispatcher field */}
@@ -192,7 +194,8 @@ export default function QuoteForm({ onSuccess }: QuoteFormProps) {
           <div className="relative">
             <Phone
               size={14}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[hsl(var(--muted-foreground))] pointer-events-none"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+              aria-hidden="true"
             />
             <input
               value={form.phone}
@@ -200,11 +203,12 @@ export default function QuoteForm({ onSuccess }: QuoteFormProps) {
               disabled={isSubmitting}
               type="tel"
               placeholder="Phone Number *"
+              aria-label="Phone number (required)"
               autoComplete="tel"
               className={`${inputCls(errors.phone)} pl-9`}
             />
           </div>
-          {errors.phone && <p className="mt-1 text-xs text-red-500">{errors.phone}</p>}
+          {errors.phone && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.phone}</p>}
         </div>
 
       </div>
@@ -217,6 +221,7 @@ export default function QuoteForm({ onSuccess }: QuoteFormProps) {
             onChange={field("zip")}
             disabled={isSubmitting}
             placeholder="Zip Code *"
+            aria-label="Zip code (required)"
             inputMode="numeric"
             pattern="[0-9]{5}"
             maxLength={5}
@@ -236,7 +241,7 @@ export default function QuoteForm({ onSuccess }: QuoteFormProps) {
             <MapPin size={11} /> {cityName}
           </p>
         )}
-        {errors.zip && <p className="mt-1 text-xs text-red-500">{errors.zip}</p>}
+        {errors.zip && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.zip}</p>}
       </div>
 
       {/* Service dropdown */}
@@ -244,7 +249,8 @@ export default function QuoteForm({ onSuccess }: QuoteFormProps) {
         value={form.service}
         onChange={field("service")}
         disabled={isSubmitting}
-        className="w-full px-4 py-3 rounded-lg bg-[hsl(var(--secondary))] border border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))] text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))]/50 transition disabled:opacity-60"
+        aria-label="Service needed"
+        className={inputCls().replace("text-navy", form.service ? "text-navy" : "text-slate-400")}
       >
         <option value="">Select Service Needed</option>
         {SERVICES.map((s) => <option key={s} value={s}>{s}</option>)}
@@ -256,12 +262,13 @@ export default function QuoteForm({ onSuccess }: QuoteFormProps) {
         onChange={field("message")}
         disabled={isSubmitting}
         placeholder="Describe the issue... (optional)"
+        aria-label="Describe the issue (optional)"
         rows={3}
-        className="w-full px-4 py-3 rounded-lg bg-[hsl(var(--secondary))] border border-[hsl(var(--border))] text-[hsl(var(--foreground))] placeholder:text-[hsl(var(--muted-foreground))] text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))]/50 transition resize-none disabled:opacity-60"
+        className={`${inputCls()} resize-none`}
       />
 
       {sendFailed && (
-        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           We couldn't send your request. Please call{" "}
           <a href="tel:+14254486443" className="font-bold underline">425-448-6443</a>{" "}
           — or try again.
@@ -272,22 +279,15 @@ export default function QuoteForm({ onSuccess }: QuoteFormProps) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-bold text-base tracking-wide transition-all active:scale-[0.97] disabled:opacity-70 disabled:cursor-not-allowed disabled:active:scale-100"
-        style={{
-          background: "linear-gradient(135deg, hsl(43 90% 48%), hsl(36 95% 44%))",
-          color: "#fff",
-          boxShadow: isSubmitting ? "none" : "0 4px 20px hsl(43 90% 48% / 0.45)",
-        }}
-        onMouseEnter={(e) => { if (!isSubmitting) e.currentTarget.style.filter = "brightness(1.08)"; }}
-        onMouseLeave={(e) => { e.currentTarget.style.filter = ""; }}
+        className="btn btn-gold btn-lg w-full disabled:cursor-not-allowed"
       >
         {isSubmitting
-          ? <><Loader2 size={18} className="animate-spin" /> Sending…</>
-          : <><Send size={18} /> Send Quote Request</>
+          ? <><Loader2 size={18} className="animate-spin" aria-hidden="true" /> Sending…</>
+          : <><Send size={18} aria-hidden="true" /> Send Quote Request</>
         }
       </button>
 
-      <p className="text-center text-[10px] text-[hsl(var(--muted-foreground))]">
+      <p className="text-center text-xs text-slate-500">
         No spam. No commitment. We'll call you back promptly during business hours.
       </p>
     </form>

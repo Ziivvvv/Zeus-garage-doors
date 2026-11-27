@@ -5,8 +5,9 @@
  */
 
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import { CheckCircle2, AlertTriangle, Phone } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
+import PageHero from "@/components/PageHero";
+import CtaBand from "@/components/CtaBand";
 import SEOHead from "../components/SEOHead";
 
 function FadeIn({
@@ -93,38 +94,28 @@ export default function SafetyChecklistPage() {
         ]}
       />
 
-      <main>
+      <main id="main-content">
         {/* Hero */}
-        <section className="pt-28 pb-16 bg-navy">
-          <div className="container mx-auto px-4 max-w-3xl">
-            <FadeIn>
-              <p className="text-gold font-semibold text-sm uppercase tracking-widest mb-3">
-                Free Resource
-              </p>
-              <h1
-                className="font-playfair text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white"
-                style={{ lineHeight: 1.1 }}
-              >
-                10-Point Garage Door Safety Checklist for WA Homeowners
-              </h1>
-              <p className="text-white/60 mt-5 text-base leading-relaxed max-w-xl">
-                In the Pacific Northwest, moisture and cold wear down your garage door faster
-                than you think. Use this free checklist to ensure your family and property
-                are protected.
-              </p>
-            </FadeIn>
-          </div>
-        </section>
+        <PageHero
+          breadcrumbs={[
+            { name: "Home", url: "/" },
+            { name: "Resources", url: "/blog" },
+            { name: "Safety Checklist", url: "/safety-checklist" },
+          ]}
+          eyebrow="Free Resource"
+          title="10-Point Garage Door Safety Checklist for WA Homeowners"
+          lead="In the Pacific Northwest, moisture and cold wear down your garage door faster than you think. Use this free checklist to ensure your family and property are protected."
+        />
 
         {/* Featured Snippet Target */}
-        <section className="py-10 bg-offwhite">
-          <div className="container mx-auto px-4 max-w-3xl">
+        <section className="pt-16 lg:pt-20 bg-offwhite">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <FadeIn>
-              <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-                <h2 className="text-navy font-playfair text-xl font-bold mb-3">
+              <div className="card border-l-4 border-l-gold p-6 sm:p-8">
+                <h2 className="text-navy text-xl lg:text-2xl font-bold mb-3">
                   How to check if your garage door is safe?
                 </h2>
-                <p className="text-charcoal/75 leading-relaxed">
+                <p className="text-slate-600 text-[17px] leading-relaxed">
                   To check if your garage door is safe, perform a visual inspection of the
                   springs and cables for rust, test the auto-reverse sensors with a block of
                   wood, and check the balance by lifting the door halfway manually. A safe
@@ -137,28 +128,28 @@ export default function SafetyChecklistPage() {
         </section>
 
         {/* Checklist Items */}
-        <section className="py-12 bg-offwhite">
-          <div className="container mx-auto px-4 max-w-3xl space-y-6">
+        <section className="py-10 lg:py-12 bg-offwhite">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-4">
             {CHECKS.map((check, i) => (
               <FadeIn key={i} delay={i * 0.04}>
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 hover:border-forest/30 hover:shadow-md transition-all">
+                <div className="card p-6 sm:p-8">
                   <div className="flex gap-4">
                     <div className="flex-shrink-0 mt-0.5">
-                      <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-forest/10 text-forest font-bold text-sm">
+                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-navy text-gold font-bold text-sm tabular-nums">
                         {i + 1}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-navy font-playfair text-lg font-bold mb-2">
+                      <h3 className="text-navy text-lg lg:text-xl font-bold mb-2">
                         {check.title}
                       </h3>
-                      <p className="text-charcoal/70 leading-relaxed text-[15px]">
+                      <p className="text-slate-600 leading-relaxed">
                         {check.body}
                       </p>
                       {check.warning && (
-                        <div className="mt-3 flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">
-                          <AlertTriangle size={16} className="text-amber-600 mt-0.5 flex-shrink-0" />
-                          <p className="text-amber-800 text-sm font-medium">
+                        <div className="mt-4 flex items-start gap-2.5 bg-gold/10 ring-1 ring-inset ring-gold/30 rounded-xl px-4 py-3">
+                          <AlertTriangle size={16} className="text-gold-ink mt-0.5 flex-shrink-0" aria-hidden="true" />
+                          <p className="text-gold-ink text-sm font-medium">
                             {check.warning}
                           </p>
                         </div>
@@ -172,37 +163,13 @@ export default function SafetyChecklistPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-16 bg-offwhite">
-          <div className="container mx-auto px-4 max-w-3xl">
-            <FadeIn>
-              <div className="bg-navy rounded-2xl p-8 sm:p-10 text-center">
-                <CheckCircle2 size={40} className="text-gold mx-auto mb-4" />
-                <h2 className="font-playfair text-2xl sm:text-3xl font-bold text-white mb-3">
-                  Fail any part of the checklist?
-                </h2>
-                <p className="text-white/65 mb-7 max-w-md mx-auto leading-relaxed">
-                  Don't risk a DIY disaster. Our technicians provide same-day safety
-                  inspections across King and Snohomish Counties.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center justify-center gap-2 bg-gold text-navy px-7 py-3.5 rounded-xl font-bold hover:bg-gold/90 transition-colors active:scale-[0.97]"
-                  >
-                    Book a Professional Inspection
-                  </Link>
-                  <a
-                    href="tel:+14254486443"
-                    className="inline-flex items-center justify-center gap-2 border border-white/20 text-white px-7 py-3.5 rounded-xl font-semibold hover:bg-white/10 transition-colors active:scale-[0.97]"
-                  >
-                    <Phone size={16} />
-                    Call 425-448-6443
-                  </a>
-                </div>
-              </div>
-            </FadeIn>
-          </div>
-        </section>
+        <CtaBand
+          id="safety-cta"
+          title="Fail any part of the checklist?"
+          body="Don't risk a DIY disaster. Our technicians provide same-day safety inspections across King and Snohomish Counties."
+          linkTo="/contact"
+          linkLabel="Book a Professional Inspection"
+        />
       </main>
     </>
   );

@@ -13,6 +13,9 @@ import CTASection from "@/components/CTASection";
 import HowItWorks from "@/components/HowItWorks";
 import GuaranteeSection from "@/components/GuaranteeSection";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
+import RecentWork from "@/components/RecentWork";
+import Reviews from "@/components/Reviews";
+import { Check, Gift, Medal } from "lucide-react";
 import type { FAQItem } from "@/components/SEOHead";
 
 // High-value "People Also Ask" / voice-search FAQ pairs injected into
@@ -70,7 +73,7 @@ const HOME_SCHEMA_FAQS: FAQItem[] = [
 
 export default function Index() {
   return (
-    <main className="pt-16">
+    <main id="main-content" className="pt-16">
       <ExitIntentPopup />
       <SEOHead
         title="Zeus Garage Doors | Washington State's Trusted Experts"
@@ -82,49 +85,61 @@ export default function Index() {
       <HeroCarousel />
 
       {/* ── Inline Quote Section — visible immediately below the hero ── */}
-      <section className="bg-[hsl(var(--navy))] py-16 px-4">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <section className="relative bg-navy-mesh py-20 lg:py-24" aria-labelledby="home-quote-heading">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center">
 
             {/* Left — value proposition */}
             <div className="text-white">
-              <p className="text-[hsl(var(--primary))] text-xs font-semibold uppercase tracking-widest mb-3">
+              <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] mb-4">
                 Free Estimate — No Obligation
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold leading-tight mb-4">
+              <h2 id="home-quote-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.1] mb-5">
                 Get a Free Quote Today
               </h2>
-              <p className="text-white/70 text-base mb-8 max-w-md">
+              <p className="text-white/70 text-base lg:text-lg mb-8 max-w-xl">
                 Looking for garage door repair near me in Seattle or the Eastside? Fill in your details and our dispatch team will call you back fast — same-day service across the entire Eastside. Night emergency dispatch available Sunday through Thursday.
               </p>
-              <ul className="space-y-3">
+              <ul className="space-y-3.5">
                 {[
                   "Night emergency dispatch (Sun–Thur) — urgent after-hours repairs",
                   "Licensed & insured technicians on every job",
                   "5-year warranty on all parts & labor — strongest in the area",
                   "Transparent flat-rate pricing — no surprise fees",
                   "Parts stocked on every truck for one-visit fixes",
-                  "🎁 10% off — first-time customers (mention at booking)",
-                  "🎖️ 12.5% off — veterans & seniors (Zeus honors those who served)",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-white/80">
-                    <span className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-[hsl(var(--primary))]/20 border border-[hsl(var(--primary))]/50 flex items-center justify-center">
-                      <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-                        <path d="M1 4l2.5 2.5L9 1" stroke="hsl(43 90% 60%)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
+                  <li key={item} className="flex items-start gap-3 text-[15px] text-white/80">
+                    <span className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-gold/15 ring-1 ring-inset ring-gold/40 flex items-center justify-center" aria-hidden="true">
+                      <Check size={12} strokeWidth={3} className="text-gold" />
                     </span>
                     {item}
                   </li>
                 ))}
               </ul>
+              <div className="mt-8 grid sm:grid-cols-2 gap-3">
+                <div className="card-glass flex items-center gap-3 p-4">
+                  <span className="icon-tile-dark h-10 w-10" aria-hidden="true"><Gift size={18} /></span>
+                  <p className="text-sm text-white/75 leading-snug">
+                    <strong className="block text-white text-base">10% off</strong>
+                    first-time customers (mention at booking)
+                  </p>
+                </div>
+                <div className="card-glass flex items-center gap-3 p-4">
+                  <span className="icon-tile-dark h-10 w-10" aria-hidden="true"><Medal size={18} /></span>
+                  <p className="text-sm text-white/75 leading-snug">
+                    <strong className="block text-white text-base">12.5% off</strong>
+                    veterans &amp; seniors (Zeus honors those who served)
+                  </p>
+                </div>
+              </div>
             </div>
 
             {/* Right — elevated form card */}
-            <div className="bg-white rounded-2xl shadow-2xl p-7 ring-1 ring-white/10">
-              <h3 className="font-display text-lg font-bold text-[hsl(var(--navy))] mb-1">
+            <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.7)] ring-1 ring-white/10">
+              <h3 className="text-xl font-bold text-navy mb-1">
                 Request Your Free Quote
               </h3>
-              <p className="text-[hsl(var(--muted-foreground))] text-sm mb-5">
+              <p className="text-slate-500 text-sm mb-6">
                 We'll call you back promptly during business hours.
               </p>
               <QuoteForm />
@@ -135,12 +150,14 @@ export default function Index() {
       </section>
 
       <AuthorityBar />
-      <HowItWorks />
-      <CommunitiesGrid />
-      <TrustMarquee />
       <ServicesGrid />
-      <SpecialtyServices />
+      <RecentWork />
+      <Reviews />
+      <HowItWorks />
       <GuaranteeSection />
+      <TrustMarquee />
+      <CommunitiesGrid />
+      <SpecialtyServices />
       <VoiceSnippets />
       <FAQAccordion
         items={[...GENERAL_FAQS, ...UNIVERSAL_FAQS]}

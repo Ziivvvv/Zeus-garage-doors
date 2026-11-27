@@ -5,9 +5,10 @@
  */
 
 import { Link } from "react-router-dom";
+import { BadgeCheck, BadgeDollarSign, Clock, Mail, MapPin, Phone, ShieldCheck, Wrench, Zap } from "lucide-react";
 
 const SERVICES = [
-  { label: "🚨 Emergency Repair", href: "/emergency-garage-door-repair" },
+  { label: "Emergency Repair", href: "/emergency-garage-door-repair" },
   { label: "Spring Replacement", href: "/services/spring-replacement" },
   { label: "Opener Repair & Install", href: "/services/opener-repair" },
   { label: "Off-Track Door Repair", href: "/services/off-track-repair" },
@@ -104,15 +105,15 @@ function FooterLinkList({
 }) {
   return (
     <div>
-      <h3 className="text-gold text-xs font-bold uppercase tracking-widest mb-4">
+      <h3 className="text-white text-sm font-semibold mb-4">
         {title}
       </h3>
-      <ul className="space-y-2">
+      <ul className="space-y-2.5">
         {links.map((link) => (
           <li key={link.label}>
             <Link
               to={link.href}
-              className="text-white/70 hover:text-white text-sm transition-colors leading-relaxed"
+              className="text-white/60 hover:text-gold-light text-sm transition-colors leading-snug"
             >
               {link.label}
             </Link>
@@ -123,87 +124,97 @@ function FooterLinkList({
   );
 }
 
-export default function Footer() {
-  const currentYear = new Date().getFullYear();
+const TRUST = [
+  { icon: Zap, text: "Same-Day Service Available" },
+  { icon: ShieldCheck, text: "Licensed & Insured" },
+  { icon: BadgeCheck, text: "5-Year Warranty on Parts & Labor" },
+  { icon: BadgeDollarSign, text: "Honest Upfront Pricing" },
+  { icon: Wrench, text: "LiftMaster Specialist" },
+  { icon: MapPin, text: "Locally Owned — Kirkland, WA" },
+];
 
+export default function Footer() {
   return (
     <footer
       role="contentinfo"
-      className="bg-navy text-white"
+      className="bg-navy-deep text-white"
     >
       {/* ── TRUST BAR */}
-      <div className="border-b border-white/10 py-5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap justify-center gap-x-8 gap-y-3">
-            {[
-              { icon: "⚡", text: "Same-Day Service Available" },
-              { icon: "🏆", text: "Licensed & Insured" },
-              { icon: "🛡️", text: "5-Year Warranty on Parts & Labor" },
-              { icon: "💯", text: "Honest Upfront Pricing" },
-              { icon: "🔧", text: "LiftMaster Specialist" },
-              { icon: "📍", text: "Locally Owned — Kirkland, WA" },
-            ].map((trust) => (
-              <div
-                key={trust.text}
-                className="flex items-center gap-2 text-sm text-white/80"
+      <div className="border-b border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <ul className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-x-6 gap-y-4">
+            {TRUST.map(({ icon: Icon, text }) => (
+              <li
+                key={text}
+                className="flex items-center gap-2.5 text-[13px] leading-snug text-white/75"
               >
-                <span aria-hidden="true">{trust.icon}</span>
-                <span>{trust.text}</span>
-              </div>
+                <Icon size={18} className="text-gold shrink-0" aria-hidden="true" />
+                <span>{text}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
 
       {/* ── MAIN FOOTER GRID */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1fr] gap-x-8 gap-y-10">
 
           {/* Brand column */}
-          <div className="col-span-2 md:col-span-3 lg:col-span-1 flex flex-col items-center md:items-start">
-            <Link to="/" className="inline-block mb-5" aria-label="Zeus Garage Doors Home">
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
+            <Link to="/" className="inline-block mb-6" aria-label="Zeus Garage Doors Home">
               <img
-                src="/zeus-logo-footer.webp"
+                src="/zeus-logo-navbar-gold.webp"
                 alt="Zeus Garage Doors"
+                width={397}
+                height={160}
                 loading="lazy"
                 decoding="async"
-                className="w-48 mx-auto md:mx-0 md:w-auto md:h-16 lg:h-20 object-contain"
+                className="h-14 w-auto object-contain"
               />
             </Link>
 
-            <address className="not-italic text-white/70 text-sm space-y-2 mb-5 text-center md:text-left">
-              <p>
-                <strong className="text-white">
-                  Zeus Garage Doors and Gate Repair LLC
-                </strong>
+            <address className="not-italic text-white/65 text-sm space-y-3 mb-6">
+              <p className="text-white font-semibold">
+                Zeus Garage Doors and Gate Repair LLC
               </p>
-              <p>Kirkland, WA 98034</p>
-              <p>
+              <p className="flex items-center gap-2.5">
+                <MapPin size={16} className="text-gold shrink-0" aria-hidden="true" />
+                Kirkland, WA 98034
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Phone size={16} className="text-gold shrink-0" aria-hidden="true" />
                 <a
                   href="tel:+14254486443"
-                  className="text-gold hover:text-white transition-colors font-semibold"
+                  className="text-white hover:text-gold-light transition-colors font-semibold"
                   aria-label="Call Zeus Garage Doors"
                 >
                   425-448-6443
                 </a>
               </p>
-              <p>
+              <p className="flex items-center gap-2.5">
+                <Mail size={16} className="text-gold shrink-0" aria-hidden="true" />
                 <a
                   href="mailto:info@zeusgaragedoorswa.com"
-                  className="text-white/60 hover:text-white transition-colors text-xs"
+                  className="hover:text-white transition-colors"
                 >
                   info@zeusgaragedoorswa.com
                 </a>
               </p>
             </address>
 
-            <div className="text-white/60 text-xs text-center md:text-left">
-              <p className="text-white/90 font-semibold text-sm mb-1">Hours</p>
-              <p>Sunday – Thursday: 6:00 AM – 10:00 PM (PT)</p>
-              <p>Friday: 6:00 AM – 6:00 PM (PT)</p>
-              <p>Saturday: Closed</p>
-              <p className="text-red-400/80 mt-2 leading-snug">
-                * Night emergency dispatch available Sun–Thur after hours. Not available Fri night or Sat.
+            <div className="rounded-2xl bg-white/[0.04] ring-1 ring-inset ring-white/10 p-4 text-[13px] text-white/65">
+              <p className="flex items-center gap-2 text-white font-semibold text-sm mb-2.5">
+                <Clock size={16} className="text-gold" aria-hidden="true" /> Hours
+              </p>
+              <dl className="space-y-1.5">
+                <div className="flex justify-between gap-3"><dt>Sun – Thu</dt><dd className="text-white/85 whitespace-nowrap">6 AM – 10 PM</dd></div>
+                <div className="flex justify-between gap-3"><dt>Friday</dt><dd className="text-white/85 whitespace-nowrap">6 AM – 6 PM</dd></div>
+                <div className="flex justify-between gap-3"><dt>Saturday</dt><dd>Closed</dd></div>
+              </dl>
+              <p className="mt-3 pt-3 border-t border-white/10 leading-snug">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-red-400 mr-1.5 align-middle" aria-hidden="true" />
+                Night emergency dispatch available Sun–Thu after hours. Not available Fri night or Sat. All times Pacific.
               </p>
             </div>
           </div>
@@ -212,7 +223,7 @@ export default function Footer() {
           <FooterLinkList title="Areas We Serve" links={LOCATIONS} />
           <FooterLinkList title="Neighborhoods" links={NEIGHBORHOODS} />
 
-          <div className="space-y-8">
+          <div className="space-y-10">
             <FooterLinkList title="Company" links={COMPANY} />
             <FooterLinkList title="Recent Posts" links={BLOG_POSTS} />
           </div>
@@ -220,21 +231,21 @@ export default function Footer() {
       </div>
 
       {/* ── BOTTOM BAR */}
-      <div className="border-t border-white/10 py-5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/40">
-          <p>
-            © {currentYear} Zeus Garage Doors and Gate Repair LLC. All rights reserved.
+      <div className="border-t border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row justify-between gap-4 text-xs text-white/45 leading-relaxed">
+          <p className="max-w-3xl">
+            © {__BUILD_YEAR__} Zeus Garage Doors and Gate Repair LLC. All rights reserved.
             Serving Kirkland, Bellevue, Redmond, Seattle, Mercer Island, Renton, Issaquah, Shoreline, Bothell, Kenmore, Woodinville, Lynnwood, Mill Creek &amp; Mountlake Terrace.
             WA Lic. #ZEUSGGD740KN · Bonded &amp; Insured.
           </p>
-          <div className="flex gap-4">
-            <Link to="/privacy" className="hover:text-white/70 transition-colors">
+          <div className="flex gap-5 shrink-0">
+            <Link to="/privacy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
-            <Link to="/terms" className="hover:text-white/70 transition-colors">
+            <Link to="/terms" className="hover:text-white transition-colors">
               Terms
             </Link>
-            <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" className="hover:text-white/70 transition-colors">
+            <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
               Sitemap
             </a>
           </div>

@@ -14,9 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Playfair Display"', 'serif'],
-        playfair: ['"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         base: ["17px", { lineHeight: "1.7" }],
@@ -63,6 +62,7 @@ export default {
         navy: {
           DEFAULT: "#1B2A3B",
           dark: "#111D28",
+          deep: "#0D1622",
           light: "#243647",
           medium: "hsl(var(--navy-medium))",
         },
@@ -70,8 +70,11 @@ export default {
           DEFAULT: "#C9A84C",
           light: "#D9BA6C",
           dark: "#B08A35",
+          // Darker gold for small text on white/light backgrounds (4.7:1 contrast); plain gold fails there
+          ink: "#8A6D29",
         },
-        offwhite: "#F9F7F4",
+        // Cool light grey: sits with the slate text colours instead of fighting them
+        offwhite: "#F6F8FA",
         charcoal: "#2D2D2D",
         forest: {
           DEFAULT: "#2D6A4F",
@@ -139,9 +142,16 @@ export default {
           css: {
             "--tw-prose-body": "#2D2D2D",
             "--tw-prose-headings": "#1B2A3B",
-            "--tw-prose-links": "#2D6A4F",
+            "--tw-prose-links": "#1B2A3B",
+            "--tw-prose-bullets": "#C9A84C",
             fontSize: "17px",
             lineHeight: "1.75",
+            a: {
+              fontWeight: "600",
+              textDecorationColor: "#C9A84C",
+              textDecorationThickness: "2px",
+              textUnderlineOffset: "3px",
+            },
           },
         },
         slate: {

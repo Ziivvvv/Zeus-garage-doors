@@ -1,4 +1,4 @@
-/* Fonts (Playfair Display, DM Sans) are self-hosted: @font-face rules live in index.html */
+/* The font (Plus Jakarta Sans) is self-hosted: @font-face rules live in index.html */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -15,9 +15,9 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    /* Primary = Action Amber/Gold for CTA buttons */
-    --primary: 43 90% 48%;
-    --primary-foreground: 0 0% 100%;
+    /* Primary = brand gold (#C9A84C); navy text on it for contrast */
+    --primary: 44 54% 54%;
+    --primary-foreground: 212 37% 17%;
 
     --secondary: 210 20% 96%;
     --secondary-foreground: 222 47% 11%;
@@ -25,8 +25,8 @@
     --muted: 210 20% 96%;
     --muted-foreground: 215 16% 45%;
 
-    --accent: 43 90% 48%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 44 54% 54%;
+    --accent-foreground: 212 37% 17%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
@@ -34,18 +34,18 @@
     --emerald: 160 84% 39%;
     --emerald-foreground: 0 0% 100%;
 
-    /* Navy brand — used directly in components for trust elements */
-    --navy: 224 71% 22%;
-    --navy-light: 224 60% 32%;
-    --navy-medium: 224 55% 28%;
+    /* Brand navy (#1B2A3B) and gold (#C9A84C) — same values as the navy/gold Tailwind colors */
+    --navy: 212 37% 17%;
+    --navy-light: 210 33% 21%;
+    --navy-medium: 213 37% 21%;
 
-    --gold: 43 90% 48%;
-    --gold-light: 43 90% 62%;
-    --gold-dark: 43 80% 38%;
+    --gold: 44 54% 54%;
+    --gold-light: 43 59% 64%;
+    --gold-dark: 41 54% 45%;
 
     --border: 215 20% 88%;
     --input: 215 20% 88%;
-    --ring: 224 71% 30%;
+    --ring: 44 54% 54%;
 
     --radius: 0.5rem;
 
@@ -69,27 +69,104 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 
+  /* Modern sans headings: tight tracking and balanced line breaks */
   h1, h2, h3, h4, h5 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h1, h2 {
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background: rgb(201 168 76 / 0.3);
   }
 }
 
-@layer utilities {
-  .font-display {
-    font-family: 'Playfair Display', serif;
+@layer components {
+  /* Small uppercase label above a heading. Gold on dark sections, darker "ink" gold on light ones
+     (plain gold is unreadable as small text on white). The colour comes from the nearest background below. */
+  .eyebrow {
+    color: var(--eyebrow-color, #8A6D29);
   }
 
+  /* ── Design system: one button shape, one card style, one icon tile — used on every page ── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-[15px] font-semibold leading-snug transition-[background-color,box-shadow,transform,color] duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn-lg {
+    @apply px-7 py-4 text-base;
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-sm;
+  }
+  .btn-gold {
+    @apply bg-gold text-navy-deep hover:bg-gold-light;
+    box-shadow: 0 10px 30px -10px rgb(201 168 76 / 0.65);
+  }
+  .btn-navy {
+    @apply bg-navy text-white hover:bg-navy-light;
+    box-shadow: 0 10px 30px -12px rgb(13 22 34 / 0.55);
+  }
+  .btn-glass {
+    @apply bg-white/10 text-white ring-1 ring-inset ring-white/25 backdrop-blur-md hover:bg-white/20;
+  }
+  .btn-outline {
+    @apply bg-white text-navy ring-1 ring-inset ring-slate-300 hover:bg-slate-50 hover:ring-slate-400;
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white;
+    box-shadow: 0 1px 2px rgb(13 22 34 / 0.04), 0 12px 32px -18px rgb(13 22 34 / 0.18);
+  }
+  .card-hover {
+    @apply transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-slate-300;
+  }
+  .card-hover:hover {
+    box-shadow: 0 2px 4px rgb(13 22 34 / 0.04), 0 28px 56px -24px rgb(13 22 34 / 0.3);
+  }
+  .card-glass {
+    @apply rounded-2xl border border-white/10 bg-white/[0.05] backdrop-blur-xl;
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 20px 50px -30px rgb(0 0 0 / 0.6);
+  }
+
+  .icon-tile {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold-ink ring-1 ring-inset ring-gold/25;
+  }
+  .icon-tile-dark {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold ring-1 ring-inset ring-gold/30;
+  }
+
+  /* Deep navy with a soft gold glow — the dark "premium" section background */
+  .bg-navy-mesh {
+    background-color: #0D1622;
+    background-image:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(201 168 76 / 0.13), transparent 60%),
+      radial-gradient(50rem 32rem at -10% 110%, rgb(36 54 71 / 0.85), transparent 60%);
+  }
+}
+
+.bg-navy, .bg-navy-dark, .bg-navy-deep, .bg-navy-light, .bg-navy-mesh, .bg-\[hsl\(var\(--navy\)\)\] {
+  --eyebrow-color: #C9A84C;
+}
+.bg-white, .bg-offwhite, .bg-card, .bg-background, .bg-slate-50 {
+  --eyebrow-color: #8A6D29;
+}
+
+@layer utilities {
+  .font-display,
   .font-body {
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 
   .text-gold-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(43 96% 56%), hsl(43 96% 70%));
+    background-image: linear-gradient(135deg, #C9A84C, #E5CE8A);
   }
 
   .bg-navy-gradient {
-    background: linear-gradient(180deg, hsl(224 71% 18%) 0%, hsl(224 71% 14%) 100%);
+    background: linear-gradient(180deg, #1B2A3B 0%, #111D28 100%);
   }
 
   .bg-card-hover {
@@ -97,22 +174,34 @@
   }
 
   .gold-border-glow {
-    box-shadow: 0 0 20px hsl(43 90% 48% / 0.18), 0 0 40px hsl(43 90% 48% / 0.08);
+    box-shadow: 0 0 20px rgb(201 168 76 / 0.18), 0 0 40px rgb(201 168 76 / 0.08);
   }
 }
 
 /* Swiper overrides */
+.hero-swiper .swiper-pagination {
+  bottom: 24px !important;
+}
 .hero-swiper .swiper-pagination-bullet {
   background: hsl(0 0% 100%) !important;
-  opacity: 0.5;
-  width: 10px;
-  height: 10px;
+  opacity: 0.45;
+  width: 8px;
+  height: 8px;
+  transition: width 0.3s ease, opacity 0.3s ease;
 }
 .hero-swiper .swiper-pagination-bullet-active {
   opacity: 1;
   width: 28px;
-  border-radius: 5px;
-  background: hsl(43 90% 60%) !important;
+  border-radius: 4px;
+  background: #C9A84C !important;
+}
+
+/* Horizontal photo strip: no visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Marquee */
