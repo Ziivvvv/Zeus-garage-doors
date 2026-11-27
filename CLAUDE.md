@@ -81,8 +81,8 @@ npm run test       # Vitest
 - Don't enable these without a full cleanup pass first
 
 ## Lead handling
-- Both quote forms send through `sendQuoteRequest()` in `src/lib/quote-requests.ts`, which posts to the Make.com webhook (`hook.us2.make.com`, allowed in the CSP in `public/_headers`). It reports failure (network error or non-2xx), and the forms then show "call 425-448-6443" — never a success message for a lead that didn't arrive
-- `QuotePopup` (mounted in `AppShell`) offers the quote form after 45 s on the site, counted across pages; never on /quote or /contact, never while the visitor is typing in a form, never again once closed or after any quote is sent. Don't test forms against the live webhook — intercept the request
+- Both quote forms send through `sendQuoteRequest()` in `src/lib/quote-requests.ts`, which sends every lead two ways in parallel: the Make.com webhook (`hook.us2.make.com`, emails + texts dispatch) and FormSubmit (`formsubmit.co/ajax/info@zeusgaragedoorswa.com`, emails the business inbox directly). Both hosts are allowed in the CSP `connect-src` in `public/_headers`. Make answers "Accepted" even while its scenario is switched off, so the direct email is the safety net. The form reports failure only when neither route accepted the lead (FormSubmit answers 200 even when it didn't send — check its JSON `success`), and then shows "call 425-448-6443" — never a success message for a lead that didn't arrive
+- `QuotePopup` (mounted in `AppShell`) offers the quote form after 45 s on the site, counted across pages; never on /quote or /contact, never while the visitor is typing in a form, never again once closed or after any quote is sent. Don't test forms against the live webhook or FormSubmit — intercept both requests
 
 ## Deployment
 Cloudflare Pages auto-deploys on push to `main`. Build command: `npm run build`, output dir: `dist`.
